@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Динамика движения тел по окружности</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initMath()"></script>
+  <style>
+    :root {
+      --bg-main: #090a10;
+      --card-bg: rgba(18, 22, 34, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .task-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .task-header {
+      margin-bottom: 18px;
+    }
+    .task-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .task-text {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .task-image-wrap {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .task-image-wrap img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .btn-option.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .btn-option.incorrect {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: #fda4af !important;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-row label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .calc-input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .calc-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-check {
+      background: var(--primary-gradient);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-check:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-check:active {
+      transform: translateY(0);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .feedback-msg.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .feedback-msg.incorrect {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #f87171;
+    }
+
+    .btn-solution-toggle {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-solution-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .solution-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .solution-title {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .solution-content {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">ДЗ</div>
+      <h1>Динамика движения тел по окружности</h1>
+      <p>Выберите вариант ответа или введите полученное числовое значение.</p>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task-1">
+      <div class="task-header"><span class="task-badge">Задача 1</span></div>
+      <div class="task-text">А1. На горизонтальном диске на расстоянии $r = 12\text{ см}$ от его оси вращения лежит маленький кубик. Ось вращения проходит через центр диска перпендикулярно его плоскости. Если коэффициент трения между кубиком и диском $\mu = 0,30$, то кубик начнет скользить по диску при минимальной угловой скорости вращения $\omega$, равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(1, 1, this)">1) $1,2\text{ }\frac{\text{рад}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 2, this)">2) $2,0\text{ }\frac{\text{рад}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 3, this)">3) $3,6\text{ }\frac{\text{рад}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 4, this)">4) $4,0\text{ }\frac{\text{рад}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 5, this)">5) $5,0\text{ }\frac{\text{рад}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-1"></div>
+      <button class="btn-solution-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Показать Решение</button>
+      <div class="solution-box" id="sol-1">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А1. На рисунке 443 показаны силы, действующие на кубик. По второму закону Ньютона $\vec{F}_{\text{тр. п}}^{\max} + \vec{N} + m\vec{g} = m\vec{a}$. В проекциях на оси $Ox$ и $Oy$ получим: $F_{\text{тр. п}}^{\max} = ma$ и $N - mg = 0$. Модуль максимальной силы трения, действующей на кубик, $F_{\text{тр. п}}^{\max} = \mu N$. Модуль центростремительного ускорения $a = \omega^2 r$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\omega = \sqrt{\frac{\mu g}{r}} = 5,0\text{ }\frac{\text{рад}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image12.png" alt="Рис. 443" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+443';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task-2">
+      <div class="task-header"><span class="task-badge">Задача 2</span></div>
+      <div class="task-text">А2. Маленькая муфта массой $m = 0,20\text{ кг}$ может перемещаться без трения по горизонтальному стержню, прикрепленному к вертикальной оси (рис. 74). Муфта связана с осью невесомой пружиной длиной $l_0$. Если при вращении стержня вокруг вертикальной оси с угловой скоростью $\omega = 3,0\text{ }\frac{\text{рад}}{\text{с}}$ длина пружины $l = 1,4l_0$, то жесткость $k$ пружины равна:</div>
+      <div class="task-image-wrap">
+        <img src="image1.png" alt="Рис. 74" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+74';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(2, 1, this)">1) $2,8\text{ }\frac{\text{Н}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 2, this)">2) $4,2\text{ }\frac{\text{Н}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 3, this)">3) $4,5\text{ }\frac{\text{Н}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 4, this)">4) $6,0\text{ }\frac{\text{Н}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 5, this)">5) $6,3\text{ }\frac{\text{Н}}{\text{м}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-2"></div>
+      <button class="btn-solution-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Показать Решение</button>
+      <div class="solution-box" id="sol-2">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А2. На рисунке 444 показаны сила упругости $\vec{F}_{\text{упр}}$, действующая на муфту, и центростремительное ускорение $\vec{a}$. По второму закону Ньютона $F_{\text{упр}} = ma$. По закону Гука $F_{\text{упр}} = k(l - l_0)$. Модуль центростремительного ускорения $a = \omega^2 l$. Из записанных уравнений найдем ответ: $k = 6,3\text{ }\frac{\text{Н}}{\text{м}}$.
+          <div class="task-image-wrap">
+            <img src="image13.png" alt="Рис. 444" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+444';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task-3">
+      <div class="task-header"><span class="task-badge">Задача 3</span></div>
+      <div class="task-text">А3. Горизонтальный диск вращается вокруг вертикальной оси, проходящей через центр диска. Один конец легкой пружины жесткостью $k = 24\text{ }\frac{\text{Н}}{\text{м}}$ прикреплен к оси диска, другой — к маленькой шайбе массой $m = 40\text{ г}$. Если в недеформированном состоянии длина пружины $l_0 = 25\text{ см}$, а при вращении диска с постоянной угловой скоростью пружина удлиняется на $\Delta l = 5,0\text{ см}$, то без учета силы трения модуль линейной скорости $\upsilon$ движения шайбы равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(3, 1, this)">1) $1,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 2, this)">2) $2,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 3, this)">3) $3,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 4, this)">4) $4,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 5, this)">5) $5,0\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-3"></div>
+      <button class="btn-solution-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Показать Решение</button>
+      <div class="solution-box" id="sol-3">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А3. По второму закону Ньютона $F_{\text{упр}} = ma$. По закону Гука $F_{\text{упр}} = k\Delta l$. Модуль центростремительного ускорения $a = \frac{\upsilon^2}{l_0 + \Delta l}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\upsilon = \sqrt{\frac{k\Delta l(l_0 + \Delta l)}{m}} = 3,0\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task-4">
+      <div class="task-header"><span class="task-badge">Задача 4</span></div>
+      <div class="task-text">А4. Жесткая горизонтальная планка может вращаться вокруг вертикальной оси, проходящей через ее центр. На расстояниях $r_1 = 40\text{ см}$ и $r_2 = 30\text{ см}$ от оси вращения планки закреплены грузы массами $m_1 = 200\text{ г}$ и $m_2 = 100\text{ г}$ (рис. 75). Если планка вращается с угловой скоростью $\omega = 30\text{ }\frac{\text{рад}}{\text{с}}$, то модуль $F$ результирующей горизонтальной силы, с которой грузы действуют на планку, равен:</div>
+      <div class="task-image-wrap">
+        <img src="image2.png" alt="Рис. 75" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+75';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(4, 1, this)">1) 45 Н;</button>
+        <button class="btn-option" onclick="handleChoice(4, 2, this)">2) 50 Н;</button>
+        <button class="btn-option" onclick="handleChoice(4, 3, this)">3) 75 Н;</button>
+        <button class="btn-option" onclick="handleChoice(4, 4, this)">4) 90 Н;</button>
+        <button class="btn-option" onclick="handleChoice(4, 5, this)">5) 99 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-4"></div>
+      <button class="btn-solution-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Показать Решение</button>
+      <div class="solution-box" id="sol-4">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А4. Модуль горизонтальной силы, с которой каждый груз действует на планку, найдем из второго закона Ньютона: $F_1 = m_1 a_1$ и $F_2 = m_2 a_2$. Так как эти силы направлены в противоположные стороны, то $F = F_1 - F_2$. Модуль ускорения $a_1 = \omega^2 r_1$ и $a_2 = \omega^2 r_2$. Из записанных уравнений найдем ответ: $F = 45\text{ Н}$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task-5">
+      <div class="task-header"><span class="task-badge">Задача 5</span></div>
+      <div class="task-text">А5. Самолет, выполняя «мертвую петлю», движется по окружности в вертикальной плоскости. В нижней точке траектории сила давления летчика на сиденье в $n = 5$ раз больше силы тяжести, действующей на летчика. Если в верхней точке траектории летчик испытывает состояние невесомости, то отношение модуля скорости движения самолета в нижней точке «мертвой петли» к модулю скорости движения самолета в ее верхней точке $\frac{\upsilon_{\text{н}}}{\upsilon_{\text{в}}}$ равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(5, 1, this)">1) 2;</button>
+        <button class="btn-option" onclick="handleChoice(5, 2, this)">2) 3;</button>
+        <button class="btn-option" onclick="handleChoice(5, 3, this)">3) 4;</button>
+        <button class="btn-option" onclick="handleChoice(5, 4, this)">4) 5;</button>
+        <button class="btn-option" onclick="handleChoice(5, 5, this)">5) 6.</button>
+      </div>
+      <div class="feedback-msg" id="fb-5"></div>
+      <button class="btn-solution-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Показать Решение</button>
+      <div class="solution-box" id="sol-5">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А5. На рисунке 445 показаны силы, действующие на летчика в нижней и верхней точках траектории полета самолета. По второму закону Ньютона $F_1 - mg = ma_1$ и $mg = ma_2$. Модуль ускорения самолета $a_1 = \frac{\upsilon_{\text{н}}^2}{R}$ и $a_2 = \frac{\upsilon_{\text{в}}^2}{R}$, где $R$ — радиус «мертвой петли». По третьему закону Ньютона $F_1 = F_{\text{д}}$. Учитывая, что $F_{\text{д}} = nmg$, из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\frac{\upsilon_{\text{н}}}{\upsilon_{\text{в}}} = 2.$$</div>
+          <div class="task-image-wrap">
+            <img src="image14.png" alt="Рис. 445" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+445';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task-6">
+      <div class="task-header"><span class="task-badge">Задача 6</span></div>
+      <div class="task-text">А6. Маятник Фуко, установленный в средней школе № 69 г. Гомеля, имеет массу шара $m = 60,0\text{ кг}$ и длину троса $l = 12,0\text{ м}$. Если в момент прохождения маятником положения равновесия модуль скорости шара $\upsilon = 3,00\text{ }\frac{\text{м}}{\text{с}}$, то шар действует на трос с силой, модуль $F$ которой равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(6, 1, this)">1) 600 Н;</button>
+        <button class="btn-option" onclick="handleChoice(6, 2, this)">2) 645 Н;</button>
+        <button class="btn-option" onclick="handleChoice(6, 3, this)">3) 690 Н;</button>
+        <button class="btn-option" onclick="handleChoice(6, 4, this)">4) 720 Н;</button>
+        <button class="btn-option" onclick="handleChoice(6, 5, this)">5) 960 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-6"></div>
+      <button class="btn-solution-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Показать Решение</button>
+      <div class="solution-box" id="sol-6">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А6. На рисунке 446 показаны силы, действующие на шар. По второму закону Ньютона $F_{\text{н}} - mg = ma$. Модуль центростремительного ускорения движения шара $a = \frac{\upsilon^2}{l}$. По третьему закону Ньютона $F = F_{\text{н}}$. Из записанных уравнений найдем ответ: $F = 645\text{ Н}$.
+          <div class="task-image-wrap">
+            <img src="image15.png" alt="Рис. 446" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+446';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task-7">
+      <div class="task-header"><span class="task-badge">Задача 7</span></div>
+      <div class="task-text">А7. Груз массой $m = 0,6\text{ кг}$, подвешенный на легкой нерастяжимой нити длиной $l = 40\text{ см}$, отводят в сторону и отпускают без начальной скорости. Если в момент времени, когда нить образует с вертикалью угол $\alpha = 60^\circ$, модуль скорости груза $\upsilon = 2,0\text{ }\frac{\text{м}}{\text{с}}$ (рис. 76), то в этот момент времени модуль силы натяжения нити $F_{\text{н}}$ равен:</div>
+      <div class="task-image-wrap">
+        <img src="image3.png" alt="Рис. 76" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+76';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(7, 1, this)">1) 3 Н;</button>
+        <button class="btn-option" onclick="handleChoice(7, 2, this)">2) 4 Н;</button>
+        <button class="btn-option" onclick="handleChoice(7, 3, this)">3) 6 Н;</button>
+        <button class="btn-option" onclick="handleChoice(7, 4, this)">4) 8 Н;</button>
+        <button class="btn-option" onclick="handleChoice(7, 5, this)">5) 9 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-7"></div>
+      <button class="btn-solution-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Показать Решение</button>
+      <div class="solution-box" id="sol-7">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А7. На рисунке 447 показаны силы, действующие на груз. Из второго закона Ньютона в проекции на ось $Ox$ получим: $F_{\text{н}} - mg\cos\alpha = ma$, где $a = \frac{\upsilon^2}{l}$ — модуль центростремительного ускорения груза. Из записанных уравнений найдем ответ: $F_{\text{н}} = 9\text{ Н}$.
+          <div class="task-image-wrap">
+            <img src="image16.png" alt="Рис. 447" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+447';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task-8">
+      <div class="task-header"><span class="task-badge">Задача 8</span></div>
+      <div class="task-text">А8. Маленький шарик, подвешенный на нерастяжимой нити длиной $l$, равномерно движется по окружности в горизонтальной плоскости (рис. 77). Если при движении шарика нить составляет с вертикалью угол $\alpha$, то период $T$ обращения шарика равен:</div>
+      <div class="task-image-wrap">
+        <img src="image4.png" alt="Рис. 77" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+77';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(8, 1, this)">1) $2\pi\sqrt{\frac{l\operatorname{tg}\alpha}{g}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 2, this)">2) $2\pi\sqrt{\frac{l\operatorname{ctg}\alpha}{g}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 3, this)">3) $2\pi\cdot\operatorname{tg}\alpha\sqrt{\frac{l}{g}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 4, this)">4) $2\pi\sqrt{\frac{l\cos\alpha}{g}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 5, this)">5) $2\pi\sqrt{\frac{l\sin\alpha}{g}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-8"></div>
+      <button class="btn-solution-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Показать Решение</button>
+      <div class="solution-box" id="sol-8">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А8. На рисунке 448 показаны силы, действующие на шарик. По второму закону Ньютона $\vec{F}_{\text{н}} + m\vec{g} = m\vec{a}$. Из прямоугольного треугольника следует: $\operatorname{tg}\alpha = \frac{a}{g}$, где $a = \left(\frac{2\pi}{T}\right)^2 r$ — модуль центростремительного ускорения шарика. Радиус окружности $r = l\sin\alpha$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$T = 2\pi\sqrt{\frac{l\cos\alpha}{g}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image17.png" alt="Рис. 448" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+448';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task-9">
+      <div class="task-header"><span class="task-badge">Задача 9</span></div>
+      <div class="task-text">А10. Лыжник массой $m = 75\text{ кг}$ движется по вогнутому участку лыжной трассы с радиусом кривизны $R = 30\text{ м}$. Если модуль скорости движения лыжника в нижней точке трассы $\upsilon = 6,0\text{ }\frac{\text{м}}{\text{с}}$, то модуль силы давления $F_{\text{д}}$ лыж на снег в этой точке равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(9, 1, this)">1) 0,66 кН;</button>
+        <button class="btn-option" onclick="handleChoice(9, 2, this)">2) 0,75 кН;</button>
+        <button class="btn-option" onclick="handleChoice(9, 3, this)">3) 0,80 кН;</button>
+        <button class="btn-option" onclick="handleChoice(9, 4, this)">4) 0,84 кН;</button>
+        <button class="btn-option" onclick="handleChoice(9, 5, this)">5) 0,95 кН.</button>
+      </div>
+      <div class="feedback-msg" id="fb-9"></div>
+      <button class="btn-solution-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Показать Решение</button>
+      <div class="solution-box" id="sol-9">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А10. На рисунке 450 показаны силы, действующие на лыжника. Из второго закона Ньютона следует: $N - mg = ma$. Модуль ускорения $a = \frac{\upsilon^2}{R}$. По третьему закону Ньютона $F_{\text{д}} = N$. Из записанных уравнений найдем ответ: $F_{\text{д}} = 0,84\text{ кН}$.
+          <div class="task-image-wrap">
+            <img src="image18.png" alt="Рис. 450" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+450';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task-10">
+      <div class="task-header"><span class="task-badge">Задача 10</span></div>
+      <div class="task-text">А11. Расстояние между крайними опорами моста $l = 100\text{ м}$ (рис. 79). Верхняя точка моста находится над уровнем крайних опор на высоте $h = 10\text{ м}$. Если автомобиль массой $m = 2,5\text{ т}$ движется по мосту со скоростью, модуль которой $\upsilon = 26\text{ }\frac{\text{м}}{\text{с}}$, то модуль силы давления $F_{\text{д}}$ автомобиля на мост в его верхней точке равен:</div>
+      <div class="task-image-wrap">
+        <img src="image5.png" alt="Рис. 79" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+79';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(10, 1, this)">1) 10 кН;</button>
+        <button class="btn-option" onclick="handleChoice(10, 2, this)">2) 12 кН;</button>
+        <button class="btn-option" onclick="handleChoice(10, 3, this)">3) 15 кН;</button>
+        <button class="btn-option" onclick="handleChoice(10, 4, this)">4) 18 кН;</button>
+        <button class="btn-option" onclick="handleChoice(10, 5, this)">5) 25 кН.</button>
+      </div>
+      <div class="feedback-msg" id="fb-10"></div>
+      <button class="btn-solution-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Показать Решение</button>
+      <div class="solution-box" id="sol-10">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А11. На рисунке 451 показаны силы, действующие на автомобиль. Из второго закона Ньютона следует: $mg - N = ma$. Модуль ускорения $a = \frac{\upsilon^2}{R}$. По третьему закону Ньютона $F_{\text{д}} = N$. Из прямоугольного треугольника $ABO$ следует: $R^2 = (0,5l)^2 + (R - h)^2$. Отсюда радиус кривизны моста $R = 130\text{ м}$. Из записанных уравнений найдем ответ: $F_{\text{д}} = 12\text{ кН}$.
+          <div class="task-image-wrap">
+            <img src="image19.png" alt="Рис. 451" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+451';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="task-card" id="task-11">
+      <div class="task-header"><span class="task-badge">Задача 11</span></div>
+      <div class="task-text">А12. Радиус поворота горизонтальной дороги $R = 108\text{ м}$. Если коэффициент трения между шинами автомобиля и дорогой $\mu = 0,30$, то модуль максимальной скорости $\upsilon_{\max}$ движения автомобиля, при которой он сможет проехать поворот, равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(11, 1, this)">1) $18\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 2, this)">2) $20\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 3, this)">3) $22\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 4, this)">4) $25\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 5, this)">5) $27\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-11"></div>
+      <button class="btn-solution-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Показать Решение</button>
+      <div class="solution-box" id="sol-11">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А12. Автомобилю при повороте центростремительное ускорение сообщает сила трения покоя, действующая со стороны дороги на колеса автомобиля и направленная перпендикулярно скорости автомобиля. Из второго закона Ньютона следует: $F_{\text{тр. п}}^{\max} = ma$. Модуль максимальной силы трения покоя $F_{\text{тр. п}}^{\max} = \mu mg$, модуль центростремительного ускорения автомобиля $a = \frac{\upsilon_{\max}^2}{R}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\upsilon_{\max} = \sqrt{\mu gR} = 18\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="task-card" id="task-12">
+      <div class="task-header"><span class="task-badge">Задача 12</span></div>
+      <div class="task-text">А13. Поворот горизонтальной дороги представляет собой дугу окружности. Если коэффициент трения между колесами мотоцикла и дорогой $\mu = 0,75$, а при максимально возможной скорости прохождения поворота модуль силы взаимодействия мотоциклиста с сиденьем мотоцикла $N = 1,0\text{ кН}$, то масса $m$ мотоциклиста равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(12, 1, this)">1) 75 кг;</button>
+        <button class="btn-option" onclick="handleChoice(12, 2, this)">2) 80 кг;</button>
+        <button class="btn-option" onclick="handleChoice(12, 3, this)">3) 82 кг;</button>
+        <button class="btn-option" onclick="handleChoice(12, 4, this)">4) 85 кг;</button>
+        <button class="btn-option" onclick="handleChoice(12, 5, this)">5) 90 кг.</button>
+      </div>
+      <div class="feedback-msg" id="fb-12"></div>
+      <button class="btn-solution-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Показать Решение</button>
+      <div class="solution-box" id="sol-12">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А13. На мотоциклиста действуют сила тяжести $m\vec{g}$ и сила реакции сиденья мотоцикла $\vec{N}$. По второму закону Ньютона $m\vec{g} + \vec{N} = m\vec{a}$. По теореме Пифагора $N^2 = (mg)^2 + (ma)^2$. Для определения модуля ускорения мотоциклиста запишем уравнение: $\mu m_0 g = m_0 a$, где $m_0$ — масса мотоцикла вместе с мотоциклистом. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$m = \frac{N}{\sqrt{g^2 + (\mu g)^2}} = 80\text{ кг}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 13 -->
+    <div class="task-card" id="task-13">
+      <div class="task-header"><span class="task-badge">Задача 13</span></div>
+      <div class="task-text">А15. Искусственный спутник движется по круговой орбите вокруг Земли ($M_{\text{З}} = 6,0\cdot 10^{24}\text{ кг}$). Если модуль линейной скорости движения спутника $\upsilon = 3,2\text{ }\frac{\text{км}}{\text{с}}$, то радиус $R$ его орбиты равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(13, 1, this)">1) $1,3\cdot 10^7\text{ м}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 2, this)">2) $2,0\cdot 10^7\text{ м}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 3, this)">3) $3,2\cdot 10^7\text{ м}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 4, this)">4) $3,9\cdot 10^7\text{ м}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 5, this)">5) $6,4\cdot 10^7\text{ м}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-13"></div>
+      <button class="btn-solution-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Показать Решение</button>
+      <div class="solution-box" id="sol-13">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А15. По второму закону Ньютона $F_{\text{т}} = ma$. По закону всемирного тяготения $F_{\text{т}} = G\frac{mM_{\text{З}}}{R^2}$. Модуль центростремительного ускорения $a = \frac{\upsilon^2}{R}$. Из записанных уравнений найдем ответ: $R = 3,9\cdot 10^7\text{ м}$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 14 -->
+    <div class="task-card" id="task-14">
+      <div class="task-header"><span class="task-badge">Задача 14</span></div>
+      <div class="task-text">А16. Первым покорителем Южного полюса Земли является норвежский путешественник-исследователь Руаль Амундсен. Угловая скорость вращения Земли вокруг своей оси $\omega = 7,0\cdot 10^{-5}\text{ }\frac{\text{рад}}{\text{с}}$, радиус Земли $R = 6,4\cdot 10^6\text{ м}$. Если модуль веса Амундсена на полюсе Земли больше, чем его модуль веса на экваторе, на $\Delta P = 2,352\text{ Н}$, то масса $m$ Амундсена равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(14, 1, this)">1) 70 кг;</button>
+        <button class="btn-option" onclick="handleChoice(14, 2, this)">2) 75 кг;</button>
+        <button class="btn-option" onclick="handleChoice(14, 3, this)">3) 78 кг;</button>
+        <button class="btn-option" onclick="handleChoice(14, 4, this)">4) 80 кг;</button>
+        <button class="btn-option" onclick="handleChoice(14, 5, this)">5) 82 кг.</button>
+      </div>
+      <div class="feedback-msg" id="fb-14"></div>
+      <button class="btn-solution-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Показать Решение</button>
+      <div class="solution-box" id="sol-14">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А16. По второму закону Ньютона на полюсе $F_{\text{т}} = N_1$, на экваторе $F_{\text{т}} - N_2 = ma_2$. По третьему закону Ньютона $N_1 = P_1$ и $N_2 = P_2$. Согласно условию $\Delta P = P_1 - P_2$. Модуль центростремительного ускорения Амундсена на экваторе $a_2 = \omega^2 R$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$m = \frac{\Delta P}{\omega^2 R} = 75\text{ кг}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 15 -->
+    <div class="task-card" id="task-15">
+      <div class="task-header"><span class="task-badge">Задача 15</span></div>
+      <div class="task-text">А18. Если две планеты вращаются вокруг звезды по круговым орбитам, отношение радиусов которых $\frac{R_1}{R_2} = 4$, то отношение периодов $\frac{T_1}{T_2}$ обращения планет равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(15, 1, this)">1) 1;</button>
+        <button class="btn-option" onclick="handleChoice(15, 2, this)">2) 2;</button>
+        <button class="btn-option" onclick="handleChoice(15, 3, this)">3) 4;</button>
+        <button class="btn-option" onclick="handleChoice(15, 4, this)">4) 8;</button>
+        <button class="btn-option" onclick="handleChoice(15, 5, this)">5) 16.</button>
+      </div>
+      <div class="feedback-msg" id="fb-15"></div>
+      <button class="btn-solution-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Показать Решение</button>
+      <div class="solution-box" id="sol-15">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А18. Рассмотрим движение первой планеты вокруг звезды. По второму закону Ньютона $F_{\text{т}1} = m_{\text{п}1}a_1$. По закону всемирного тяготения $F_{\text{т}1} = G\frac{m_{\text{п}1}M_{\text{зв}}}{R_1^2}$. Модуль центростремительного ускорения первой планеты $a_1 = \frac{(2\pi)^2}{T_1^2}R_1$. Из записанных уравнений получим: $G\frac{M_{\text{зв}}}{R_1^2} = \frac{(2\pi)^2}{T_1^2}R_1$. Рассмотрев движение второй планеты вокруг звезды, получим $G\frac{M_{\text{зв}}}{R_2^2} = \frac{(2\pi)^2}{T_2^2}R_2$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\frac{T_1}{T_2} = \sqrt{\frac{R_1^3}{R_2^3}} = 8.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 16 -->
+    <div class="task-card" id="task-16">
+      <div class="task-header"><span class="task-badge">Задача 16</span></div>
+      <div class="task-text">А20. Радиус Юпитера равен $R_{\text{Ю}}$. Период обращения спутника вокруг Юпитера, движущегося по круговой орбите радиусом $R$, равен $T$. Модуль первой космической скорости $\upsilon_{\text{Ю}}$ для Юпитера равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(16, 1, this)">1) $\frac{2\pi R^3}{TR_{\text{Ю}}^2}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 2, this)">2) $\frac{2\pi R}{T}\sqrt{\frac{R}{R_{\text{Ю}}}}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 3, this)">3) $\frac{2\pi R_{\text{Ю}}^3}{TR^2}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 4, this)">4) $\frac{4\pi^2 R}{T}\sqrt{\frac{R}{R_{\text{Ю}}}}$;</button>
+        <button class="btn-option" onclick="handleChoice(16, 5, this)">5) $\frac{2\pi R^2}{TR_{\text{Ю}}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-16"></div>
+      <button class="btn-solution-toggle" id="btn-sol-16" onclick="toggleSolution(16)">Показать Решение</button>
+      <div class="solution-box" id="sol-16">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          А20. По второму закону Ньютона $F_{\text{т}} = m_{\text{с}}a$. По закону всемирного тяготения $F_{\text{т}} = G\frac{m_{\text{с}}M_{\text{Ю}}}{R^2}$. Модуль центростремительного ускорения спутника $a = \frac{(2\pi)^2}{T^2}R$. Из записанных уравнений получим: $G\frac{M_{\text{Ю}}}{R^2} = \frac{(2\pi)^2}{T^2}R$. Модуль первой космической скорости движения спутника Юпитера $\upsilon_{\text{Ю}} = \sqrt{\frac{GM_{\text{Ю}}}{R_{\text{Ю}}}}$. На основании полученных уравнений найдем ответ:
+          <div class="math-scroll">$$\upsilon_{\text{Ю}} = \frac{2\pi R}{T}\sqrt{\frac{R}{R_{\text{Ю}}}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 17 -->
+    <div class="task-card" id="task-17">
+      <div class="task-header"><span class="task-badge">Задача 17</span></div>
+      <div class="task-text">В1. Искусственный спутник движется по круговой орбите вокруг Земли на высоте $h = 3600\text{ км}$ над ее поверхностью. Радиус Земли $R = 6400\text{ км}$. Модуль ускорения свободного падения на поверхности Земли $g = 10\text{ }\frac{\text{м}}{\text{с}^2}$. Модуль линейной скорости $\upsilon$ движения спутника равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль линейной скорости движения спутника в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-17">
+          <button class="btn-check" onclick="validateCalculation(17)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-17"></div>
+      <button class="btn-solution-toggle" id="btn-sol-17" onclick="toggleSolution(17)">Показать Решение</button>
+      <div class="solution-box" id="sol-17">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В1. Используя второй закон Ньютона и закон всемирного тяготения, получим уравнение $G\frac{mM}{(R + h)^2} = m\frac{\upsilon^2}{R + h}$. Модуль ускорения свободного падения $g = G\frac{M}{R^2}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\upsilon = R\sqrt{\frac{g}{R + h}} = 6400\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 18 -->
+    <div class="task-card" id="task-18">
+      <div class="task-header"><span class="task-badge">Задача 18</span></div>
+      <div class="task-text">В2. Два маленьких шарика вращаются на невесомых нерастяжимых нитях вокруг вертикальных осей с постоянными угловыми скоростями (рис. 80, а, б). Если модуль линейной скорости движения первого шарика $\upsilon_1 = 12\text{ }\frac{\text{м}}{\text{с}}$, то модуль линейной скорости $\upsilon_2$ движения второго шарика равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="task-image-wrap">
+        <img src="image6.png" alt="Рис. 80" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+80';">
+      </div>
+      <div class="calc-row">
+        <label>Введите модуль линейной скорости движения второго шарика в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-18">
+          <button class="btn-check" onclick="validateCalculation(18)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-18"></div>
+      <button class="btn-solution-toggle" id="btn-sol-18" onclick="toggleSolution(18)">Показать Решение</button>
+      <div class="solution-box" id="sol-18">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В2. Рассмотрим движение первого шарика, на который действуют сила натяжения нити и сила тяжести. Из второго закона Ньютона следует: $\operatorname{tg}\alpha_1 = \frac{m_1 a_1}{m_1 g}$, где $m_1$ — масса первого шарика, $a_1$ — модуль центростремительного ускорения первого шарика, $\alpha_1$ — угол отклонения первой нити от вертикали. Пусть длина одной стороны клетки равна $r$, тогда на основании рисунка 80 можно записать уравнение $\frac{4}{5} = \frac{\upsilon_1^2}{4rg}$, где $\operatorname{tg}\alpha_1 = \frac{4}{5}$, $a_1 = \frac{\upsilon_1^2}{4r}$. Рассмотрев движение второго шарика, получим аналогичное уравнение: $1 = \frac{\upsilon_2^2}{5rg}$. Из записанных уравнений следует: $\upsilon_2 = 15\text{ }\frac{\text{м}}{\text{с}}$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 19 -->
+    <div class="task-card" id="task-19">
+      <div class="task-header"><span class="task-badge">Задача 19</span></div>
+      <div class="task-text">В3. Два шарика массами $m_1 = 40\text{ г}$ и $m_2 = 120\text{ г}$, связанные легкой нерастяжимой нитью, могут скользить по гладкому горизонтальному стержню, укрепленному на горизонтальном диске (рис. 81). Расстояние между центрами шариков $L = 40\text{ см}$. Если при вращении диска с постоянной угловой скоростью шарики не скользят по стержню, то первый шарик находится от оси вращения на расстоянии $r_1$, равном ... см.</div>
+      <div class="task-image-wrap">
+        <img src="image7.png" alt="Рис. 81" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+81';">
+      </div>
+      <div class="calc-row">
+        <label>Введите расстояние от оси вращения в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-19">
+          <button class="btn-check" onclick="validateCalculation(19)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-19"></div>
+      <button class="btn-solution-toggle" id="btn-sol-19" onclick="toggleSolution(19)">Показать Решение</button>
+      <div class="solution-box" id="sol-19">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В3. Из второго закона Ньютона следует: $F_{\text{н}1} = m_1 a_1$ и $F_{\text{н}2} = m_2 a_2$. По третьему закону Ньютона модули сил натяжения нити равны ($F_{\text{н}1} = F_{\text{н}2}$). Модуль центростремительного ускорения: $a_1 = \omega^2 r_1$ и $a_2 = \omega^2(L - r_1)$, где $\omega$ — угловая скорость вращения диска и шариков. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$r_1 = \frac{m_2 L}{m_1 + m_2} = 30\text{ см}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 20 -->
+    <div class="task-card" id="task-20">
+      <div class="task-header"><span class="task-badge">Задача 20</span></div>
+      <div class="task-text">В4. Шарик на легкой нерастяжимой нити равномерно вращается в горизонтальной плоскости (рис. 82). Если угловая скорость обращения шарика $\omega = 5,0\text{ }\frac{\text{рад}}{\text{с}}$, то расстояние $h$ от точки подвеса нити до плоскости вращения шарика равно ... см.</div>
+      <div class="task-image-wrap">
+        <img src="image8.png" alt="Рис. 82" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+82';">
+      </div>
+      <div class="calc-row">
+        <label>Введите расстояние $h$ в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-20">
+          <button class="btn-check" onclick="validateCalculation(20)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-20"></div>
+      <button class="btn-solution-toggle" id="btn-sol-20" onclick="toggleSolution(20)">Показать Решение</button>
+      <div class="solution-box" id="sol-20">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В4. На рисунке 452 показаны силы, действующие на шарик. По второму закону Ньютона $\vec{F}_{\text{н}} + m\vec{g} = m\vec{a}$. Из подобных треугольников $AOC$ и $ADB$ следует: $\frac{h}{r} = \frac{g}{a}$. Модуль центростремительного ускорения шарика $a = \omega^2 r$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$h = \frac{g}{\omega^2} = 40\text{ см}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image20.png" alt="Рис. 452" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+452';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 21 -->
+    <div class="task-card" id="task-21">
+      <div class="task-header"><span class="task-badge">Задача 21</span></div>
+      <div class="task-text">В5. Груз массой $m = 100\text{ г}$, привязанный к легкому резиновому шнуру, вращается с угловой скоростью $\omega = 10\text{ }\frac{\text{рад}}{\text{с}}$ по окружности в горизонтальной плоскости так, что шнур составляет угол $\alpha = 60^\circ$ с вертикалью. Если жесткость шнура $k = 40\text{ }\frac{\text{Н}}{\text{м}}$, то длина $l_0$ недеформированного шнура равна ... см.</div>
+      <div class="calc-row">
+        <label>Введите длину недеформированного шнура в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-21">
+          <button class="btn-check" onclick="validateCalculation(21)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-21"></div>
+      <button class="btn-solution-toggle" id="btn-sol-21" onclick="toggleSolution(21)">Показать Решение</button>
+      <div class="solution-box" id="sol-21">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В5. На рисунке 453 показаны силы, действующие на груз. По второму закону Ньютона $\vec{F}_{\text{упр}} + m\vec{g} = m\vec{a}$. В проекциях на оси $Ox$ и $Oy$ это уравнение имеет вид $F_{\text{упр}}\sin\alpha = ma$ и $F_{\text{упр}}\cos\alpha - mg = 0$. По закону Гука $F_{\text{упр}} = k(l - l_0)$. Модуль центростремительного ускорения груза $a = \omega^2 l\sin\alpha$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$l_0 = \frac{g}{\omega^2\cos\alpha} - \frac{mg}{k\cos\alpha} = 15\text{ см}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image21.png" alt="Рис. 453" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+453';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 22 -->
+    <div class="task-card" id="task-22">
+      <div class="task-header"><span class="task-badge">Задача 22</span></div>
+      <div class="task-text">В7. К вершине конуса, который вращается с постоянной угловой скоростью $\omega = 5,0\text{ }\frac{\text{рад}}{\text{с}}$ вокруг вертикальной оси, прикреплен с помощью невесомой нерастяжимой нити маленький шарик (рис. 84). Угол между осью и образующей конуса $\alpha = 60^\circ$. Если при вращении конуса модуль силы натяжения нити в $n = 1,4$ раза больше модуля силы тяжести, действующей на шарик, то длина $l$ нити равна ... см.</div>
+      <div class="task-image-wrap">
+        <img src="image9.png" alt="Рис. 84" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+84';">
+      </div>
+      <div class="calc-row">
+        <label>Введите длину нити в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-22">
+          <button class="btn-check" onclick="validateCalculation(22)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-22"></div>
+      <button class="btn-solution-toggle" id="btn-sol-22" onclick="toggleSolution(22)">Показать Решение</button>
+      <div class="solution-box" id="sol-22">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В7. На рисунке 455 показаны силы, действующие на шарик. По второму закону Ньютона $\vec{F}_{\text{н}} + m\vec{g} + \vec{N} = m\vec{a}$. В проекциях на координатные оси $Ox$ и $Oy$ это уравнение имеет вид $F_{\text{н}}\sin\alpha - N\cos\alpha = ma$ и $F_{\text{н}}\cos\alpha + N\sin\alpha - mg = 0$. Модуль центростремительного ускорения шарика $a = \omega^2 l\sin\alpha$. Учитывая, что $F_{\text{н}} = nmg$, из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$l = \frac{g(n - \cos\alpha)}{\omega^2\sin^2\alpha} = 48\text{ см}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image22.png" alt="Рис. 455" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+455';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 23 -->
+    <div class="task-card" id="task-23">
+      <div class="task-header"><span class="task-badge">Задача 23</span></div>
+      <div class="task-text">В8. Поворот велотрека радиусом $R = 50\text{ м}$ профилирован так, что полотно велотрека наклонено в сторону поворота под углом $\alpha$ ($\operatorname{tg}\alpha = 0,45$). Если трением пренебречь, то модуль максимальной скорости $\upsilon_{\max}$ прохождения велосипедистами такого поворота равен ... $\frac{\text{км}}{\text{ч}}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль максимальной скорости в $\frac{\text{км}}{\text{ч}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-23">
+          <button class="btn-check" onclick="validateCalculation(23)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-23"></div>
+      <button class="btn-solution-toggle" id="btn-sol-23" onclick="toggleSolution(23)">Показать Решение</button>
+      <div class="solution-box" id="sol-23">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В8. На рисунке 456 показаны силы, действующие на велосипедиста вместе с велосипедом. По второму закону Ньютона $\vec{F} + m\vec{g} = m\vec{a}$. Из прямоугольного треугольника следует: $\operatorname{tg}\alpha = \frac{a}{g}$. Модуль центростремительного ускорения велосипедиста $a = \frac{\upsilon_{\max}^2}{R}$. Из записанных уравнений найдем ответ: $\upsilon_{\max} = 54\text{ }\frac{\text{км}}{\text{ч}}$.
+          <div class="task-image-wrap">
+            <img src="image23.png" alt="Рис. 456" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+456';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 24 -->
+    <div class="task-card" id="task-24">
+      <div class="task-header"><span class="task-badge">Задача 24</span></div>
+      <div class="task-text">В9. Поворот наклонного трека с углом наклона $\alpha = 45^\circ$ к горизонту имеет радиус закругления $R = 30\text{ м}$. Если коэффициент трения между колесами мотоцикла и покрытием трека $\mu = 0,50$, то модуль максимально допустимой скорости $\upsilon_{\max}$ движения мотоциклиста на повороте трека равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль максимально допустимой скорости в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-24">
+          <button class="btn-check" onclick="validateCalculation(24)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-24"></div>
+      <button class="btn-solution-toggle" id="btn-sol-24" onclick="toggleSolution(24)">Показать Решение</button>
+      <div class="solution-box" id="sol-24">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В9. На рисунке 457 показаны силы, действующие на мотоцикл вместе с мотоциклистом. По второму закону Ньютона $\vec{N} + \vec{F}_{\text{тр}} + m\vec{g} = m\vec{a}$. В проекциях на координатные оси $Ox$ и $Oy$ получим: $N\sin\alpha + F_{\text{тр}}\cos\alpha = ma$ и $N\cos\alpha - F_{\text{тр}}\sin\alpha - mg = 0$. Модуль силы трения $F_{\text{тр}} = \mu N$. Модуль центростремительного ускорения мотоцикла $a = \frac{\upsilon_{\max}^2}{R}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\upsilon_{\max} = \sqrt{\frac{gR(\operatorname{tg}\alpha + \mu)}{1 - \mu\operatorname{tg}\alpha}} = 30\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image24.png" alt="Рис. 457" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+457';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 25 -->
+    <div class="task-card" id="task-25">
+      <div class="task-header"><span class="task-badge">Задача 25</span></div>
+      <div class="task-text">В10. Полусфера вращается с постоянной угловой скоростью $\omega = 5,0\text{ }\frac{\text{рад}}{\text{с}}$ вокруг вертикальной оси (рис. 85). Вместе с полусферой вращается маленький шарик, находящийся внутри нее. Если силой трения, действующей на шарик, пренебречь, то расстояние $h$ от центра полусферы до горизонтальной плоскости, в которой обращается шарик, равно ... см.</div>
+      <div class="task-image-wrap">
+        <img src="image10.png" alt="Рис. 85" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+85';">
+      </div>
+      <div class="calc-row">
+        <label>Введите расстояние $h$ в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-25">
+          <button class="btn-check" onclick="validateCalculation(25)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-25"></div>
+      <button class="btn-solution-toggle" id="btn-sol-25" onclick="toggleSolution(25)">Показать Решение</button>
+      <div class="solution-box" id="sol-25">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В10. На рисунке 458 показаны силы, действующие на шарик. По второму закону Ньютона $\vec{N} + m\vec{g} = m\vec{a}$. Из подобных прямоугольных треугольников следует $\frac{a}{g} = \frac{r}{h}$. Модуль центростремительного ускорения $a = \omega^2 r$. Из записанных уравнений найдем ответ: $h = \frac{g}{\omega^2} = 40\text{ см}$.
+          <div class="task-image-wrap">
+            <img src="image25.png" alt="Рис. 458" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+458';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 26 -->
+    <div class="task-card" id="task-26">
+      <div class="task-header"><span class="task-badge">Задача 26</span></div>
+      <div class="task-text">В14. Мотоцикл движется по холмистому участку мототрассы. Радиус кривизны холма в верхней точке мототрассы $R = 45\text{ м}$. Коэффициент трения покоя между колесами мотоцикла и трассой $\mu = 0,60$. Если модуль скорости движения мотоцикла в верхней точке холма $\upsilon = 15\text{ }\frac{\text{м}}{\text{с}}$, то при пренебрежимо малой силе сопротивления воздуха модуль максимального горизонтального ускорения $a$ движения мотоцикла в этой точке равен ... $\frac{\text{дм}}{\text{с}^2}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль максимального горизонтального ускорения в $\frac{\text{дм}}{\text{с}^2}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-26">
+          <button class="btn-check" onclick="validateCalculation(26)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-26"></div>
+      <button class="btn-solution-toggle" id="btn-sol-26" onclick="toggleSolution(26)">Показать Решение</button>
+      <div class="solution-box" id="sol-26">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В14. На рисунке 462 показаны силы, действующие на мотоцикл с мотоциклистом. Из второго закона Ньютона следует: $F_{\text{тр. п}}^{\max} = ma_{\max}$ и $N - mg = -ma_{\text{ц}}$. Модуль максимальной силы трения, действующей на колеса мотоцикла, $F_{\text{тр. п}}^{\max} = \mu N$. Модуль центростремительного ускорения $a_{\text{ц}} = \frac{\upsilon^2}{R}$. Из записанных уравнений найдем ответ: $a_{\max} = 30\text{ }\frac{\text{дм}}{\text{с}^2}$.
+          <div class="task-image-wrap">
+            <img src="image26.png" alt="Рис. 462" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+462';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 27 -->
+    <div class="task-card" id="task-27">
+      <div class="task-header"><span class="task-badge">Задача 27</span></div>
+      <div class="task-text">В15. Каскадер ездит на мотоцикле по внутренней поверхности вертикальной стенки, имеющей форму цилиндра радиусом $R = 10\text{ м}$ (рис. 86). Траектория мотоцикла расположена в горизонтальной плоскости. Если коэффициент трения покоя между шинами мотоцикла и поверхностью цилиндра $\mu = 0,25$, то модуль минимальной скорости $\upsilon_{\min}$, с которой движется каскадер, равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="task-image-wrap">
+        <img src="image11.png" alt="Рис. 86" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+86';">
+      </div>
+      <div class="calc-row">
+        <label>Введите модуль минимальной скорости в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-27">
+          <button class="btn-check" onclick="validateCalculation(27)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-27"></div>
+      <button class="btn-solution-toggle" id="btn-sol-27" onclick="toggleSolution(27)">Показать Решение</button>
+      <div class="solution-box" id="sol-27">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В15. На рисунке 463 показаны силы, действующие на мотоцикл с каскадером. Из второго закона Ньютона следует: $F_{\text{тр. п}}^{\max} - mg = 0$ и $N = ma_{\text{ц}}$. Модуль максимальной силы трения покоя, действующей на колеса мотоцикла, $F_{\text{тр. п}}^{\max} = \mu N$. Модуль центростремительного ускорения мотоцикла $a_{\text{ц}} = \frac{\upsilon_{\min}^2}{R}$. Из записанных уравнений найдем ответ: $\upsilon_{\min} = 20\text{ }\frac{\text{м}}{\text{с}}$.
+          <div class="task-image-wrap">
+            <img src="image27.png" alt="Рис. 463" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+463';">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const testAnswers = {
+      1: 5,
+      2: 5,
+      3: 3,
+      4: 1,
+      5: 1,
+      6: 2,
+      7: 5,
+      8: 4,
+      9: 4,
+      10: 2,
+      11: 1,
+      12: 2,
+      13: 4,
+      14: 2,
+      15: 4,
+      16: 2
+    };
+
+    const calcAnswers = {
+      17: [6400],
+      18: [15],
+      19: [30],
+      20: [40],
+      21: [15],
+      22: [48],
+      23: [54, 15],
+      24: [30],
+      25: [40],
+      26: [30, 3],
+      27: [20]
+    };
+
+    function handleChoice(taskId, selectedVal, btnEl) {
+      const parent = btnEl.closest('.options-grid');
+      const allBtns = parent.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'incorrect');
+        b.disabled = true;
+      });
+
+      const correctVal = testAnswers[taskId];
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        fb.textContent = 'Правильно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        btnEl.classList.add('incorrect');
+        allBtns[correctVal - 1].classList.add('correct');
+        fb.textContent = 'Неверно, попробуйте еще раз или изучите решение.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function parseVal(str) {
+      if (!str) return NaN;
+      let s = str.trim().toLowerCase();
+      s = s.replace(/,/g, '.');
+      s = s.replace(/·|\*|x|х/g, '*');
+      s = s.replace(/\s+/g, '');
+      s = s.replace(/10\^([+-]?\d+)/g, '1e$1');
+      if (s.includes('*')) {
+        let parts = s.split('*');
+        if (parts.length === 2) {
+          let a = parseFloat(parts[0]);
+          let b = parseFloat(parts[1]);
+          if (!isNaN(a) && !isNaN(b)) return a * b;
+        }
+      }
+      return parseFloat(s);
+    }
+
+    function validateCalculation(taskId) {
+      const inp = document.getElementById('inp-' + taskId);
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+      const targets = calcAnswers[taskId];
+      const val = parseVal(inp.value);
+
+      if (isNaN(val)) {
+        fb.textContent = 'Пожалуйста, введите числовое значение.';
+        fb.className = 'feedback-msg incorrect';
+        return;
+      }
+
+      let isCorrect = false;
+      for (let t of targets) {
+        let eps = Math.abs(t) * 0.03;
+        if (eps < 0.05) eps = 0.05;
+        if (Math.abs(val - t) <= eps) {
+          isCorrect = true;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        fb.textContent = 'Верно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        fb.textContent = 'Неверно. Проверьте расчеты.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function toggleSolution(taskId) {
+      const sol = document.getElementById('sol-' + taskId);
+      const btn = document.getElementById('btn-sol-' + taskId);
+      if (!sol) return;
+      const isHidden = sol.style.display === 'none' || !sol.style.display;
+      sol.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Скрыть Решение' : 'Показать Решение';
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(sol, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+  <script src="../auth.js"></script>
+</body>
+</html>
