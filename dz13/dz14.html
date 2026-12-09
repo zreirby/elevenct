@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Давление. Гидростатика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initMath()"></script>
+  <style>
+    :root {
+      --bg-main: #090a10;
+      --card-bg: rgba(18, 22, 34, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .task-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .task-header {
+      margin-bottom: 18px;
+    }
+    .task-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .task-text {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .task-image-wrap {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .task-image-wrap img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .btn-option.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .btn-option.incorrect {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: #fda4af !important;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-row label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .calc-input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .calc-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-check {
+      background: var(--primary-gradient);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-check:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-check:active {
+      transform: translateY(0);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .feedback-msg.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .feedback-msg.incorrect {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #f87171;
+    }
+
+    .btn-solution-toggle {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-solution-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .solution-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .solution-title {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .solution-content {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">ДЗ</div>
+      <h1>Давление. Гидростатика</h1>
+      <p>Выберите вариант ответа или введите полученное числовое значение.</p>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task-1">
+      <div class="task-header"><span class="task-badge">Задача 1</span></div>
+      <div class="task-text">Масса скульптурного памятника (рис. 125), установленного белорусским космонавтам в Минске, $m = 6,0\text{ т}$. Если площадь основания скульптурной композиции, закрепленной на широкой плите, $S = 1,2\text{ м}^2$, то памятник оказывает на плиту давление $p$, равное:</div>
+      <div class="task-image-wrap">
+        <img src="image1.png" alt="Рис. 125" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+125';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(1, 1, this)">1) 7,2 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(1, 2, this)">2) 18 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(1, 3, this)">3) 25 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(1, 4, this)">4) 30 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(1, 5, this)">5) 50 кПа.</button>
+      </div>
+      <div class="feedback-msg" id="fb-1"></div>
+      <button class="btn-solution-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Показать Решение</button>
+      <div class="solution-box" id="sol-1">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Давление памятника на плиту:
+          <div class="math-scroll">$$p = \frac{mg}{S} = 50\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task-2">
+      <div class="task-header"><span class="task-badge">Задача 2</span></div>
+      <div class="task-text">В три одинаковые колбы налиты азотная кислота $\left(\rho_1 = 1,5\text{ }\frac{\text{г}}{\text{см}^3}\right)$, серная кислота $\left(\rho_2 = 1,8\text{ }\frac{\text{г}}{\text{см}^3}\right)$ и муравьиная кислота $\left(\rho_3 = 1,2\text{ }\frac{\text{г}}{\text{см}^3}\right)$ равного объема (рис. 126). Между гидростатическими давлениями кислот на дно колб выполняется соотношение, указанное под номером:</div>
+      <div class="task-image-wrap">
+        <img src="image2.png" alt="Рис. 126" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+126';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(2, 1, this)">1) $p_1 > p_2 > p_3$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 2, this)">2) $p_2 > p_1 > p_3$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 3, this)">3) $p_3 > p_1 > p_2$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 4, this)">4) $p_2 > p_3 > p_1$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 5, this)">5) $p_3 > p_2 > p_1$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-2"></div>
+      <button class="btn-solution-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Показать Решение</button>
+      <div class="solution-box" id="sol-2">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Так как гидростатическое давление прямо пропорционально плотности жидкости, то ответом является соотношение $p_2 > p_1 > p_3$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task-3">
+      <div class="task-header"><span class="task-badge">Задача 3</span></div>
+      <div class="task-text">В аквариум, основанием которого является прямоугольник со сторонами $a = 30\text{ см}$ и $b = 60\text{ см}$, налита вода плотностью $\rho = 1,0\text{ }\frac{\text{г}}{\text{см}^3}$. Высота $h$ слоя воды в прямоугольном аквариуме для случая, когда модуль силы давления на дно в 4 раза превышает модуль силы давления на переднюю (большую) стенку аквариума, равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(3, 1, this)">1) 0,10 м;</button>
+        <button class="btn-option" onclick="handleChoice(3, 2, this)">2) 0,15 м;</button>
+        <button class="btn-option" onclick="handleChoice(3, 3, this)">3) 0,20 м;</button>
+        <button class="btn-option" onclick="handleChoice(3, 4, this)">4) 0,25 м;</button>
+        <button class="btn-option" onclick="handleChoice(3, 5, this)">5) 0,30 м.</button>
+      </div>
+      <div class="feedback-msg" id="fb-3"></div>
+      <button class="btn-solution-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Показать Решение</button>
+      <div class="solution-box" id="sol-3">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Пусть $h$ — высота слоя воды в аквариуме. Тогда модуль силы давления воды на его дно
+          <div class="math-scroll">$$F_1 = p_1 S = \rho ghS = \rho ghab,$$</div>
+          где $p_1$ — давление на дно; $S$ — площадь дна аквариума.<br>
+          Давление на переднюю стенку аквариума линейно увеличивается от 0 до $\rho gh$. Среднее значение давления на переднюю стенку:
+          <div class="math-scroll">$$p_2 = \frac{0 + \rho gh}{2} = \frac{\rho gh}{2}.$$</div>
+          Модуль силы давления на переднюю стенку аквариума:
+          <div class="math-scroll">$$F_2 = p_2 S_{\text{ст}} = p_2 ha = \frac{\rho ghah}{2} = \frac{\rho gh^2 a}{2},$$</div>
+          где $S_{\text{ст}}$ — площадь части передней стенки аквариума, покрытой водой.<br>
+          Так как $F_1 = 4F_2$, то $\rho ghab = \frac{4\rho gh^2 a}{2}$, откуда
+          <div class="math-scroll">$$h = \frac{b}{2} = \frac{0,30\text{ м}}{2} = 0,15\text{ м}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task-4">
+      <div class="task-header"><span class="task-badge">Задача 4</span></div>
+      <div class="task-text">Если на большой поршень площадью $S_1 = 1000\text{ см}^2$ гидравлического пресса, заполненного водой, встанет человек массой $m = 70\text{ кг}$, то малый поршень (массой поршней пренебречь) площадью $S_2 = 10\text{ см}^2$ поднимется на высоту $h_1$, равную:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(4, 1, this)">1) 7,0 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 2, this)">2) 0,70 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 3, this)">3) 0,80 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 4, this)">4) 6,0 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 5, this)">5) 0,60 м.</button>
+      </div>
+      <div class="feedback-msg" id="fb-4"></div>
+      <button class="btn-solution-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Показать Решение</button>
+      <div class="solution-box" id="sol-4">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Гидравлический пресс представляет собой сообщающиеся сосуды (цилиндры) разного диаметра. Вначале поршни были на одном уровне, так как давления, создаваемые этими поршнями, были одинаковы. Когда на большой поршень встанет человек, он создаст на воду дополнительное давление $p_2 = \frac{mg}{S_2}$, которое в соответствии с законом Паскаля передастся водой по всем направлениям одинаково. В результате из большого цилиндра часть воды перейдет в малый до тех пор, пока гидростатическое давление столба высотой $h_1$ не станет равным давлению $p_2$.<br>
+          Таким образом,
+          <div class="math-scroll">$$\rho gh_1 = \frac{mg}{S_2},\text{ откуда } h_1 = \frac{mg}{S_2 \rho g} = \frac{m}{S_2 \rho};$$</div>
+          <div class="math-scroll">$$h_1 = \frac{70\text{ кг}}{1000 \cdot 10^{-4}\text{ м}^2 \cdot 1000\text{ }\frac{\text{кг}}{\text{м}^3}} = 0,70\text{ м}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task-5">
+      <div class="task-header"><span class="task-badge">Задача 5</span></div>
+      <div class="task-text">В сообщающиеся сосуды налита ртуть $\left(\rho_{\text{рт}} = 13,6\cdot 10^3\text{ }\frac{\text{кг}}{\text{м}^3}\right)$, поверх которой в одном из них находится вода $\left(\rho_{\text{в}} = 1,0\cdot 10^3\text{ }\frac{\text{кг}}{\text{м}^3}\right)$. Если разность уровней ртути $\Delta h = 15\text{ мм}$, то высота $H$ столба воды равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(5, 1, this)">1) 0,10 м;</button>
+        <button class="btn-option" onclick="handleChoice(5, 2, this)">2) 0,20 м;</button>
+        <button class="btn-option" onclick="handleChoice(5, 3, this)">3) 0,40 м;</button>
+        <button class="btn-option" onclick="handleChoice(5, 4, this)">4) 0,66 м;</button>
+        <button class="btn-option" onclick="handleChoice(5, 5, this)">5) 0,060 м.</button>
+      </div>
+      <div class="feedback-msg" id="fb-5"></div>
+      <button class="btn-solution-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Показать Решение</button>
+      <div class="solution-box" id="sol-5">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На горизонтальной плоскости $OO_1$ (рис. 1.148) давление слева и справа одинаково, и уровни жидкостей не перемещаются. Поэтому:
+          <div class="math-scroll">$$\rho_{\text{в}}gH = \rho_{\text{рт}}g\Delta h,\text{ откуда}$$</div>
+          <div class="math-scroll">$$H = \frac{\rho_{\text{рт}}}{\rho_{\text{в}}}\Delta h = \frac{13,6\cdot 10^3\text{ }\frac{\text{кг}}{\text{м}^3}}{1,0\cdot 10^3\text{ }\frac{\text{кг}}{\text{м}^3}} \cdot 15\cdot 10^{-3}\text{ м} = 0,20\text{ м}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image3.png" alt="Рис. 1.148" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.148';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task-6">
+      <div class="task-header"><span class="task-badge">Задача 6</span></div>
+      <div class="task-text">В вертикальный цилиндрический сосуд налиты вода $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ и несмешивающийся с ней керосин $\left(\rho_{\text{к}} = 0,80\text{ }\frac{\text{г}}{\text{см}^3}\right)$, массы которых одинаковы. Если общая высота столба жидкостей в сосуде $h = 54\text{ см}$, то гидростатическое давление $p$ на дно сосуда равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(6, 1, this)">1) 2,7 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 2, this)">2) 4,0 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 3, this)">3) 4,8 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 4, this)">4) 4,9 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(6, 5, this)">5) 9,7 кПа.</button>
+      </div>
+      <div class="feedback-msg" id="fb-6"></div>
+      <button class="btn-solution-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Показать Решение</button>
+      <div class="solution-box" id="sol-6">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Гидростатическое давление на дно сосуда $p = \rho_{\text{к}}gh_{\text{к}} + \rho_{\text{в}}gh_{\text{в}}$. Чтобы определить высоту столба керосина $h_{\text{к}}$ и воды $h_{\text{в}}$, запишем два уравнения: $h = h_{\text{к}} + h_{\text{в}}$ и $\rho_{\text{к}}h_{\text{к}}S = \rho_{\text{в}}h_{\text{в}}S$. Отсюда $h_{\text{к}} = \frac{\rho_{\text{в}}h}{\rho_{\text{к}} + \rho_{\text{в}}}$ и $h_{\text{в}} = \frac{\rho_{\text{к}}h}{\rho_{\text{к}} + \rho_{\text{в}}}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$p = \frac{2\rho_{\text{к}}\rho_{\text{в}}hg}{\rho_{\text{к}} + \rho_{\text{в}}} = 4,8\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task-7">
+      <div class="task-header"><span class="task-badge">Задача 7</span></div>
+      <div class="task-text">Если атмосферное давление $p_0 = 100\text{ кПа}$, то давление в озере $\left(\text{плотность воды } \rho = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ в $n = 1,8$ раза больше атмосферного давления на глубине $h$, равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(7, 1, this)">1) 4 м;</button>
+        <button class="btn-option" onclick="handleChoice(7, 2, this)">2) 8 м;</button>
+        <button class="btn-option" onclick="handleChoice(7, 3, this)">3) 9 м;</button>
+        <button class="btn-option" onclick="handleChoice(7, 4, this)">4) 13 м;</button>
+        <button class="btn-option" onclick="handleChoice(7, 5, this)">5) 18 м.</button>
+      </div>
+      <div class="feedback-msg" id="fb-7"></div>
+      <button class="btn-solution-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Показать Решение</button>
+      <div class="solution-box" id="sol-7">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Давление в озере на глубине $h$ равно сумме атмосферного и гидростатического давлений: $p = p_0 + \rho gh$. Учитывая, что $p = np_0$, найдем ответ:
+          <div class="math-scroll">$$h = \frac{(n-1)p_0}{\rho g} = 8\text{ м}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task-8">
+      <div class="task-header"><span class="task-badge">Задача 8</span></div>
+      <div class="task-text">Сначала в вертикальные сообщающиеся сосуды равного поперечного сечения налили воду $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Затем в один из сосудов добавили керосин $\left(\rho_{\text{к}} = 0,80\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Если после этого уровень воды в другом сосуде поднялся на высоту $\Delta h = 8\text{ см}$, то разность верхних уровней $\Delta H$ жидкостей в сосудах стала равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(8, 1, this)">1) 0 мм;</button>
+        <button class="btn-option" onclick="handleChoice(8, 2, this)">2) 20 мм;</button>
+        <button class="btn-option" onclick="handleChoice(8, 3, this)">3) 40 мм;</button>
+        <button class="btn-option" onclick="handleChoice(8, 4, this)">4) 80 мм;</button>
+        <button class="btn-option" onclick="handleChoice(8, 5, this)">5) 16 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-8"></div>
+      <button class="btn-solution-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Показать Решение</button>
+      <div class="solution-box" id="sol-8">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На нижней границе раздела жидкостей гидростатические давления одинаковы. Используя рисунок 497, запишем уравнение: $\rho_{\text{к}}gh_{\text{к}} = \rho_{\text{в}}g2\Delta h$. Отсюда высота столба керосина:
+          <div class="math-scroll">$$h_{\text{к}} = \frac{2\rho_{\text{в}}\Delta h}{\rho_{\text{к}}} = 20\text{ см}.$$</div>
+          Разность уровней керосина и воды:
+          <div class="math-scroll">$$\Delta H = h_{\text{к}} - 2\Delta h = 40\text{ мм}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image4.png" alt="Рис. 497" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+497';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task-9">
+      <div class="task-header"><span class="task-badge">Задача 9</span></div>
+      <div class="task-text">В вертикальных сообщающихся сосудах равного поперечного сечения находится ртуть $\left(\rho_{\text{р}} = 13,6\text{ }\frac{\text{г}}{\text{см}^3}\right)$, частично заполняющая сосуды. Если в один сосуд налить столб масла $\left(\rho_{\text{м}} = 0,90\text{ }\frac{\text{г}}{\text{см}^3}\right)$ высотой $h_{\text{м}} = 30\text{ см}$, а в другой — столб воды $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ высотой $h_{\text{в}} = 20,2\text{ см}$, то разность $\Delta h$ уровней ртути в сосудах станет равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(9, 1, this)">1) 1,0 мм;</button>
+        <button class="btn-option" onclick="handleChoice(9, 2, this)">2) 2,1 мм;</button>
+        <button class="btn-option" onclick="handleChoice(9, 3, this)">3) 4,0 мм;</button>
+        <button class="btn-option" onclick="handleChoice(9, 4, this)">4) 5,0 мм;</button>
+        <button class="btn-option" onclick="handleChoice(9, 5, this)">5) 7,2 мм.</button>
+      </div>
+      <div class="feedback-msg" id="fb-9"></div>
+      <button class="btn-solution-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Показать Решение</button>
+      <div class="solution-box" id="sol-9">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 498 показано расположение жидкостей в сообщающихся сосудах. Давления жидкостей в левом и правом сосудах на уровне $AB$ одинаковы. Значит, $\rho_{\text{м}}gh_{\text{м}} = \rho_{\text{в}}gh_{\text{в}} + \rho_{\text{р}}g\Delta h$. Отсюда:
+          <div class="math-scroll">$$\Delta h = \frac{\rho_{\text{м}}h_{\text{м}} - \rho_{\text{в}}h_{\text{в}}}{\rho_{\text{р}}} = 5,0\text{ мм}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image5.png" alt="Рис. 498" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+498';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task-10">
+      <div class="task-header"><span class="task-badge">Задача 10</span></div>
+      <div class="task-text">В открытые цилиндрические сосуды, диаметры которых различаются в два раза, налита ртуть $\left(\rho_{\text{р}} = 13,6\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Если в узкий сосуд поверх ртути налить слой воды $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ высотой $h_{\text{в}} = 68\text{ см}$, то уровень ртути в широком сосуде по сравнению с первоначальным поднимется на высоту $\Delta h_2$, равную:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(10, 1, this)">1) 10 мм;</button>
+        <button class="btn-option" onclick="handleChoice(10, 2, this)">2) 12 мм;</button>
+        <button class="btn-option" onclick="handleChoice(10, 3, this)">3) 14 мм;</button>
+        <button class="btn-option" onclick="handleChoice(10, 4, this)">4) 16 мм;</button>
+        <button class="btn-option" onclick="handleChoice(10, 5, this)">5) 20 мм.</button>
+      </div>
+      <div class="feedback-msg" id="fb-10"></div>
+      <button class="btn-solution-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Показать Решение</button>
+      <div class="solution-box" id="sol-10">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На границе раздела жидкостей (рис. 499) гидростатические давления равны: $p_{\text{в}} = p_{\text{р}}$. Давление воды $p_{\text{в}} = \rho_{\text{в}}gh_{\text{в}}$. Давление ртути $p_{\text{р}} = \rho_{\text{р}}g(\Delta h_1 + \Delta h_2)$, где $\Delta h_1$ — высота, на которую опустился уровень ртути в узком сосуде; $\Delta h_2$ — высота, на которую поднялся уровень ртути в широком сосуде. Уменьшение объема ртути в узком сосуде равно увеличению объема ртути в широком сосуде. Значит,
+          <div class="math-scroll">$$\frac{\pi d_1^2}{4}\Delta h_1 = \frac{\pi d_2^2}{4}\Delta h_2.$$</div>
+          Учитывая, что диаметр $d_2 = 2d_1$, получим $\Delta h_1 = 4\Delta h_2$. Выполнив математические преобразования, получим: $\rho_{\text{р}}5\Delta h_2 = \rho_{\text{в}}h_{\text{в}}$. Отсюда найдем ответ:
+          <div class="math-scroll">$$\Delta h_2 = \frac{\rho_{\text{в}}h_{\text{в}}}{5\rho_{\text{р}}} = 10\text{ мм}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image6.png" alt="Рис. 499" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+499';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="task-card" id="task-11">
+      <div class="task-header"><span class="task-badge">Задача 11</span></div>
+      <div class="task-text">На поверхности Земли атмосферное давление $p_0 = 760\text{ мм рт. ст.}$ Если барометр на дне шахты показывает давление $p = 785\text{ мм рт. ст.}$, то глубина $h$ шахты равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(11, 1, this)">1) 25 м;</button>
+        <button class="btn-option" onclick="handleChoice(11, 2, this)">2) 120 м;</button>
+        <button class="btn-option" onclick="handleChoice(11, 3, this)">3) 200 м;</button>
+        <button class="btn-option" onclick="handleChoice(11, 4, this)">4) 240 м;</button>
+        <button class="btn-option" onclick="handleChoice(11, 5, this)">5) 300 м.</button>
+      </div>
+      <div class="feedback-msg" id="fb-11"></div>
+      <button class="btn-solution-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Показать Решение</button>
+      <div class="solution-box" id="sol-11">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Учитывая, что при каждом опускании вниз на 12 м атмосферное давление возрастает на 1 мм рт. ст., искомая глубина шахты:
+          <div class="math-scroll">$$h = 25\text{ мм рт. ст.} \cdot 12\text{ }\frac{\text{м}}{\text{мм рт. ст.}} = 300\text{ м}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="task-card" id="task-12">
+      <div class="task-header"><span class="task-badge">Задача 12</span></div>
+      <div class="task-text">Плот состоит из $N = 20$ цилиндрических бревен длиной $l = 4,0\text{ м}$ и площадью поперечного сечения $S = 3,0\text{ дм}^2$ каждое. Плотность дерева $\rho_1 = 600\text{ }\frac{\text{кг}}{\text{м}^3}$, плотность воды $\rho_2 = 1,0\text{ }\frac{\text{г}}{\text{см}^3}$. Максимальная масса $m$ груза, который можно перевозить на этом плоту, не замочив груз, равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(12, 1, this)">1) 0,60 т;</button>
+        <button class="btn-option" onclick="handleChoice(12, 2, this)">2) 0,96 т;</button>
+        <button class="btn-option" onclick="handleChoice(12, 3, this)">3) 1,2 т;</button>
+        <button class="btn-option" onclick="handleChoice(12, 4, this)">4) 1,4 т;</button>
+        <button class="btn-option" onclick="handleChoice(12, 5, this)">5) 2,4 т.</button>
+      </div>
+      <div class="feedback-msg" id="fb-12"></div>
+      <button class="btn-solution-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Показать Решение</button>
+      <div class="solution-box" id="sol-12">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Если на плоту будет находиться груз максимальной массы, то плот полностью погрузится в воду. На плот будут действовать сила тяжести $m_1\vec{g}$, сила Архимеда $\vec{F}_{\text{A}}$ и вес $\vec{P}$ груза. По второму закону Ньютона $F_{\text{A}} = m_1 g + P$. Масса плота $m_1 = \rho_1 NlS$, модуль силы Архимеда $F_{\text{A}} = \rho_2 gNlS$, модуль веса груза $P = mg$. Из записанных уравнений получим: $\rho_2 NlS = \rho_1 NlS + m$. Отсюда найдем ответ:
+          <div class="math-scroll">$$m = NlS(\rho_2 - \rho_1) = 0,96\text{ т}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 13 -->
+    <div class="task-card" id="task-13">
+      <div class="task-header"><span class="task-badge">Задача 13</span></div>
+      <div class="task-text">Айсберг плавает в воде. Плотность льда $\rho_{\text{л}} = 0,90\text{ }\frac{\text{г}}{\text{см}^3}$, плотность воды $\rho_{\text{в}} = 1,03\text{ }\frac{\text{г}}{\text{см}^3}$. Если объем надводной части айсберга $V = 1,3\cdot 10^3\text{ м}^3$, то его масса $m$ равна ... кг.</div>
+      <div class="calc-row">
+        <label>Введите массу айсберга в килограммах ($\text{кг}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-13">
+          <button class="btn-check" onclick="validateCalculation(13)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-13"></div>
+      <button class="btn-solution-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Показать Решение</button>
+      <div class="solution-box" id="sol-13">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из второго закона Ньютона следует: $F_{\text{A}} = mg$. Модуль силы Архимеда $F_{\text{A}} = \rho_{\text{в}}gV_{\text{п}}$. Объем айсберга, погруженный в воду, $V_{\text{п}} = \frac{m}{\rho_{\text{л}}} - V$.<br>
+          Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$m = \frac{V\rho_{\text{в}}\rho_{\text{л}}}{\rho_{\text{в}} - \rho_{\text{л}}} = 9,27\cdot 10^6\text{ кг}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 14 -->
+    <div class="task-card" id="task-14">
+      <div class="task-header"><span class="task-badge">Задача 14</span></div>
+      <div class="task-text">Деревянный брусок, плавая в керосине $\left(\rho_1 = 0,80\text{ }\frac{\text{г}}{\text{см}^3}\right)$, погружается в него на часть своего объема $\eta_1 = 95\text{ }\%$. Если брусок будет плавать в воде $\left(\rho_2 = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$, то часть его объема, погруженная в воду, от всего объема бруска будет составлять $\eta_2$, равное:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(14, 1, this)">1) 76 %;</button>
+        <button class="btn-option" onclick="handleChoice(14, 2, this)">2) 80 %;</button>
+        <button class="btn-option" onclick="handleChoice(14, 3, this)">3) 84 %;</button>
+        <button class="btn-option" onclick="handleChoice(14, 4, this)">4) 90 %;</button>
+        <button class="btn-option" onclick="handleChoice(14, 5, this)">5) 95 %.</button>
+      </div>
+      <div class="feedback-msg" id="fb-14"></div>
+      <button class="btn-solution-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Показать Решение</button>
+      <div class="solution-box" id="sol-14">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>1. Запишем условие плавания тел</strong><br>
+          Когда тело плавает на поверхности жидкости, действующая на него сила тяжести уравновешивается силой Архимеда:
+          <div class="math-scroll">$$F_{\text{т}} = F_{\text{A}}$$</div>
+          <div class="math-scroll">$$m \cdot g = \rho_{\text{ж}} \cdot g \cdot V_{\text{погр}}$$</div>
+          <strong>2. Выразим массу бруска через его плотность и полный объём</strong><br>
+          Пусть $\rho_{\text{бр}}$ — плотность деревянного бруска, а $V$ — его полный объём. Тогда масса бруска равна $m = \rho_{\text{бр}} \cdot V$. Подставим это в условие плавания и сократим на ускорение свободного падения $g$:
+          <div class="math-scroll">$$\rho_{\text{бр}} \cdot V = \rho_{\text{ж}} \cdot V_{\text{погр}}$$</div>
+          Отсюда доля погружённого объёма $\eta$ равна отношению плотности бруска к плотности жидкости:
+          <div class="math-scroll">$$\eta = \frac{V_{\text{погр}}}{V} = \frac{\rho_{\text{бр}}}{\rho_{\text{ж}}}$$</div>
+          <strong>3. Применим формулу для керосина и воды</strong><br>
+          Так как сам брусок не меняется (его плотность $\rho_{\text{бр}}$ постоянна), произведение плотности жидкости на долю погружённого объёма в обоих случаях одинаково ($\rho_{\text{бр}} = \rho_1 \cdot \eta_1 = \rho_2 \cdot \eta_2$):
+          <div class="math-scroll">$$\rho_1 \cdot \eta_1 = \rho_2 \cdot \eta_2$$</div>
+          <strong>4. Вычислим искомое значение $\eta_2$</strong><br>
+          Выразим $\eta_2$ и подставим числовые данные из условия ($\rho_1 = 0,80\text{ г/см}^3$, $\eta_1 = 95\%$, $\rho_2 = 1,0\text{ г/см}^3$):
+          <div class="math-scroll">$$\eta_2 = \frac{\rho_1 \cdot \eta_1}{\rho_2} = \frac{0,80 \cdot 95\%}{1,0} = 76\%$$</div>
+          <div class="task-image-wrap">
+            <img src="image7.png" alt="Схема плавания бруска" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 15 -->
+    <div class="task-card" id="task-15">
+      <div class="task-header"><span class="task-badge">Задача 15</span></div>
+      <div class="task-text">Сноубордист массой $m = 80\text{ кг}$ катается по специальному сооружению — хафпайпу (половина трубы), радиус кривизны которого $R = 10\text{ м}$. Если модуль скорости сноубордиста в нижней точке хафпайпа $\upsilon = 10\text{ }\frac{\text{м}}{\text{с}}$, а площадь опоры сноуборда $S = 0,32\text{ м}^2$, то давление $p$, производимое сноубордистом на хафпайп в нижней точке траектории, равно ... кПа.</div>
+      <div class="calc-row">
+        <label>Введите давление в килопаскалях ($\text{кПа}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-15">
+          <button class="btn-check" onclick="validateCalculation(15)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-15"></div>
+      <button class="btn-solution-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Показать Решение</button>
+      <div class="solution-box" id="sol-15">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Давление $p = \frac{F}{S}$. По законам Ньютона $F = mg + m\frac{\upsilon^2}{R}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$p = 5\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 16 -->
+    <div class="task-card" id="task-16">
+      <div class="task-header"><span class="task-badge">Задача 16</span></div>
+      <div class="task-text">В вертикальном цилиндрическом сосуде с водой $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ плавал кусок льда с вмерзшим в него металлическим шариком. Плотность вещества шарика $\rho = 12\text{ }\frac{\text{г}}{\text{см}^3}$. После таяния льда уровень воды в сосуде понизился на высоту $|\Delta h| = 5,0\text{ мм}$. Если площадь дна сосуда $S = 110\text{ см}^2$, то масса $m$ шарика равна ... г.</div>
+      <div class="calc-row">
+        <label>Введите массу шарика в граммах ($\text{г}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-16">
+          <button class="btn-check" onclick="validateCalculation(16)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-16"></div>
+      <button class="btn-solution-toggle" id="btn-sol-16" onclick="toggleSolution(16)">Показать Решение</button>
+      <div class="solution-box" id="sol-16">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Так как плотность вещества шарика больше плотности воды, то после таяния льда шарик потонет. Так как общий вес содержимого сосуда не изменяется, то модуль силы $N$, с которой дно действует на шарик, равно модулю уменьшения силы гидростатического давления $|\Delta F|$ на дно сосуда: $N = |\Delta F|$, где $|\Delta F| = \rho_{\text{в}}g|\Delta h|S$. На шарик действуют сила Архимеда $\vec{F}_{\text{A}}$, сила тяжести $m\vec{g}$ и сила реакции дна $\vec{N}$. По второму закону Ньютона $F_{\text{A}} + N = mg$. Модуль силы Архимеда $F_{\text{A}} = \rho_{\text{в}}gV$. Масса шарика $m = \rho V$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$m = \frac{\rho\rho_{\text{в}}|\Delta h|S}{\rho - \rho_{\text{в}}} = 60\text{ г}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 17 -->
+    <div class="task-card" id="task-17">
+      <div class="task-header"><span class="task-badge">Задача 17</span></div>
+      <div class="task-text">В сосуд с водой $\left(\rho_{\text{в}} = 1,00\text{ }\frac{\text{г}}{\text{см}^3}\right)$ вставлена вертикальная трубка (рис. 131), в которую налили масло $\left(\rho_{\text{м}} = 0,90\text{ }\frac{\text{г}}{\text{см}^3}\right)$ массой $m = 72\text{ г}$. Если площадь поперечного сечения трубки $S = 2,0\text{ см}^2$, то разность высот $\Delta h$ между уровнем масла в трубке и уровнем воды в сосуде равна ... мм.</div>
+      <div class="task-image-wrap">
+        <img src="image8.png" alt="Рис. 131" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+131';">
+      </div>
+      <div class="calc-row">
+        <label>Введите разность высот в миллиметрах ($\text{мм}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-17">
+          <button class="btn-check" onclick="validateCalculation(17)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-17"></div>
+      <button class="btn-solution-toggle" id="btn-sol-17" onclick="toggleSolution(17)">Показать Решение</button>
+      <div class="solution-box" id="sol-17">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Рассматривая трубку с маслом и сосуд с водой (рис. 507) как сообщающиеся сосуды, можно записать уравнение: $\frac{mg}{S} = \rho_{\text{в}}gH$, где $H$ — глубина погружения трубки в воду. Масса масла в трубке $m = \rho_{\text{м}}(\Delta h + H)S$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$|\Delta h| = \frac{m(\rho_{\text{в}} - \rho_{\text{м}})}{\rho_{\text{м}}\rho_{\text{в}}S} = 40\text{ мм}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image9.png" alt="Рис. 507" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+507';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 18 -->
+    <div class="task-card" id="task-18">
+      <div class="task-header"><span class="task-badge">Задача 18</span></div>
+      <div class="task-text">Полый пластилиновый $\left(\rho_{\text{п}} = 2,50\text{ }\frac{\text{г}}{\text{см}^3}\right)$ шар плавает в воде $\left(\rho_{\text{в}} = 1,00\text{ }\frac{\text{г}}{\text{см}^3}\right)$, погрузившись в нее на $\varepsilon = 70\text{ }\%$ своего объема. Если объем шара $V = 1,00\text{ дм}^3$, то объем полости $V_{\text{пол}}$ равен ... $\text{см}^3$.</div>
+      <div class="calc-row">
+        <label>Введите объем полости в кубических сантиметрах ($\text{см}^3$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-18">
+          <button class="btn-check" onclick="validateCalculation(18)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-18"></div>
+      <button class="btn-solution-toggle" id="btn-sol-18" onclick="toggleSolution(18)">Показать Решение</button>
+      <div class="solution-box" id="sol-18">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Модуль силы Архимеда, действующей на шар, $F_{\text{A}} = \rho_{\text{в}}g0,70V$; модуль силы тяжести, действующей на шар, $mg = \rho_{\text{п}}(V - V_{\text{пол}})g$.<br>
+          По второму закону Ньютона $F_{\text{A}} = mg$. Из записанных уравнений найдем объем полости:
+          <div class="math-scroll">$$V_{\text{пол}} = \frac{(\rho_{\text{п}} - 0,70\rho_{\text{в}})V}{\rho_{\text{п}}} = 720\text{ см}^3.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 19 -->
+    <div class="task-card" id="task-19">
+      <div class="task-header"><span class="task-badge">Задача 19</span></div>
+      <div class="task-text">Однородный кубик, длина ребра которого $a = 10,0\text{ см}$ и плотность $\rho = 2500\text{ }\frac{\text{кг}}{\text{м}^3}$, лежит на дне. Высота уровня воды над верхней гранью кубика $h = 20,0\text{ см}$. Вода под кубик не подтекает. Если атмосферное давление $p_0 = 100\text{ кПа}$, а плотность воды $\rho_{\text{в}} = 1000\text{ }\frac{\text{кг}}{\text{м}^3}$, то модуль силы давления $F$ кубика на дно сосуда составляет:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(19, 1, this)">1) 1,04 кН;</button>
+        <button class="btn-option" onclick="handleChoice(19, 2, this)">2) 2,09 кН;</button>
+        <button class="btn-option" onclick="handleChoice(19, 3, this)">3) 3,14 кН;</button>
+        <button class="btn-option" onclick="handleChoice(19, 4, this)">4) 522 Н;</button>
+        <button class="btn-option" onclick="handleChoice(19, 5, this)">5) 261 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-19"></div>
+      <button class="btn-solution-toggle" id="btn-sol-19" onclick="toggleSolution(19)">Показать Решение</button>
+      <div class="solution-box" id="sol-19">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Так как вода не подтекает под кубик, то выталкивающая сила не возникает. Давление на верхнюю грань кубика состоит из атмосферного и гидростатического давлений:
+          <div class="math-scroll">$$p = p_0 + p_{\text{гидр}} = p_0 + \rho_{\text{в}}gh.$$</div>
+          Модуль силы $F$, действующей на дно сосуда со стороны кубика:
+          <div class="math-scroll">$$F = pS + mg,$$</div>
+          где $S = a^2$ — площадь основания кубика; $m = \rho_{\text{т}}a^3$ — масса кубика. Тогда
+          <div class="math-scroll">$$F = (p_0 + \rho_{\text{в}}gh)a^2 + \rho_{\text{т}}ga^3 =$$</div>
+          <div class="math-scroll">$$= \left(1,00\cdot 10^5\text{ Па} + 1000\text{ }\frac{\text{кг}}{\text{м}^3}\cdot 9,80\text{ }\frac{\text{м}}{\text{с}^2}\cdot 0,200\text{ м}\right)\cdot 0,100^2\text{ м}^2 + 2500\text{ }\frac{\text{кг}}{\text{м}^3}\cdot 9,80\text{ }\frac{\text{м}}{\text{с}^2}\cdot 0,100^3\text{ м}^3 = 1,04\text{ кН}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 20 -->
+    <div class="task-card" id="task-20">
+      <div class="task-header"><span class="task-badge">Задача 20</span></div>
+      <div class="task-text">Два шара одинаковых объемов, полностью находящиеся в жидкости, соединены легкой нерастяжимой нитью и опускаются равномерно и вертикально один над другим. Если массы шаров $m_1 = 1,6\text{ кг}$ и $m_2 = 2,0\text{ кг}$, а силами сопротивления жидкости можно пренебречь, то модуль силы упругости $F_{\text{упр}}$ нити равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(20, 1, this)">1) 1,0 Н;</button>
+        <button class="btn-option" onclick="handleChoice(20, 2, this)">2) 2,0 Н;</button>
+        <button class="btn-option" onclick="handleChoice(20, 3, this)">3) 2,8 Н;</button>
+        <button class="btn-option" onclick="handleChoice(20, 4, this)">4) 4,0 Н;</button>
+        <button class="btn-option" onclick="handleChoice(20, 5, this)">5) 18 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-20"></div>
+      <button class="btn-solution-toggle" id="btn-sol-20" onclick="toggleSolution(20)">Показать Решение</button>
+      <div class="solution-box" id="sol-20">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На каждый из шаров действуют силы тяжести $m_1\vec{g}$ и $m_2\vec{g}$, силы упругости $\vec{F}_{\text{упр}1}$ и $\vec{F}_{\text{упр}2}$ нитей, а также выталкивающие силы $\vec{F}_{\text{A}1}$ и $\vec{F}_{\text{A}2}$ (рис. 1.150).<br>
+          Основное уравнение динамики для каждого из шаров в проекциях на ось $Oy$ имеет вид:
+          <div class="math-scroll">$$m_1 g + F_{\text{упр}1} - F_{\text{A}1} = 0;$$</div>
+          <div class="math-scroll">$$m_2 g - F_{\text{упр}2} - F_{\text{A}2} = 0.$$</div>
+          Так как объемы шаров одинаковы, то модули выталкивающих сил одинаковы: $F_{\text{A}1} = F_{\text{A}2}$. Нить нерастяжимая, поэтому модули сил упругости также одинаковы: $F_{\text{упр}1} = F_{\text{упр}2} = F_{\text{упр}}$.<br>
+          Вычитая из первого уравнения второе, получим:
+          <div class="math-scroll">$$m_1 g - m_2 g + 2F_{\text{упр}} = 0,$$</div>
+          откуда
+          <div class="math-scroll">$$F_{\text{упр}} = \frac{g(m_2 - m_1)}{2} = \frac{9,8\text{ }\frac{\text{м}}{\text{с}^2}\cdot(2,0\text{ кг} - 1,6\text{ кг})}{2} = 2,0\text{ Н}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image10.png" alt="Рис. 1.150" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.150';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 21 -->
+    <div class="task-card" id="task-21">
+      <div class="task-header"><span class="task-badge">Задача 21</span></div>
+      <div class="task-text">Шар, модуль веса которого $P = 8\text{ Н}$, лежит на дне сосуда с водой $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Плотность материала шара $\rho = 0,8\text{ }\frac{\text{г}}{\text{см}^3}$. Если шар наполовину погружен в воду, то модуль силы $F_{\text{д}}$ давления шара на дно сосуда равен ... Н.</div>
+      <div class="calc-row">
+        <label>Введите модуль силы давления в ньютонах ($\text{Н}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-21">
+          <button class="btn-check" onclick="validateCalculation(21)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-21"></div>
+      <button class="btn-solution-toggle" id="btn-sol-21" onclick="toggleSolution(21)">Показать Решение</button>
+      <div class="solution-box" id="sol-21">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На шар действуют сила тяжести $m\vec{g}$, сила Архимеда $\vec{F}_{\text{A}}$ и сила реакции дна $\vec{F}$. По второму закону Ньютона $F_{\text{A}} + F - mg = 0$. По третьему закону Ньютона $\vec{F} = -\vec{F}_{\text{д}}$. Масса шара $m = \rho V$, модуль силы Архимеда $F_{\text{A}} = \rho_{\text{в}}g\frac{V}{2}$. Модуль силы тяжести численно равен модулю веса шара: $mg = P$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$F_{\text{д}} = P\left(1 - \frac{\rho_{\text{в}}}{2\rho}\right) = 3\text{ Н}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 22 -->
+    <div class="task-card" id="task-22">
+      <div class="task-header"><span class="task-badge">Задача 22</span></div>
+      <div class="task-text">Деревянный $\left(\rho = 500\text{ }\frac{\text{кг}}{\text{м}^3}\right)$ шарик объемом $V = 1,00\text{ см}^3$ равномерно всплывает в жидкости. Если при перемещении шарика на расстояние $\Delta r = 2,00\text{ м}$ выделяется количество теплоты $Q = 8,00\text{ мДж}$, то плотность $\rho_0$ жидкости равна ... $\frac{\text{кг}}{\text{м}^3}$.</div>
+      <div class="calc-row">
+        <label>Введите плотность жидкости в $\frac{\text{кг}}{\text{м}^3}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-22">
+          <button class="btn-check" onclick="validateCalculation(22)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-22"></div>
+      <button class="btn-solution-toggle" id="btn-sol-22" onclick="toggleSolution(22)">Показать Решение</button>
+      <div class="solution-box" id="sol-22">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На шарик действуют сила тяжести $m\vec{g}$, сила Архимеда $\vec{F}_{\text{A}}$ и сила сопротивления жидкости $\vec{F}$. Применяя второй закон Ньютона, запишем уравнение в векторном виде: $m\vec{g} + \vec{F}_{\text{A}} + \vec{F} = 0$ и в скалярном виде (в проекциях на вертикальную ось): $F_{\text{A}} = mg + F$. Масса шарика $m = \rho V$, модуль силы Архимеда $F_{\text{A}} = \rho_0 gV$. Преобразовав записанные уравнения, получим: $\rho_0 Vg = \rho Vg + F$. Отсюда $F = (\rho_0 - \rho)gV$. Количество теплоты, выделившееся при движении шарика, равно работе силы сопротивления, взятой с противоположным знаком: $Q = -A = F\Delta r$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\rho_0 = \frac{Q}{gV\Delta r} + \rho = 900\text{ }\frac{\text{кг}}{\text{м}^3}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 23 -->
+    <div class="task-card" id="task-23">
+      <div class="task-header"><span class="task-badge">Задача 23</span></div>
+      <div class="task-text">Стеклянный $\left(\rho = 2,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ шарик объемом $V = 3,5\text{ см}^3$ тонет в воде $\left(\rho_0 = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$ с ускорением, модуль которого $a = 2,0\text{ }\frac{\text{м}}{\text{с}^2}$. Модуль силы сопротивления $F_{\text{c}}$, с которой вода действует на шарик, равен ... мН.</div>
+      <div class="calc-row">
+        <label>Введите модуль силы сопротивления в миллиньютонах ($\text{мН}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-23">
+          <button class="btn-check" onclick="validateCalculation(23)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-23"></div>
+      <button class="btn-solution-toggle" id="btn-sol-23" onclick="toggleSolution(23)">Показать Решение</button>
+      <div class="solution-box" id="sol-23">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          По второму закону Ньютона $mg - F_{\text{c}} - F_{\text{A}} = ma$. Модуль силы Архимеда $F_{\text{A}} = \rho_0 gV$, масса шарика $m = \rho V$. Ответ:
+          <div class="math-scroll">$$F_{\text{c}} = 21\text{ мН}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 24 -->
+    <div class="task-card" id="task-24">
+      <div class="task-header"><span class="task-badge">Задача 24</span></div>
+      <div class="task-text">Металлический куб плавает в сосуде, в который налита ртуть $\left(\rho_{\text{р}} = 13,60\text{ }\frac{\text{г}}{\text{см}^3}\right)$ и поверх нее — вода $\left(\rho_{\text{в}} = 1000\text{ }\frac{\text{кг}}{\text{м}^3}\right)$. Если куб в ртуть погружен на четверть своего объема, а в воду — наполовину, то плотность $\rho$ металла равна ... $\frac{\text{кг}}{\text{м}^3}$.</div>
+      <div class="calc-row">
+        <label>Введите плотность металла в $\frac{\text{кг}}{\text{м}^3}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-24">
+          <button class="btn-check" onclick="validateCalculation(24)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-24"></div>
+      <button class="btn-solution-toggle" id="btn-sol-24" onclick="toggleSolution(24)">Показать Решение</button>
+      <div class="solution-box" id="sol-24">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          По второму закону Ньютона $F_{\text{A}1} + F_{\text{A}2} = mg$. Модуль силы Архимеда $F_{\text{A}1} = \rho_{\text{в}}g0,50V$ и $F_{\text{A}2} = \rho_{\text{р}}g0,25V$, масса куба $m = \rho V$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\rho = 3900\text{ }\frac{\text{кг}}{\text{м}^3}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 25 -->
+    <div class="task-card" id="task-25">
+      <div class="task-header"><span class="task-badge">Задача 25</span></div>
+      <div class="task-text">Плотности воды $\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}$, камня $\rho_{\text{к}} = 2,6\text{ }\frac{\text{г}}{\text{см}^3}$. Если не учитывать сопротивление воды при движении тела, то при медленном подъеме с помощью каната камня объемом $V = 10\text{ см}^3$ в воде на высоту $h = 50\text{ см}$ следует совершить работу $A$, равную:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(25, 1, this)">1) 0,080 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(25, 2, this)">2) 0,13 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(25, 3, this)">3) 8,0 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(25, 4, this)">4) 13 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(25, 5, this)">5) 26 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-25"></div>
+      <button class="btn-solution-toggle" id="btn-sol-25" onclick="toggleSolution(25)">Показать Решение</button>
+      <div class="solution-box" id="sol-25">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На камень в воде (рис. 1.157) действуют сила тяжести $m\vec{g}$, выталкивающая сила $\vec{F}_{\text{A}}$ и сила упругости $\vec{F}_{\text{упр}}$ каната, которая и совершает работу. По условию силой сопротивления можно пренебречь и, так как камень поднимают медленно, можно считать движение камня равномерным.<br>
+          Условие равновесия в проекциях на ось $Oy$ запишем следующим образом:
+          <div class="math-scroll">$$F_{\text{A}} + F_{\text{упр}} - mg = 0,\text{ откуда } F_{\text{упр}} = mg - F_{\text{A}}.$$</div>
+          Работа $A$, которую совершит сила упругости $\vec{F}_{\text{упр}}$ каната:
+          <div class="math-scroll">$$A = F_{\text{упр}}h = (mg - F_{\text{A}})h = (V\rho_{\text{к}}g - V\rho_{\text{в}}g)h = Vgh(\rho_{\text{к}} - \rho_{\text{в}}) =$$</div>
+          <div class="math-scroll">$$= 1,0\cdot 10^{-5}\text{ м}^3 \cdot 10\text{ }\frac{\text{м}}{\text{с}^2} \cdot 0,50\text{ м} \cdot \left(2,6\cdot 10^3\text{ }\frac{\text{кг}}{\text{м}^3} - 1,0\cdot 10^3\text{ }\frac{\text{кг}}{\text{м}^3}\right) = 0,080\text{ Дж}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image11.png" alt="Рис. 1.157" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.157';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 26 -->
+    <div class="task-card" id="task-26">
+      <div class="task-header"><span class="task-badge">Задача 26</span></div>
+      <div class="task-text">Деревянный шар объемом $V$ и массой $M$ удерживается под водой с помощью тонкой стальной цепи, лежащей на дне водоема и прикрепленной одним концом к шару (рис. 1.155). Если масса части цепи длиной $l_1 = 1\text{ м}$ равна $m$, плотность воды $\rho$, а объемом цепи пренебречь, то длина $l$ цепи между шаром и дном равна:</div>
+      <div class="task-image-wrap">
+        <img src="image12.png" alt="Рис. 1.155" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.155';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(26, 1, this)">1) $\frac{\rho V - M}{m}$;</button>
+        <button class="btn-option" onclick="handleChoice(26, 2, this)">2) $\frac{\rho gV - M}{mg}$;</button>
+        <button class="btn-option" onclick="handleChoice(26, 3, this)">3) $\frac{M}{\rho V - m}$;</button>
+        <button class="btn-option" onclick="handleChoice(26, 4, this)">4) $\frac{\rho V + M}{m}$;</button>
+        <button class="btn-option" onclick="handleChoice(26, 5, this)">5) $\frac{\rho gV + M}{m}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-26"></div>
+      <button class="btn-solution-toggle" id="btn-sol-26" onclick="toggleSolution(26)">Показать Решение</button>
+      <div class="solution-box" id="sol-26">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На систему (рис. 1.156) действуют силы тяжести шара $M\vec{g}$ и цепи $m_1\vec{g}$, а также выталкивающая сила $\vec{F}_{\text{A}}$. В проекциях на ось $Oy$ условие равновесия системы имеет вид
+          <div class="math-scroll">$$Mg + m_1 g - F_{\text{A}} = 0,$$</div>
+          где $m_1$ — масса цепи длиной $l$, висящей между шаром и дном ($m_1 = ml$).<br>
+          По закону Архимеда $F_{\text{A}} = V\rho g$. Тогда $Mg + mgl - V\rho g = 0$. Искомая длина:
+          <div class="math-scroll">$$l = \frac{\rho V - M}{m}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image13.png" alt="Рис. 1.156" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.156';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 27 -->
+    <div class="task-card" id="task-27">
+      <div class="task-header"><span class="task-badge">Задача 27</span></div>
+      <div class="task-text">Льдина в форме прямоугольного параллелепипеда площадью поперечного сечения $S = 2,0\text{ м}^2$ и высотой $H = 0,60\text{ м}$ плавает в воде. Работа $A$, которую необходимо совершить, чтобы погрузить льдину в воду (плотность льда и воды соответственно $\rho_{\text{л}} = 900\text{ }\frac{\text{кг}}{\text{м}^3}$ и $\rho_{\text{в}} = 1000\text{ }\frac{\text{кг}}{\text{м}^3}$), составляет:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(27, 1, this)">1) 24 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(27, 2, this)">2) 35 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(27, 3, this)">3) 0,35 кДж;</button>
+        <button class="btn-option" onclick="handleChoice(27, 4, this)">4) 0,32 кДж;</button>
+        <button class="btn-option" onclick="handleChoice(27, 5, this)">5) 70 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-27"></div>
+      <button class="btn-solution-toggle" id="btn-sol-27" onclick="toggleSolution(27)">Показать Решение</button>
+      <div class="solution-box" id="sol-27">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Определим высоту $h_2$ надводной части льдины (рис. 1.152). Условие плавания льдины:
+          <div class="math-scroll">$$F_{\text{A}} = mg,$$</div>
+          где $F_{\text{A}} = V_1\rho_{\text{в}}g$ — выталкивающая сила; $m$ — масса льдины ($m = \rho_{\text{л}}V$); $V_1\rho_{\text{в}}g = V\rho_{\text{л}}g$;
+          <div class="math-scroll">$$(V - V_2)\rho_{\text{в}} = V\rho_{\text{л}},$$</div>
+          где $V$ и $V_2$ — объем всей льдины и ее надводной части.
+          <div class="math-scroll">$$V_2 = \frac{V(\rho_{\text{в}} - \rho_{\text{л}})}{\rho_{\text{в}}};\quad h_2 = \frac{H(\rho_{\text{в}} - \rho_{\text{л}})}{\rho_{\text{в}}}.$$</div>
+          При погружении льдины выталкивающая сила растет, и необходимо прилагать все большую удерживающую силу. Значение этой силы меняется по линейному закону от 0 до $F_{\max}$. Когда льдина полностью погружена в воду, модуль удерживающей ее силы $F_{\max} = (\rho_{\text{в}} - \rho_{\text{л}})gSH$.<br>
+          Модуль средней силы $\langle F\rangle = \frac{0 + F_{\max}}{2} = \frac{(\rho_{\text{в}} - \rho_{\text{л}})gSH}{2}$.<br>
+          Работа, необходимая для погружения льдины:
+          <div class="math-scroll">$$A = \langle F\rangle h_2 = \frac{(\rho_{\text{в}} - \rho_{\text{л}})^2 gSH^2}{2\rho_{\text{в}}} =$$</div>
+          <div class="math-scroll">$$= \frac{\left(1000\text{ }\frac{\text{кг}}{\text{м}^3} - 900\text{ }\frac{\text{кг}}{\text{м}^3}\right)^2 \cdot 9,8\text{ }\frac{\text{м}}{\text{с}^2} \cdot 2,0\text{ м}^2 \cdot 0,60^2\text{ м}^2}{2\cdot 1000\text{ }\frac{\text{кг}}{\text{м}^3}} = 35\text{ Дж}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image14.png" alt="Рис. 1.152" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.152';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 28 -->
+    <div class="task-card" id="task-28">
+      <div class="task-header"><span class="task-badge">Задача 28</span></div>
+      <div class="task-text">В цилиндрическом сосуде с водой плавает льдинка, в которую вмерз стальной шарик. Если лед растает, то уровень воды в сосуде:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(28, 1, this)">1) не изменится;</button>
+        <button class="btn-option" onclick="handleChoice(28, 2, this)">2) повысится;</button>
+        <button class="btn-option" onclick="handleChoice(28, 3, this)">3) понизится;</button>
+        <button class="btn-option" onclick="handleChoice(28, 4, this)">4) зависит от размеров и массы льдинки;</button>
+        <button class="btn-option" onclick="handleChoice(28, 5, this)">5) среди ответов нет правильного.</button>
+      </div>
+      <div class="feedback-msg" id="fb-28"></div>
+      <button class="btn-solution-toggle" id="btn-sol-28" onclick="toggleSolution(28)">Показать Решение</button>
+      <div class="solution-box" id="sol-28">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          При опускании льдинки в сосуд уровень воды повышается на высоту
+          <div class="math-scroll">$$h_1 = \frac{V_{\text{п}}}{S},$$</div>
+          где $V_{\text{п}}$ — объем погруженной части льдинки; $S$ — площадь дна сосуда (рис. 1.153, а, б).<br>
+          На льдинку с шариком действуют сила тяжести льдинки $m_{\text{л}}\vec{g}$, сила тяжести $m_{\text{с}}\vec{g}$ стального шарика и выталкивающая сила $\vec{F}_{\text{A}}$. Так как льдинка плавает (находится в равновесии), то в проекциях на ось $Oy$ условие равновесия запишем так:
+          <div class="math-scroll">$$F_{\text{A}} - (m_{\text{л}} + m_{\text{с}})g = 0.$$</div>
+          По закону Архимеда $F_{\text{A}} = \rho_{\text{в}}gV_{\text{п}}$. Массы льда и стального шарика выразим через их плотности и объемы:
+          <div class="math-scroll">$$m_{\text{л}} = \rho_{\text{л}}V_{\text{л}};\quad m_{\text{с}} = \rho_{\text{с}}V_{\text{с}}.$$</div>
+          Тогда $\rho_{\text{в}}gV_{\text{п}} - (\rho_{\text{с}}V_{\text{с}} + \rho_{\text{л}}V_{\text{л}})g = 0$, откуда $V_{\text{п}} = \frac{\rho_{\text{с}}V_{\text{с}} + \rho_{\text{л}}V_{\text{л}}}{\rho_{\text{в}}}$. Высота
+          <div class="math-scroll">$$h_1 = \frac{\rho_{\text{с}}V_{\text{с}} + \rho_{\text{л}}V_{\text{л}}}{\rho_{\text{в}}S}.\quad (1)$$</div>
+          Когда лед растает, стальной шарик опустится на дно и уровень воды повысится на высоту $h_2$ по сравнению с ее высотой в первом случае (рис. 153, а):
+          <div class="math-scroll">$$h_2 = \frac{V_{\text{с}} + V_{\text{в}}}{S},$$</div>
+          где $V_{\text{в}}$ — объем воды, полученной после таяния льдинки.<br>
+          Так как масса тела не зависит от агрегатного состояния его вещества, то $m_{\text{л}} = m_{\text{в}}$; $\rho_{\text{л}}V_{\text{л}} = \rho_{\text{в}}V_{\text{в}}$; $V_{\text{в}} = \frac{\rho_{\text{л}}V_{\text{л}}}{\rho_{\text{в}}}$.<br>
+          Тогда
+          <div class="math-scroll">$$h_2 = \frac{\rho_{\text{в}}V_{\text{с}} + \rho_{\text{л}}V_{\text{л}}}{\rho_{\text{в}}S}.\quad (2)$$</div>
+          Сравнивая равенства (1) и (2), получим, что $h_2 < h_1$. Следовательно, уровень воды понизится.
+          <div class="task-image-wrap">
+            <img src="image15.png" alt="Рис. 1.153" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.153';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 29 -->
+    <div class="task-card" id="task-29">
+      <div class="task-header"><span class="task-badge">Задача 29</span></div>
+      <div class="task-text">Шарик из пенопласта $\left(\rho_1 = 100\text{ }\frac{\text{кг}}{\text{м}^3}\right)$ радиусом $R = 2,0\text{ см}$ прикреплен к одному концу тонкой длинной металлической цепочки и положен вместе с ней на дно сосуда, в который медленно наливают воду $\left(\rho_0 = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Масса одного сантиметра цепочки $\frac{m_0}{l} = 628\text{ }\frac{\text{мг}}{\text{см}}$. Если выталкивающей силой, действующей на цепочку, пренебречь, то минимальная высота столба воды $H_{\min}$, при которой шарик полностью окажется в воде, равна ... см.</div>
+      <div class="calc-row">
+        <label>Введите минимальную высоту столба воды в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-29">
+          <button class="btn-check" onclick="validateCalculation(29)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-29"></div>
+      <button class="btn-solution-toggle" id="btn-sol-29" onclick="toggleSolution(29)">Показать Решение</button>
+      <div class="solution-box" id="sol-29">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Когда шарик окажется под водой, тогда справедливым будет равенство $F_{\text{A}} = m_1 g + m_2 g$. Модуль силы Архимеда $F_{\text{A}} = \rho_0 g\frac{4}{3}\pi R^3$, масса шарика $m_1 = \rho_1 \frac{4}{3}\pi R^3$, масса цепочки $m_2 = \frac{m_0}{l}h$. Искомая высота столба воды $H_{\min} = h + 2R$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$H_{\min} = 52\text{ см}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 30 -->
+    <div class="task-card" id="task-30">
+      <div class="task-header"><span class="task-badge">Задача 30</span></div>
+      <div class="task-text">Куб, изготовленный из дерева плотностью $\rho = 800\text{ }\frac{\text{кг}}{\text{м}^3}$, плавает в воде $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Если сторона куба $a = 10\text{ см}$, то минимальная работа $A_{\min}$, которую необходимо совершить, чтобы полностью погрузить куб в воду, равна ... мДж.</div>
+      <div class="calc-row">
+        <label>Введите минимальную работу в миллиджоулях ($\text{мДж}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-30">
+          <button class="btn-check" onclick="validateCalculation(30)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-30"></div>
+      <button class="btn-solution-toggle" id="btn-sol-30" onclick="toggleSolution(30)">Показать Решение</button>
+      <div class="solution-box" id="sol-30">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из уравнения $\rho_{\text{в}}ga^2 h = \rho ga^3$ найдем начальную глубину погружения куба в воду: $h = \frac{\rho}{\rho_{\text{в}}}a$. Модуль перемещения куба $\Delta r = a - h$. Внешняя сила, под действием которой погружают куб, линейно изменяется, поэтому модуль средней силы $\langle F\rangle = \frac{\rho_{\text{в}}ga^3 - mg}{2}$. Масса куба $m = \rho a^3$. Искомая работа $A_{\min} = \langle F\rangle\Delta r$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$A_{\min} = \frac{ga^4(\rho_{\text{в}} - \rho)^2}{2\rho_{\text{в}}} = 20\text{ мДж}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 31 -->
+    <div class="task-card" id="task-31">
+      <div class="task-header"><span class="task-badge">Задача 31</span></div>
+      <div class="task-text">К уравновешенному горизонтальному легкому рычагу (рис. 132) на невесомых нитях подвешены в воздухе два шара равного объема: алюминиевый $\left(\rho_{\text{ал}} = 2,7\text{ }\frac{\text{г}}{\text{см}^3}\right)$ и стальной $\left(\rho_{\text{с}} = 7,8\text{ }\frac{\text{г}}{\text{см}^3}\right)$. Шары частично погрузили в воду, при этом равновесие рычага не нарушилось. Если алюминиевый шар на $\varepsilon_1 = 18\text{ }\%$ своего объема погружен в воду, то отношение объема $V_{\text{погр}}$ стального шара, погруженного в воду, к объему $V$ всего шара, выраженное в процентах $\left(\varepsilon_2 = \frac{V_{\text{погр}}}{V}\cdot 100\text{ }\%\right)$, составляет ... %.</div>
+      <div class="task-image-wrap">
+        <img src="image16.png" alt="Рис. 132" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+132';">
+      </div>
+      <div class="calc-row">
+        <label>Введите процент погружения объема в процентах ($\%$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-31">
+          <button class="btn-check" onclick="validateCalculation(31)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-31"></div>
+      <button class="btn-solution-toggle" id="btn-sol-31" onclick="toggleSolution(31)">Показать Решение</button>
+      <div class="solution-box" id="sol-31">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          До погружения в воду на рычаг действовали силы, показанные на рисунке 509, а. Относительно точки $O$ запишем условие равновесия рычага: $P_1 l_1 = P_2 l_2$, или $m_{\text{ал}}gl_1 = m_{\text{с}}gl_2$, где $l_1$ и $l_2$ — плечи веса $P_1$ и $P_2$ соответственно. Учитывая плотности металлов и равенство объемов шаров, получим: $\rho_{\text{ал}}l_1 = \rho_{\text{с}}l_2$.<br><br>
+          На рисунке 509, б показаны силы, действующие на рычаг после погружения шаров в воду. Относительно точки $O$ запишем условие равновесия рычага: $F_1 l_1 = F_2 l_2$. Модуль силы $F_1 = m_{\text{ал}}g - F_{\text{A}1}$, сила $F_2 = m_{\text{с}}g - F_{\text{A}2}$. Используя данные задачи, запишем последние два уравнения в другом виде:
+          <div class="math-scroll">$$F_1 = \rho_{\text{ал}}Vg - \rho_{\text{в}}g\frac{\varepsilon_1}{100\%}V\quad\text{и}\quad F_2 = \rho_{\text{с}}Vg - \rho_{\text{в}}g\frac{\varepsilon_2}{100\%}V.$$</div>
+          После преобразований получим:
+          <div class="math-scroll">$$\frac{\rho_{\text{ал}} - \rho_{\text{в}}\frac{\varepsilon_1}{100\%}}{\rho_{\text{ал}}} = \frac{\rho_{\text{с}} - \rho_{\text{в}}\frac{\varepsilon_2}{100\%}}{\rho_{\text{с}}}.$$</div>
+          Отсюда следует ответ:
+          <div class="math-scroll">$$\varepsilon_2 = \varepsilon_1 \frac{\rho_{\text{с}}}{\rho_{\text{ал}}} = 52\text{ }\%.$$</div>
+          <div class="task-image-wrap">
+            <img src="image17.png" alt="Рис. 509" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+509';">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const testAnswers = {
+      1: 5,
+      2: 2,
+      3: 2,
+      4: 2,
+      5: 2,
+      6: 3,
+      7: 2,
+      8: 3,
+      9: 4,
+      10: 1,
+      11: 5,
+      12: 2,
+      14: 1,
+      19: 1,
+      20: 2,
+      25: 1,
+      26: 1,
+      27: 2,
+      28: 3
+    };
+
+    const calcAnswers = {
+      13: [9.27e6, 9270000, 9270],
+      15: [5],
+      16: [60],
+      17: [40],
+      18: [720],
+      21: [3],
+      22: [900],
+      23: [21],
+      24: [3900],
+      29: [52],
+      30: [20, 0.02],
+      31: [52, 0.52]
+    };
+
+    function handleChoice(taskId, selectedVal, btnEl) {
+      const parent = btnEl.closest('.options-grid');
+      const allBtns = parent.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'incorrect');
+        b.disabled = true;
+      });
+
+      const correctVal = testAnswers[taskId];
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        fb.textContent = 'Правильно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        btnEl.classList.add('incorrect');
+        allBtns[correctVal - 1].classList.add('correct');
+        fb.textContent = 'Неверно, попробуйте еще раз или изучите решение.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function parseVal(str) {
+      if (!str) return NaN;
+      let s = str.trim().toLowerCase();
+      s = s.replace(/,/g, '.');
+      s = s.replace(/·|\*|x|х/g, '*');
+      s = s.replace(/\s+/g, '');
+      s = s.replace(/10\^([+-]?\d+)/g, '1e$1');
+      if (s.includes('*')) {
+        let parts = s.split('*');
+        if (parts.length === 2) {
+          let a = parseFloat(parts[0]);
+          let b = parseFloat(parts[1]);
+          if (!isNaN(a) && !isNaN(b)) return a * b;
+        }
+      }
+      return parseFloat(s);
+    }
+
+    function validateCalculation(taskId) {
+      const inp = document.getElementById('inp-' + taskId);
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+      const targets = calcAnswers[taskId];
+      const val = parseVal(inp.value);
+
+      if (isNaN(val)) {
+        fb.textContent = 'Пожалуйста, введите числовое значение.';
+        fb.className = 'feedback-msg incorrect';
+        return;
+      }
+
+      let isCorrect = false;
+      for (let t of targets) {
+        let eps = Math.abs(t) * 0.03;
+        if (eps < 0.05) eps = 0.05;
+        if (Math.abs(val - t) <= eps) {
+          isCorrect = true;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        fb.textContent = 'Верно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        fb.textContent = 'Неверно. Проверьте расчеты.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function toggleSolution(taskId) {
+      const sol = document.getElementById('sol-' + taskId);
+      const btn = document.getElementById('btn-sol-' + taskId);
+      if (!sol) return;
+      const isHidden = sol.style.display === 'none' || !sol.style.display;
+      sol.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Скрыть Решение' : 'Показать Решение';
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(sol, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+  <script src="../auth.js"></script>
+</body>
+</html>
