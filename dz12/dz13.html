@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Статика. Гидростатика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initMath()"></script>
+  <style>
+    :root {
+      --bg-main: #090a10;
+      --card-bg: rgba(18, 22, 34, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .task-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .task-header {
+      margin-bottom: 18px;
+    }
+    .task-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .task-text {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .task-image-wrap {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .task-image-wrap img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .btn-option.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .btn-option.incorrect {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: #fda4af !important;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-row label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .calc-input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .calc-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-check {
+      background: var(--primary-gradient);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-check:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-check:active {
+      transform: translateY(0);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .feedback-msg.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .feedback-msg.incorrect {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #f87171;
+    }
+
+    .btn-solution-toggle {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-solution-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .solution-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .solution-title {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .solution-content {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">ДЗ</div>
+      <h1>Статика. Гидростатика</h1>
+      <p>Выберите вариант ответа или введите полученное числовое значение.</p>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task-1">
+      <div class="task-header"><span class="task-badge">Задача 1</span></div>
+      <div class="task-text">Если в положении равновесия потенциальная энергия тела принимает минимально возможное значение, то такое равновесие является:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(1, 1, this)">1) неустойчивым;</button>
+        <button class="btn-option" onclick="handleChoice(1, 2, this)">2) устойчивым;</button>
+        <button class="btn-option" onclick="handleChoice(1, 3, this)">3) безразличным;</button>
+        <button class="btn-option" onclick="handleChoice(1, 4, this)">4) ответ зависит от высоты, на которой находится тело;</button>
+        <button class="btn-option" onclick="handleChoice(1, 5, this)">5) ответ зависит от положения центра тяжести тела.</button>
+      </div>
+      <div class="feedback-msg" id="fb-1"></div>
+      <button class="btn-solution-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Показать Решение</button>
+      <div class="solution-box" id="sol-1">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Правильный ответ: 2) устойчивым.<br><br>
+          Пояснение:<br>
+          • Устойчивое равновесие возникает, когда при любом малом отклонении тела его потенциальная энергия возрастает, а возникающие силы стремятся вернуть тело в исходное положение (минимум потенциальной энергии).<br>
+          • Неустойчивое равновесие соответствует максимуму потенциальной энергии.<br>
+          • Безразличное равновесие наблюдается, когда потенциальная энергия не изменяется при смещении тела.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task-2">
+      <div class="task-header"><span class="task-badge">Задача 2</span></div>
+      <div class="task-text">Центр тяжести плоского треугольника находится:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(2, 1, this)">1) в точке пересечения биссектрис;</button>
+        <button class="btn-option" onclick="handleChoice(2, 2, this)">2) в точке пересечения высот;</button>
+        <button class="btn-option" onclick="handleChoice(2, 3, this)">3) в точке пересечения медиан;</button>
+        <button class="btn-option" onclick="handleChoice(2, 4, this)">4) в центре вписанной окружности;</button>
+        <button class="btn-option" onclick="handleChoice(2, 5, this)">5) в центре описанной окружности.</button>
+      </div>
+      <div class="feedback-msg" id="fb-2"></div>
+      <button class="btn-solution-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Показать Решение</button>
+      <div class="solution-box" id="sol-2">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Правильный ответ: 3) в точке пересечения медиан.<br><br>
+          Пояснение:<br>
+          Центр тяжести (центр масс) однородного плоского треугольника совпадает с его геометрическим центром (центроидом), который всегда лежит на пересечении всех трёх его медиан и делит каждую из них в отношении 2: 1, считая от вершины.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task-3">
+      <div class="task-header"><span class="task-badge">Задача 3</span></div>
+      <div class="task-text">Однородный стержень длиной $L = 1,0\text{ м}$ и массой $m = 12\text{ кг}$ подвешен на расстоянии $l = 20\text{ см}$ от одного из его концов. Модуль вертикальной силы $F$, которую необходимо приложить к короткому концу стержня, чтобы удержать стержень в горизонтальном положении, равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(3, 1, this)">1) 0,12 кН;</button>
+        <button class="btn-option" onclick="handleChoice(3, 2, this)">2) 0,16 кН;</button>
+        <button class="btn-option" onclick="handleChoice(3, 3, this)">3) 0,18 кН;</button>
+        <button class="btn-option" onclick="handleChoice(3, 4, this)">4) 0,24 кН;</button>
+        <button class="btn-option" onclick="handleChoice(3, 5, this)">5) 0,60 кН.</button>
+      </div>
+      <div class="feedback-msg" id="fb-3"></div>
+      <button class="btn-solution-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Показать Решение</button>
+      <div class="solution-box" id="sol-3">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 500 показаны силы, действующие на стержень. Относительно точки $O$ уравнение равновесия имеет вид:
+          <div class="math-scroll">$$Fl = mg(0,5L - l).$$</div>
+          Отсюда следует ответ:
+          <div class="math-scroll">$$F = \frac{mg(0,5L - l)}{l} = 0,18\text{ кН}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image5.png" alt="Рис. 500" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+500';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task-4">
+      <div class="task-header"><span class="task-badge">Задача 4</span></div>
+      <div class="task-text">Однородный рычаг $AO$, к середине которого подвешен груз (рис. 127), удерживают в горизонтальном положении, прилагая к левому концу рычага вертикальную силу, модуль которой $F = 20\text{ Н}$. Если масса груза $m_1 = 800\text{ г}$, то масса $m_2$ рычага равна:</div>
+      <div class="task-image-wrap">
+        <img src="image1.png" alt="Рис. 127" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+127';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(4, 1, this)">1) 1,0 кг;</button>
+        <button class="btn-option" onclick="handleChoice(4, 2, this)">2) 1,6 кг;</button>
+        <button class="btn-option" onclick="handleChoice(4, 3, this)">3) 2,4 кг;</button>
+        <button class="btn-option" onclick="handleChoice(4, 4, this)">4) 3,2 кг;</button>
+        <button class="btn-option" onclick="handleChoice(4, 5, this)">5) 4,0 кг.</button>
+      </div>
+      <div class="feedback-msg" id="fb-4"></div>
+      <button class="btn-solution-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Показать Решение</button>
+      <div class="solution-box" id="sol-4">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рычаг в точке $O$ действует сила упругости $\vec{F}_{\text{упр}}$, к середине рычага приложены вес груза $\vec{P}_1$ и сила тяжести $m_2\vec{g}$. Относительно точки $O$ запишем условие равновесия рычага:
+          <div class="math-scroll">$$F4l = m_1 g 2l + m_2 g 2l,$$</div>
+          где $P_1 = m_1 g$. Отсюда искомая масса рычага:
+          <div class="math-scroll">$$m_2 = \frac{2F}{g} - m_1 = 3,2\text{ кг}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task-5">
+      <div class="task-header"><span class="task-badge">Задача 5</span></div>
+      <div class="task-text">Однородный стержень $AB$ (рис. 128) длиной $L = 1,56\text{ м}$ подвешен на веревке. К концам стержня на легких нитях подвешены одинаковые стальные $\left(\rho_{\text{с}} = 7,8\text{ }\frac{\text{г}}{\text{см}^3}\right)$ шарики. Если один из стальных шариков заменить на такой же по размеру стеклянный $\left(\rho_{\text{ст}} = 2,5\text{ }\frac{\text{г}}{\text{см}^3}\right)$ шарик, то для горизонтального равновесия стержня необходимо оставшийся стальной шарик сместить на расстояние $l$, равное:</div>
+      <div class="task-image-wrap">
+        <img src="image2.png" alt="Рис. 128" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+128';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(5, 1, this)">1) 31 см;</button>
+        <button class="btn-option" onclick="handleChoice(5, 2, this)">2) 39 см;</button>
+        <button class="btn-option" onclick="handleChoice(5, 3, this)">3) 45 см;</button>
+        <button class="btn-option" onclick="handleChoice(5, 4, this)">4) 53 см;</button>
+        <button class="btn-option" onclick="handleChoice(5, 5, this)">5) 60 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-5"></div>
+      <button class="btn-solution-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Показать Решение</button>
+      <div class="solution-box" id="sol-5">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          После замены одного стального шарика на стеклянный на стержень действуют силы, показанные на рисунке 501. Относительно точки $O$ запишем условие равновесия рычага:
+          <div class="math-scroll">$$P_{\text{ст}}\frac{L}{2} = P_{\text{с}}\left(\frac{L}{2} - l\right),$$</div>
+          где $P_{\text{ст}} = \rho_{\text{ст}}Vg$ — модуль веса стеклянного шарика, $P_{\text{с}} = \rho_{\text{с}}Vg$ — модуль веса стального шарика. Из записанных уравнений следует ответ:
+          <div class="math-scroll">$$l = \frac{(\rho_{\text{с}} - \rho_{\text{ст}})L}{2\rho_{\text{с}}} = 53\text{ см}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image6.png" alt="Рис. 501" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+501';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task-6">
+      <div class="task-header"><span class="task-badge">Задача 6</span></div>
+      <div class="task-text">Однородный брусок стоит на горизонтальной плоскости. К верхней грани бруска приложена сила, направленная горизонтально. Ширина бруска, измеренная в направлении действия силы, $l = 18\text{ см}$. Коэффициент трения бруска о плоскость $\mu = 0,30$. Если брусок находится на грани опрокидывания, то высота $h$ бруска равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(6, 1, this)">1) 30 см;</button>
+        <button class="btn-option" onclick="handleChoice(6, 2, this)">2) 32 см;</button>
+        <button class="btn-option" onclick="handleChoice(6, 3, this)">3) 36 см;</button>
+        <button class="btn-option" onclick="handleChoice(6, 4, this)">4) 40 см;</button>
+        <button class="btn-option" onclick="handleChoice(6, 5, this)">5) 48 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-6"></div>
+      <button class="btn-solution-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Показать Решение</button>
+      <div class="solution-box" id="sol-6">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 502 показаны силы, действующие на брусок. Относительно точки приложения силы $\vec{F}$ запишем условие равновесия:
+          <div class="math-scroll">$$mg\frac{l}{2} = \mu mgh.$$</div>
+          Отсюда следует ответ:
+          <div class="math-scroll">$$h = \frac{l}{2\mu} = 30\text{ см}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image7.png" alt="Рис. 502" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+502';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task-7">
+      <div class="task-header"><span class="task-badge">Задача 7</span></div>
+      <div class="task-text">Однородный стержень массой $m_1 = 80\text{ г}$ согнули посередине под углом $\alpha = 120^\circ$ и подвесили на нити, привязанной к точке сгиба. Чтобы одна из сторон угла заняла горизонтальное положение, надо к концу другой стороны угла подвесить грузик массой $m_2$, равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(7, 1, this)">1) 10 г;</button>
+        <button class="btn-option" onclick="handleChoice(7, 2, this)">2) 15 г;</button>
+        <button class="btn-option" onclick="handleChoice(7, 3, this)">3) 17 г;</button>
+        <button class="btn-option" onclick="handleChoice(7, 4, this)">4) 20 г;</button>
+        <button class="btn-option" onclick="handleChoice(7, 5, this)">5) 40 г.</button>
+      </div>
+      <div class="feedback-msg" id="fb-7"></div>
+      <button class="btn-solution-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Показать Решение</button>
+      <div class="solution-box" id="sol-7">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 503 показаны силы, действующие на стержень. Относительно точки $O$ запишем условие равновесия рычага:
+          <div class="math-scroll">$$m_2 g d_2 + \frac{m_1 g d_1}{2} = \frac{m_1 g d_3}{2}.$$</div>
+          Плечо $d_2 = \frac{l}{2}\cos 60^\circ$, $d_1 = \frac{l}{4}\cos 60^\circ$ и $d_3 = \frac{l}{4}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$m_2 = 20\text{ г}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image8.png" alt="Рис. 503" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+503';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task-8">
+      <div class="task-header"><span class="task-badge">Задача 8</span></div>
+      <div class="task-text">Из однородной круглой пластинки радиусом $R$ (рис. 129) вырезано круглое отверстие вдвое меньшего радиуса. Центр $O_2$ отверстия находится на расстоянии $\frac{R}{2}$ от центра пластинки. Пластинка подвешена на двух вертикальных нитях так, что центр $O_1$ пластинки и центр отверстия находятся на одной горизонтальной прямой, а пластинка расположена в вертикальной плоскости. Если объем сплошной пластинки $V = 0,50\text{ дм}^3$, а плотность вещества пластинки $\rho = 1,6\text{ }\frac{\text{г}}{\text{см}^3}$, то модуль силы натяжения $F$ левой нити равен:</div>
+      <div class="task-image-wrap">
+        <img src="image3.png" alt="Рис. 129" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+129';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(8, 1, this)">1) 2,5 Н;</button>
+        <button class="btn-option" onclick="handleChoice(8, 2, this)">2) 3,5 Н;</button>
+        <button class="btn-option" onclick="handleChoice(8, 3, this)">3) 4,0 Н;</button>
+        <button class="btn-option" onclick="handleChoice(8, 4, this)">4) 4,5 Н;</button>
+        <button class="btn-option" onclick="handleChoice(8, 5, this)">5) 5,0 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-8"></div>
+      <button class="btn-solution-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Показать Решение</button>
+      <div class="solution-box" id="sol-8">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Если рассмотреть пластинку сплошной (без выреза), то ее масса $m_1 = \rho V$. Вырезать из пластинки круг массой $m_2 = \rho\frac{V}{4}$ — равнозначно тому, что приложить к центру отверстия $O_2$ силу $\vec{F}_2$, направленную вертикально вверх. Модуль этой силы $F_2 = m_2 g$. На рисунке 504 показаны силы, действующие на пластинку с вырезом. Относительно точки $O$ запишем условие равновесия пластинки: $M + M_2 = M_1$ или
+          <div class="math-scroll">$$F \cdot 2R + m_2 g\frac{R}{2} = m_1 g R,\text{ где } \frac{R}{2} = r.$$</div>
+          Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$F = \frac{7\rho Vg}{16} = 3,5\text{ Н}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image9.png" alt="Рис. 504" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+504';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task-9">
+      <div class="task-header"><span class="task-badge">Задача 9</span></div>
+      <div class="task-text">К легкому подвижному блоку (рис. 130) подвешен на невесомой нити кубик массой $m_1 = 0,2\text{ кг}$. К неподвижному легкому блоку на невесомой нити подвешен шарик. Если система блоков, силы трения в осях которых пренебрежимо малы, находится в равновесии, то масса $m_2$ шарика равна:</div>
+      <div class="task-image-wrap">
+        <img src="image4.png" alt="Рис. 130" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+130';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(9, 1, this)">1) 0,05 кг;</button>
+        <button class="btn-option" onclick="handleChoice(9, 2, this)">2) 0,1 кг;</button>
+        <button class="btn-option" onclick="handleChoice(9, 3, this)">3) 0,2 кг;</button>
+        <button class="btn-option" onclick="handleChoice(9, 4, this)">4) 0,4 кг;</button>
+        <button class="btn-option" onclick="handleChoice(9, 5, this)">5) 0,8 кг.</button>
+      </div>
+      <div class="feedback-msg" id="fb-9"></div>
+      <button class="btn-solution-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Показать Решение</button>
+      <div class="solution-box" id="sol-9">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Подвижный блок дает выигрыш в силе в два раза. Поэтому
+          <div class="math-scroll">$$2m_2 g = m_1 g.$$</div>
+          Отсюда искомая масса $m_2 = 0,1\text{ кг}$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task-10">
+      <div class="task-header"><span class="task-badge">Задача 10</span></div>
+      <div class="task-text">Гаечным ключом отвинчивают гайку. Длина рукоятки ключа $l = 100\text{ см}$. Модуль силы, приложенный под углом $\alpha = 90^\circ$ к концу рукоятки, равен $F$. Если эту же силу приложить к середине ключа, то модуль момента силы изменится в число раз $n$, равное:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(10, 1, this)">1) 1,0;</button>
+        <button class="btn-option" onclick="handleChoice(10, 2, this)">2) 1,5;</button>
+        <button class="btn-option" onclick="handleChoice(10, 3, this)">3) 2,0;</button>
+        <button class="btn-option" onclick="handleChoice(10, 4, this)">4) 2,5;</button>
+        <button class="btn-option" onclick="handleChoice(10, 5, this)">5) 5,0.</button>
+      </div>
+      <div class="feedback-msg" id="fb-10"></div>
+      <button class="btn-solution-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Показать Решение</button>
+      <div class="solution-box" id="sol-10">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Правильный ответ: 3) 2,0.<br><br>
+          Модуль момента силы определяется по формуле:
+          <div class="math-scroll">$$M = F \cdot l,$$</div>
+          где $F$ — модуль силы, $l$ — плечо силы (так как угол $\alpha = 90^\circ$, плечо совпадает с расстоянием от оси вращения до точки приложения силы).<br><br>
+          1. В первом случае сила приложена к концу рукоятки длиной $l_1 = l_0$:
+          <div class="math-scroll">$$M_1 = F \cdot l_0$$</div>
+          2. Во втором случае ту же силу прикладывают к середине ключа, поэтому плечо уменьшается вдвое $\left(l_2 = \frac{l_0}{2}\right)$:
+          <div class="math-scroll">$$M_2 = F \cdot \frac{l_0}{2}$$</div>
+          3. Найдём, во сколько раз изменился модуль момента силы:
+          <div class="math-scroll">$$n = \frac{M_1}{M_2} = \frac{F \cdot l_0}{F \cdot \frac{l_0}{2}} = 2,0$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="task-card" id="task-11">
+      <div class="task-header"><span class="task-badge">Задача 11</span></div>
+      <div class="task-text">Горизонтальная доска массой $m = 10\text{ кг}$ подперта на расстоянии $l_1 = \frac{1}{4}$ ее длины. Чтобы доска была в равновесии, к короткому концу нужно приложить силу, модуль которой равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(11, 1, this)">1) 0,20 кН;</button>
+        <button class="btn-option" onclick="handleChoice(11, 2, this)">2) 0,10 кН;</button>
+        <button class="btn-option" onclick="handleChoice(11, 3, this)">3) 67 Н;</button>
+        <button class="btn-option" onclick="handleChoice(11, 4, this)">4) 50 Н;</button>
+        <button class="btn-option" onclick="handleChoice(11, 5, this)">5) 25 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-11"></div>
+      <button class="btn-solution-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Показать Решение</button>
+      <div class="solution-box" id="sol-11">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Правильный ответ: 2) 0,10 кН.<br><br>
+          Пусть вся длина однородной доски равна $L$. Доска подпёрта на расстоянии $\frac{1}{4}L$ от левого (короткого) края.<br><br>
+          <strong>1. Определим действующие силы и их плечи относительно оси вращения (точки опоры):</strong><br>
+          • <strong>Сила $F$</strong>, приложенная вертикально вниз к короткому концу доски. Она стремится повернуть доску <strong>против часовой стрелки</strong>. Её плечо — расстояние от короткого конца до опоры:
+          <div class="math-scroll">$$l_1 = \frac{1}{4}L$$</div>
+          • <strong>Сила тяжести $mg$</strong>, приложенная к центру тяжести доски (ровно посередине, на расстоянии $\frac{1}{2}L$ от левого края). Она стремится повернуть доску <strong>по часовой стрелке</strong>. Её плечо — расстояние от середины доски до опоры:
+          <div class="math-scroll">$$l_2 = \frac{1}{2}L - \frac{1}{4}L = \frac{1}{4}L$$</div>
+          • <em>Примечание:</em> Сила реакции опоры $N$ проходит через саму ось вращения, поэтому её плечо равно нулю ($l_N = 0$), и момент этой силы также равен нулю ($M_N = 0$).<br><br>
+          <strong>2. Запишем условие равновесия (правило моментов) с учётом знаков:</strong><br>
+          Алгебраическая сумма моментов всех сил относительно оси вращения равна нулю:
+          <div class="math-scroll">$$M_1 + M_2 + M_N = 0$$</div>
+          Примем направление вращения <strong>против часовой стрелки за положительное («+»)</strong>, а <strong>по часовой стрелке — за отрицательное («−»)</strong>:<br>
+          • Момент силы $F$ положительный: $M_1 = +F \cdot l_1$<br>
+          • Момент силы тяжести отрицательный: $M_2 = -mg \cdot l_2$<br><br>
+          Подставляем в уравнение равновесия:
+          <div class="math-scroll">$$F \cdot l_1 - mg \cdot l_2 = 0$$</div>
+          <strong>3. Найдём модуль искомой силы $F$:</strong><br>
+          Подставим выражения для плеч:
+          <div class="math-scroll">$$F \cdot \frac{1}{4}L - mg \cdot \frac{1}{4}L = 0$$</div>
+          Перенесём отрицательное слагаемое в правую часть и сократим на $\frac{1}{4}L$:
+          <div class="math-scroll">$$F \cdot \frac{1}{4}L = mg \cdot \frac{1}{4}L \Longrightarrow F = mg$$</div>
+          Подставим числовые данные ($m = 10\text{ кг}$, $g = 10\text{ м/с}^2$):
+          <div class="math-scroll">$$F = 10\text{ кг} \cdot 10\text{ м/с}^2 = 100\text{ Н} = 0,10\text{ кН}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="task-card" id="task-12">
+      <div class="task-header"><span class="task-badge">Задача 12</span></div>
+      <div class="task-text">Однородная балка массой $m = 200\text{ кг}$ своими концами лежит на опорах, расстояние между которыми $l = 6,0\text{ м}$. На расстоянии $l_1 = 1,0\text{ м}$ от правой опоры на балке расположен груз весом, модуль которого $P_1 = 3,0\text{ кН}$. Модуль силы реакции одной из опор равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(12, 1, this)">1) 1,0 кН;</button>
+        <button class="btn-option" onclick="handleChoice(12, 2, this)">2) 2,0 кН;</button>
+        <button class="btn-option" onclick="handleChoice(12, 3, this)">3) 3,5 кН;</button>
+        <button class="btn-option" onclick="handleChoice(12, 4, this)">4) 4,0 кН;</button>
+        <button class="btn-option" onclick="handleChoice(12, 5, this)">5) 5,0 кН.</button>
+      </div>
+      <div class="feedback-msg" id="fb-12"></div>
+      <button class="btn-solution-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Показать Решение</button>
+      <div class="solution-box" id="sol-12">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Правильный ответ: 3) 3,5 кН.<br><br>
+          Выберем ось вращения, проходящую через <strong>левую опору</strong> (точку $A$). Это позволит сразу исключить силу реакции левой опоры $\vec{N}_A$ из уравнения моментов, так как её плечо равно нулю.<br><br>
+          <strong>1. Определим действующие на балку силы и их плечи относительно левой опоры:</strong><br>
+          • <strong>Сила реакции левой опоры $\vec{N}_A$:</strong> линия действия проходит через ось вращения, поэтому её плечо $l_A = 0$, и момент $M_A = 0$.<br>
+          • <strong>Сила тяжести балки $m\vec{g}$:</strong> приложена к центру тяжести однородной балки (ровно посередине). Стремится повернуть балку <strong>по часовой стрелке</strong>. Её плечо:
+          <div class="math-scroll">$$l_{mg} = \frac{l}{2} = \frac{6,0}{2} = 3,0\text{ м}$$</div>
+          • <strong>Вес груза $\vec{P}_1$:</strong> приложен на расстоянии $l_1 = 1,0\text{ м}$ от правой опоры. Стремится повернуть балку <strong>по часовой стрелке</strong>. Её плечо относительно левой опоры:
+          <div class="math-scroll">$$l_P = l - l_1 = 6,0 - 1,0 = 5,0\text{ м}$$</div>
+          • <strong>Сила реакции правой опоры $\vec{N}_B$:</strong> направлена вертикально вверх на правом конце балки. Стремится повернуть балку <strong>против часовой стрелки</strong>. Её плечо равно всей длине балки:
+          <div class="math-scroll">$$l_B = l = 6,0\text{ м}$$</div>
+          <strong>2. Запишем условие равновесия (правило моментов) с учётом знаков:</strong><br>
+          Примем вращение <strong>против часовой стрелки за положительное («+»)</strong>, а <strong>по часовой стрелке — за отрицательное («−»)</strong>:
+          <div class="math-scroll">$$M_A + M_B + M_{mg} + M_P = 0$$</div>
+          <div class="math-scroll">$$0 + N_B \cdot l_B - mg \cdot l_{mg} - P_1 \cdot l_P = 0$$</div>
+          <strong>3. Найдём модули сил реакции обеих опор:</strong><br>
+          Выразим $N_B$ (примем $g = 10\text{ м/с}^2$, тогда $mg = 200 \cdot 10 = 2000\text{ Н} = 2,0\text{ кН}$):
+          <div class="math-scroll">$$N_B \cdot 6,0 - 2,0 \cdot 3,0 - 3,0 \cdot 5,0 = 0$$</div>
+          <div class="math-scroll">$$6,0 \cdot N_B - 6,0 - 15,0 = 0$$</div>
+          <div class="math-scroll">$$6,0 \cdot N_B = 21,0 \Longrightarrow N_B = \frac{21,0}{6,0} = 3,5\text{ кН}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 13 -->
+    <div class="task-card" id="task-13">
+      <div class="task-header"><span class="task-badge">Задача 13</span></div>
+      <div class="task-text">Доска массой $m = 16\text{ кг}$ стоит одним из своих концов на земле и удерживается силой, приложенной ко второму концу и направленной перпендикулярно доске. Если угол между доской и горизонтом $\alpha = 60^\circ$, то модуль силы равен ... Н.</div>
+      <div class="calc-row">
+        <label>Введите модуль силы в ньютонах ($\text{Н}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-13">
+          <button class="btn-check" onclick="validateCalculation(13)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-13"></div>
+      <button class="btn-solution-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Показать Решение</button>
+      <div class="solution-box" id="sol-13">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Правильный ответ: 40 Н.<br><br>
+          Обозначим длину однородной доски за $L$. Выберем ось вращения в <strong>точке опоры доски о землю</strong> (нижний конец доски).<br><br>
+          <strong>1. Определим действующие силы и их плечи относительно точки опоры:</strong><br>
+          • <strong>Сила реакции земли $\vec{N}$ и сила трения $\vec{F}_{\text{тр}}$:</strong> приложены в точке опоры, поэтому их плечи равны нулю ($l_N = 0$, $l_{\text{тр}} = 0$), и их моменты равны нулю.<br>
+          • <strong>Удерживающая сила $\vec{F}$:</strong> приложена к верхнему концу доски перпендикулярно ей. Она стремится повернуть доску <strong>против часовой стрелки</strong> (поднять её). Так как угол между силой и доской равен $90^\circ$, её плечо равно всей длине доски:
+          <div class="math-scroll">$$l_F = L$$</div>
+          • <strong>Сила тяжести $m\vec{g}$:</strong> приложена вертикально вниз к центру тяжести доски (на расстоянии $\frac{L}{2}$ от нижнего конца). Она стремится повернуть доску <strong>по часовой стрелке</strong> (опустить её). Плечо силы тяжести — это длина перпендикуляра, опущенного из точки опоры на вертикальную линию действия силы тяжести:
+          <div class="math-scroll">$$l_{mg} = \frac{L}{2} \cdot \cos\alpha$$</div>
+          <strong>2. Запишем условие равновесия (правило моментов) с учётом знаков:</strong><br>
+          Примем вращение <strong>против часовой стрелки за положительное («+»)</strong>, а <strong>по часовой стрелке — за отрицательное («−»)</strong>:
+          <div class="math-scroll">$$M_F + M_{mg} = 0$$</div>
+          <div class="math-scroll">$$+F \cdot l_F - mg \cdot l_{mg} = 0$$</div>
+          <strong>3. Найдём модуль силы $F$:</strong><br>
+          Подставим выражения для плеч:
+          <div class="math-scroll">$$F \cdot L - mg \cdot \frac{L}{2}\cos\alpha = 0$$</div>
+          Перенесём отрицательное слагаемое вправо и сократим обе части уравнения на $L$:
+          <div class="math-scroll">$$F \cdot L = mg \cdot \frac{L}{2}\cos\alpha \Longrightarrow F = \frac{1}{2}mg\cos\alpha$$</div>
+          Подставим числовые данные ($m = 16\text{ кг}$, $g = 10\text{ м/с}^2$, $\cos 60^\circ = 0,5$):
+          <div class="math-scroll">$$F = \frac{1}{2} \cdot 16\text{ кг} \cdot 10\text{ м/с}^2 \cdot 0,5 = 40\text{ Н}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 14 -->
+    <div class="task-card" id="task-14">
+      <div class="task-header"><span class="task-badge">Задача 14</span></div>
+      <div class="task-text">Однородная балка длиной $l = 4\text{ м}$ подвешена на двух вертикальных тросах разной длины. Длинный трос закреплен за один конец балки, а короткий — на расстоянии $l_1 = 1\text{ м}$ от второго конца. Модуль силы натяжения короткого троса больше модуля силы натяжения длинного троса в ... раз (раза).</div>
+      <div class="calc-row">
+        <label>Введите отношение модулей сил натяжения:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-14">
+          <button class="btn-check" onclick="validateCalculation(14)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-14"></div>
+      <button class="btn-solution-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Показать Решение</button>
+      <div class="solution-box" id="sol-14">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Применяя правило моментов относительно горизонтальной оси, перпендикулярной плоскости рисунка и проходящей через точку $A$ и точку $B$, получим соотношения:
+          <div class="math-scroll">$$mg\frac{l}{2}\cos\alpha - T_2(l - \Delta l)\cos\alpha = 0,$$</div>
+          <div class="math-scroll">$$T_1(l - \Delta l)\cos\alpha - mg\left(\frac{l}{2} - \Delta l\right)\cos\alpha = 0,$$</div>
+          из которых легко определить отношение $\frac{T_2}{T_1}$ (рис. 18):
+          <div class="math-scroll">$$\frac{T_2}{T_1} = \frac{\frac{l}{2}}{\frac{l}{2} - \Delta l} = \frac{2}{2 - 1} = 2.$$</div>
+          <div class="task-image-wrap">
+            <img src="image10.png" alt="Рис. 18" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+18';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 15 -->
+    <div class="task-card" id="task-15">
+      <div class="task-header"><span class="task-badge">Задача 15</span></div>
+      <div class="task-text">Если в свинцовом шаре радиусом $R = 28\text{ см}$ сделать сферическую полость вдвое меньшего радиуса, касающуюся поверхности шара, то центр тяжести тела сместится на расстояние, равное ... см.</div>
+      <div class="calc-row">
+        <label>Введите смещение центра тяжести в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-15">
+          <button class="btn-check" onclick="validateCalculation(15)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-15"></div>
+      <button class="btn-solution-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Показать Решение</button>
+      <div class="solution-box" id="sol-15">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Масса шара $m = \frac{4}{3}\pi R^3 \rho$, масса вещества, вырезанного из шара:
+          <div class="math-scroll">$$m_1 = \frac{4}{3}\pi\left(\frac{R}{2}\right)^3\rho = \frac{m}{8}.$$</div>
+          Заполним вырез веществом, тогда сила тяжести сплошного шара приложена к центру шара (рис. 20). Чтобы соответствовать условию задачи, силу, равную силе тяжести шара размером $\frac{R}{2}$, направим вверх. Центр тяжести тела в точке $O_1$ (рис. 21). По правилу моментов для горизонтальной оси, проходящей через точку $O_1$ перпендикулярно плоскости рисунка:
+          <div class="math-scroll">$$mgx - F_1\left(\frac{R}{2} + x\right) = 0,\text{ или } mgx - \frac{mg}{8}\left(\frac{R}{2} + x\right) = 0,\; x = \frac{R}{14}.$$</div>
+          <div class="math-scroll">$$x = \frac{28\text{ см}}{14} = 2\text{ см}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image11.png" alt="Рис. 20 и 21" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+20-21';">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const testAnswers = {
+      1: 2,
+      2: 3,
+      3: 3,
+      4: 4,
+      5: 4,
+      6: 1,
+      7: 4,
+      8: 2,
+      9: 2,
+      10: 3,
+      11: 2,
+      12: 3
+    };
+
+    const calcAnswers = {
+      13: [40],
+      14: [2],
+      15: [2]
+    };
+
+    function handleChoice(taskId, selectedVal, btnEl) {
+      const parent = btnEl.closest('.options-grid');
+      const allBtns = parent.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'incorrect');
+        b.disabled = true;
+      });
+
+      const correctVal = testAnswers[taskId];
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        fb.textContent = 'Правильно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        btnEl.classList.add('incorrect');
+        allBtns[correctVal - 1].classList.add('correct');
+        fb.textContent = 'Неверно, попробуйте еще раз или изучите решение.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function parseVal(str) {
+      if (!str) return NaN;
+      let s = str.trim().toLowerCase();
+      s = s.replace(/,/g, '.');
+      s = s.replace(/·|\*|x|х/g, '*');
+      s = s.replace(/\s+/g, '');
+      s = s.replace(/10\^([+-]?\d+)/g, '1e$1');
+      if (s.includes('*')) {
+        let parts = s.split('*');
+        if (parts.length === 2) {
+          let a = parseFloat(parts[0]);
+          let b = parseFloat(parts[1]);
+          if (!isNaN(a) && !isNaN(b)) return a * b;
+        }
+      }
+      return parseFloat(s);
+    }
+
+    function validateCalculation(taskId) {
+      const inp = document.getElementById('inp-' + taskId);
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+      const targets = calcAnswers[taskId];
+      const val = parseVal(inp.value);
+
+      if (isNaN(val)) {
+        fb.textContent = 'Пожалуйста, введите числовое значение.';
+        fb.className = 'feedback-msg incorrect';
+        return;
+      }
+
+      let isCorrect = false;
+      for (let t of targets) {
+        let eps = Math.abs(t) * 0.03;
+        if (eps < 0.05) eps = 0.05;
+        if (Math.abs(val - t) <= eps) {
+          isCorrect = true;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        fb.textContent = 'Верно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        fb.textContent = 'Неверно. Проверьте расчеты.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function toggleSolution(taskId) {
+      const sol = document.getElementById('sol-' + taskId);
+      const btn = document.getElementById('btn-sol-' + taskId);
+      if (!sol) return;
+      const isHidden = sol.style.display === 'none' || !sol.style.display;
+      sol.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Скрыть Решение' : 'Показать Решение';
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(sol, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+  <script src="../auth.js"></script>
+</body>
+</html>
