@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Энергия. Закон сохранения энергии</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initMath()"></script>
+  <style>
+    :root {
+      --bg-main: #090a10;
+      --card-bg: rgba(18, 22, 34, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .task-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .task-header {
+      margin-bottom: 18px;
+    }
+    .task-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .task-text {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .task-image-wrap {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .task-image-wrap img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .btn-option.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .btn-option.incorrect {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: #fda4af !important;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-row label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .calc-input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .calc-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-check {
+      background: var(--primary-gradient);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-check:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-check:active {
+      transform: translateY(0);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .feedback-msg.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .feedback-msg.incorrect {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #f87171;
+    }
+
+    .btn-solution-toggle {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-solution-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .solution-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .solution-title {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .solution-content {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">ДЗ</div>
+      <h1>Энергия. ЗСЭ</h1>
+      <p>Выберите вариант ответа или введите полученное числовое значение.</p>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task-1">
+      <div class="task-header"><span class="task-badge">Задача 1</span></div>
+      <div class="task-text">Шарик, привязанный к нерастяжимой нити, движется в горизонтальной плоскости по окружности радиусом $R = 16\text{ см}$ со скоростью, модуль которой не изменяется. Если кинетическая энергия шарика $E_{\text{к}} = 2,0\text{ Дж}$, то модуль результирующей $F$ всех сил, действующих на шарик, равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(1, 1, this)">1) 16 Н;</button>
+        <button class="btn-option" onclick="handleChoice(1, 2, this)">2) 25 Н;</button>
+        <button class="btn-option" onclick="handleChoice(1, 3, this)">3) 30 Н;</button>
+        <button class="btn-option" onclick="handleChoice(1, 4, this)">4) 32 Н;</button>
+        <button class="btn-option" onclick="handleChoice(1, 5, this)">5) 64 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-1"></div>
+      <button class="btn-solution-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Показать Решение</button>
+      <div class="solution-box" id="sol-1">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Кинетическая энергия шарика $E_{\text{к}} = \frac{m\upsilon^2}{2}$. Модуль результирующей всех сил, действующих на шарик, $F = ma$. Модуль центростремительного ускорения $a = \frac{\upsilon^2}{R}$. Из записанных уравнений следует ответ:
+          <div class="math-scroll">$$F = \frac{2E_{\text{к}}}{R} = 25\text{ Н}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task-2">
+      <div class="task-header"><span class="task-badge">Задача 2</span></div>
+      <div class="task-text">Материальная точка массой $m = 40\text{ г}$ движется вдоль оси $Ox$. Кинематический закон движения точки имеет вид $x = A + Bt + Ct^2$, где $A = 8,0\text{ м}$, $B = -4,0\text{ }\frac{\text{м}}{\text{с}}$ и $C = 1,5\text{ }\frac{\text{м}}{\text{с}^2}$. В момент времени $t = 2,0\text{ с}$ кинетическая энергия $E_{\text{к}}$ точки равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(2, 1, this)">1) 20 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(2, 2, this)">2) 40 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(2, 3, this)">3) 65 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(2, 4, this)">4) 72 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(2, 5, this)">5) 80 мДж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-2"></div>
+      <button class="btn-solution-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Показать Решение</button>
+      <div class="solution-box" id="sol-2">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m = 40\text{ г} = 0,04\text{ кг}$<br>
+          • $x = A + Bt + Ct^2$<br>
+          • $A = 8,0\text{ м}$, $B = -4,0\text{ м/с}$, $C = 1,5\text{ м/с}^2$<br>
+          • $t = 2,0\text{ с}$<br><br>
+          <strong>Найти:</strong><br>
+          • $E_{\text{к}} - ?$<br><br>
+          <strong>Решение:</strong><br>
+          1. Запишем общий кинематический закон равноускоренного движения вдоль оси $Ox$:
+          <div class="math-scroll">$$x = x_0 + \upsilon_{0x}t + \frac{a_x t^2}{2}$$</div>
+          2. Сравним общий закон с уравнением из условия задачи ($x = A + Bt + Ct^2$), чтобы определить начальную скорость $\upsilon_{0x}$ и ускорение $a_x$:<br>
+          • $x_0 = A = 8,0\text{ м}$<br>
+          • $\upsilon_{0x} = B = -4,0\text{ м/с}$<br>
+          • $\frac{a_x}{2} = C \Longrightarrow a_x = 2C = 2 \cdot 1,5 = 3,0\text{ м/с}^2$<br><br>
+          3. Запишем уравнение зависимости проекции скорости от времени для равноускоренного движения и подставим в него $\upsilon_{0x}$ и $a_x$:
+          <div class="math-scroll">$$\upsilon_x = \upsilon_{0x} + a_x t = B + 2Ct$$</div>
+          4. Вычислим проекцию скорости $\upsilon_x$ в момент времени $t = 2,0\text{ с}$:
+          <div class="math-scroll">$$\upsilon_x = -4,0 + 2 \cdot 1,5 \cdot 2,0 = -4,0 + 6,0 = 2,0\text{ м/с}$$</div>
+          5. Запишем формулу кинетической энергии материальной точки:
+          <div class="math-scroll">$$E_{\text{к}} = \frac{m\upsilon^2}{2}$$</div>
+          6. Подставим числовые значения массы и скорости (учитывая, что $\upsilon^2 = \upsilon_x^2$):
+          <div class="math-scroll">$$E_{\text{к}} = \frac{0,04 \cdot (2,0)^2}{2} = \frac{0,04 \cdot 4,0}{2} = 0,08\text{ Дж} = 80\text{ мДж}$$</div>
+          Ответ: 5) 80 мДж.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task-3">
+      <div class="task-header"><span class="task-badge">Задача 3</span></div>
+      <div class="task-text">Пуля, летящая горизонтально со скоростью $\vec{\upsilon}_0$, попадает в песок и погружается в него на глубину $l_1 = 12\text{ см}$. Сила сопротивления, действующая на пулю, движущуюся в песке, не зависит от ее скорости. Если скорость горизонтально летящей пули перед попаданием в песок будет $\vec{\upsilon} = 2\vec{\upsilon}_0$, то глубина $l_2$, на которую пуля максимально погрузится в песок, будет равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(3, 1, this)">1) 24 см;</button>
+        <button class="btn-option" onclick="handleChoice(3, 2, this)">2) 36 см;</button>
+        <button class="btn-option" onclick="handleChoice(3, 3, this)">3) 48 см;</button>
+        <button class="btn-option" onclick="handleChoice(3, 4, this)">4) 60 см;</button>
+        <button class="btn-option" onclick="handleChoice(3, 5, this)">5) 72 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-3"></div>
+      <button class="btn-solution-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Показать Решение</button>
+      <div class="solution-box" id="sol-3">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем теорему об изменении кинетической энергии для двух случаев: $A_1 = 0 - \frac{m\upsilon_0^2}{2}$ и $A_2 = 0 - \frac{m(2\upsilon_0)^2}{2}$. Работа равнодействующей силы (силы сопротивления) в этих случаях соответственно $A_1 = -F_{\text{c}}l_1$ и $A_2 = -F_{\text{c}}l_2$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$l_2 = 4l_1 = 48\text{ см}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task-4">
+      <div class="task-header"><span class="task-badge">Задача 4</span></div>
+      <div class="task-text">Хоккейная шайба, имея начальную скорость, модуль которой $\upsilon_0 = 8,0\text{ }\frac{\text{м}}{\text{с}}$, скользит по льду и, пройдя путь $s_1 = 10\text{ м}$, упруго ударяется о борт хоккейной площадки. Если коэффициент трения между шайбой и льдом $\mu = 0,10$, то путь $s_2$, пройденный шайбой после удара о борт до остановки, равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(4, 1, this)">1) 10 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 2, this)">2) 12 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 3, this)">3) 14 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 4, this)">4) 16 м;</button>
+        <button class="btn-option" onclick="handleChoice(4, 5, this)">5) 22 м.</button>
+      </div>
+      <div class="feedback-msg" id="fb-4"></div>
+      <button class="btn-solution-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Показать Решение</button>
+      <div class="solution-box" id="sol-4">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          По теореме об изменении кинетической энергии $A_{\text{тр}} = 0 - \frac{m\upsilon_0^2}{2}$. Работа силы трения $A_{\text{тр}} = -\mu mg(s_1 + s_2)$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$s_2 = 22\text{ м}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task-5">
+      <div class="task-header"><span class="task-badge">Задача 5</span></div>
+      <div class="task-text">Однородный брусок длиной $l = 30\text{ см}$, скользящий равномерно по гладкой горизонтальной поверхности, наезжает на шероховатый участок шириной $2l$ и останавливается у его правого края (рис. 106). Если коэффициент трения скольжения бруска по шероховатой поверхности $\mu = 0,36$, то модуль его скорости $\upsilon_0$ при движении по гладкой поверхности равен:</div>
+      <div class="task-image-wrap">
+        <img src="image1.png" alt="Рис. 106" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+106';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(5, 1, this)">1) $1,8\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 2, this)">2) $2,4\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 3, this)">3) $2,8\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 4, this)">4) $3,1\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 5, this)">5) $3,4\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-5"></div>
+      <button class="btn-solution-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Показать Решение</button>
+      <div class="solution-box" id="sol-5">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          По теореме об изменении кинетической энергии $A_{\text{тр}} = \Delta E_{\text{к}}$. Построим график зависимости проекции силы трения $(F_{\text{тр}})_x$ от координаты $x$ бруска (рис. 481) и, используя этот график, найдем работу силы трения:
+          <div class="math-scroll">$$A_{\text{тр}} = -\frac{3}{2}\mu mgl.$$</div>
+          Изменение кинетической энергии бруска $\Delta E_{\text{к}} = -\frac{m\upsilon_0^2}{2}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\upsilon_0 = 1,8\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image16.png" alt="Рис. 481" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+481';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task-6">
+      <div class="task-header"><span class="task-badge">Задача 6</span></div>
+      <div class="task-text">На рисунке 107 показаны положения пяти тел, находящихся на разных высотах над поверхностью земли. Наибольшей потенциальной энергией относительно поверхности земли обладает тело:</div>
+      <div class="task-image-wrap">
+        <img src="image2.png" alt="Рис. 107" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+107';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(6, 1, this)">1) 1;</button>
+        <button class="btn-option" onclick="handleChoice(6, 2, this)">2) 2;</button>
+        <button class="btn-option" onclick="handleChoice(6, 3, this)">3) 3;</button>
+        <button class="btn-option" onclick="handleChoice(6, 4, this)">4) 4;</button>
+        <button class="btn-option" onclick="handleChoice(6, 5, this)">5) 5.</button>
+      </div>
+      <div class="feedback-msg" id="fb-6"></div>
+      <button class="btn-solution-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Показать Решение</button>
+      <div class="solution-box" id="sol-6">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Вычислив потенциальную энергию каждого тела по формуле $E_{\text{п}} = mgh$, найдем ответ: 2.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task-7">
+      <div class="task-header"><span class="task-badge">Задача 7</span></div>
+      <div class="task-text">Шарик массой $m = 50\text{ г}$ летит вертикально вверх. Зависимость проекции перемещения $\Delta r_y$ шарика на вертикальную ось $Oy$, направленную вверх, от времени $t$ имеет вид $\Delta r_y = At + Bt^2$, где $A = 30\text{ }\frac{\text{м}}{\text{с}}$, $B = -6\text{ }\frac{\text{м}}{\text{с}^2}$. Если в начальный момент времени шарик находился на нулевом уровне, то в момент времени $t = 2,0\text{ с}$ потенциальная энергия $E_{\text{п}}$ шарика равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(7, 1, this)">1) 10 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(7, 2, this)">2) 12 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(7, 3, this)">3) 14 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(7, 4, this)">4) 16 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(7, 5, this)">5) 18 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-7"></div>
+      <button class="btn-solution-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Показать Решение</button>
+      <div class="solution-box" id="sol-7">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m = 50\text{ г} = 0,05\text{ кг}$<br>
+          • $\Delta r_y = At + Bt^2$, где $A = 30\text{ м/с}$, $B = -6\text{ м/с}^2$<br>
+          • $t = 2,0\text{ с}$<br><br>
+          <strong>Решение:</strong><br>
+          1. Найдём высоту $h$, на которой окажется шарик в момент времени $t = 2,0\text{ с}$:
+          <div class="math-scroll">$$h = \Delta r_y(2) = 30 \cdot 2 + (-6) \cdot 2^2 = 60 - 24 = 36\text{ м}$$</div>
+          2. Вычислим потенциальную энергию шарика относительно нулевого уровня:
+          <div class="math-scroll">$$E_{\text{п}} = mgh = 0,05 \cdot 10 \cdot 36 = 18\text{ Дж}$$</div>
+          Ответ: 5) 18 Дж.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task-8">
+      <div class="task-header"><span class="task-badge">Задача 8</span></div>
+      <div class="task-text">Тонкий однородный стержень массой $m = 2,5\text{ кг}$ и длиной $l = 1,2\text{ м}$ лежит на горизонтальной поверхности. Если, приложив силу к одному из концов стержня, его поставили вертикально, то при этом совершили минимальную работу $A_{\min}$, равную:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(8, 1, this)">1) 10 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(8, 2, this)">2) 12 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(8, 3, this)">3) 15 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(8, 4, this)">4) 20 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(8, 5, this)">5) 30 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-8"></div>
+      <button class="btn-solution-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Показать Решение</button>
+      <div class="solution-box" id="sol-8">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m = 2,5\text{ кг}$<br>
+          • $l = 1,2\text{ м}$<br><br>
+          <strong>Решение:</strong><br>
+          Минимальная работа $A_{\min}$ при подъёме тела без сообщения ему кинетической энергии равна изменению его потенциальной энергии $\Delta E_{\text{п}}$.<br><br>
+          • Изначально центр тяжести однородного стержня находился на поверхности ($h_1 = 0$).<br>
+          • В вертикальном положении центр тяжести находится посередине стержня, то есть на высоте $h_2 = \frac{l}{2}$.
+          <div class="math-scroll">$$A_{\min} = \Delta E_{\text{п}} = mg\frac{l}{2} = 2,5 \cdot 10 \cdot \frac{1,2}{2} = 15\text{ Дж}$$</div>
+          Ответ: 3) 15 Дж.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task-9">
+      <div class="task-header"><span class="task-badge">Задача 9</span></div>
+      <div class="task-text">На горизонтальном гладком столе лежит тонкая цепочка длиной $l = 40\text{ см}$ и массой $m = 50\text{ г}$. Чтобы поднять цепочку, взявшись за ее середину, на минимальную высоту, при которой она не будет касаться стола, нужно совершить минимальную работу $A_{\min}$, равную:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(9, 1, this)">1) 20 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(9, 2, this)">2) 40 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(9, 3, this)">3) 50 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(9, 4, this)">4) 0,10 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(9, 5, this)">5) 0,20 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-9"></div>
+      <button class="btn-solution-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Показать Решение</button>
+      <div class="solution-box" id="sol-9">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $l = 40\text{ см} = 0,4\text{ м}$<br>
+          • $m = 50\text{ г} = 0,05\text{ кг}$<br><br>
+          <strong>Решение:</strong><br>
+          Когда цепочку поднимают за середину так, чтобы её концы лишь касались стола, она складывается вдвое. Длина каждой свисающей половины равна $\frac{l}{2}$.<br><br>
+          • Центр тяжести каждой однородной половины (и всей цепочки в целом) находится посередине её свисающей части, то есть на высоте $h_{\text{ц}} = \frac{l}{4}$ от стола.<br>
+          • Минимальная работа равна приобретённой потенциальной энергии:
+          <div class="math-scroll">$$A_{\min} = \Delta E_{\text{п}} = mg\frac{l}{4} = 0,05 \cdot 10 \cdot \frac{0,4}{4} = 0,05\text{ Дж} = 50\text{ мДж}$$</div>
+          Ответ: 3) 50 мДж.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task-10">
+      <div class="task-header"><span class="task-badge">Задача 10</span></div>
+      <div class="task-text">Сначала к невесомой упругой пружине был подвешен груз массой $m_1 = 0,1\text{ кг}$, деформирующий пружину. Затем к пружине дополнительно подвесили второй груз. Если после этого потенциальная энергия пружины увеличилась в $n = 9$ раз, то масса $m_2$ второго груза равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(10, 1, this)">1) 0,2 кг;</button>
+        <button class="btn-option" onclick="handleChoice(10, 2, this)">2) 0,3 кг;</button>
+        <button class="btn-option" onclick="handleChoice(10, 3, this)">3) 0,5 кг;</button>
+        <button class="btn-option" onclick="handleChoice(10, 4, this)">4) 0,6 кг;</button>
+        <button class="btn-option" onclick="handleChoice(10, 5, this)">5) 0,9 кг.</button>
+      </div>
+      <div class="feedback-msg" id="fb-10"></div>
+      <button class="btn-solution-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Показать Решение</button>
+      <div class="solution-box" id="sol-10">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m_1 = 0,1\text{ кг}$<br>
+          • $n = 9$<br><br>
+          <strong>Найти:</strong><br>
+          • $m_2 - ?$<br><br>
+          <strong>Решение:</strong><br>
+          1. Запишем условие равновесия для первого груза массой $m_1$. Сила упругости пружины равна силе тяжести:
+          <div class="math-scroll">$$F_{\text{упр1}} = F_{\text{тяж1}}$$</div>
+          <div class="math-scroll">$$kx_1 = m_1 g \Longrightarrow x_1 = \frac{m_1 g}{k}$$</div>
+          2. Запишем формулу потенциальной энергии деформированной пружины в первом случае и подставим в неё выражение для удлинения $x_1$:
+          <div class="math-scroll">$$E_{\text{п1}} = \frac{kx_1^2}{2} = \frac{k}{2} \cdot \left(\frac{m_1 g}{k}\right)^2 = \frac{k \cdot m_1^2 g^2}{2k^2} = \frac{m_1^2 g^2}{2k}$$</div>
+          3. Теперь запишем условие равновесия для второго случая, когда подвешены оба груза общей массой $(m_1 + m_2)$:
+          <div class="math-scroll">$$F_{\text{упр2}} = F_{\text{тяж2}}$$</div>
+          <div class="math-scroll">$$kx_2 = (m_1 + m_2)g \Longrightarrow x_2 = \frac{(m_1 + m_2)g}{k}$$</div>
+          4. Выразим потенциальную энергию пружины во втором случае через $x_2$:
+          <div class="math-scroll">$$E_{\text{п2}} = \frac{kx_2^2}{2} = \frac{k}{2} \cdot \left(\frac{(m_1 + m_2)g}{k}\right)^2 = \frac{(m_1 + m_2)^2 g^2}{2k}$$</div>
+          5. По условию задачи потенциальная энергия увеличилась в $n$ раз:
+          <div class="math-scroll">$$E_{\text{п2}} = n \cdot E_{\text{п1}}$$</div>
+          6. Подставим полученные выражения для $E_{\text{п1}}$ и $E_{\text{п2}}$ в это уравнение:
+          <div class="math-scroll">$$\frac{(m_1 + m_2)^2 g^2}{2k} = n \cdot \frac{m_1^2 g^2}{2k}$$</div>
+          7. Разделим обе части уравнения на общий множитель $\frac{g^2}{2k}$:
+          <div class="math-scroll">$$(m_1 + m_2)^2 = n \cdot m_1^2$$</div>
+          8. Извлечём квадратный корень из обеих частей (учитывая, что массы и $n$ положительны):
+          <div class="math-scroll">$$m_1 + m_2 = \sqrt{n} \cdot m_1$$</div>
+          9. Выразим искомую массу второго груза $m_2$:
+          <div class="math-scroll">$$m_2 = \sqrt{n} \cdot m_1 - m_1 = m_1(\sqrt{n} - 1)$$</div>
+          10. Подставим числовые значения из условия:
+          <div class="math-scroll">$$m_2 = 0,1 \cdot (\sqrt{9} - 1) = 0,1 \cdot (3 - 1) = 0,1 \cdot 2 = 0,2\text{ кг}$$</div>
+          Ответ: 1) 0,2 кг.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="task-card" id="task-11">
+      <div class="task-header"><span class="task-badge">Задача 11</span></div>
+      <div class="task-text">На рисунке 108 показаны три гладкие закрепленные горки, на вершинах которых на равной высоте $h$ удерживают три одинаковые маленькие гладкие шайбы. Шайбы отпускают, и они соскальзывают к основаниям горок. Если сила тяжести, действующая на шайбу, совершила работу $A_1$, $A_2$ и $A_3$ соответственно, то для этих работ справедливо соотношение:</div>
+      <div class="task-image-wrap">
+        <img src="image3.png" alt="Рис. 108" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+108';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(11, 1, this)">1) $A_1 > A_2 > A_3$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 2, this)">2) $A_1 < A_2 < A_3$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 3, this)">3) $A_1 = A_3 > A_2$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 4, this)">4) $A_1 = A_3 < A_2$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 5, this)">5) $A_1 = A_2 = A_3$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-11"></div>
+      <button class="btn-solution-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Показать Решение</button>
+      <div class="solution-box" id="sol-11">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Сила тяжести является консервативной (потенциальной) силой. Это значит, что её работа не зависит от формы траектории движения тела, а определяется только массой тела и изменением его высоты:
+          <div class="math-scroll">$$A_{\text{тяж}} = mgh$$</div>
+          Поскольку все три шайбы одинаковые (имеют равную массу $m$) и соскальзывают с одной и той же высоты $h$ до горизонтального основания, работа силы тяжести во всех трёх случаях одинакова:
+          <div class="math-scroll">$$A_1 = A_2 = A_3$$</div>
+          Ответ: 5) $A_1 = A_2 = A_3$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="task-card" id="task-12">
+      <div class="task-header"><span class="task-badge">Задача 12</span></div>
+      <div class="task-text">На легкой пружине жесткостью $k = 50\text{ }\frac{\text{Н}}{\text{м}}$ подвешен груз. Если на груз вертикально вниз будет действовать постоянная сила $F = 6,0\text{ Н}$, то максимальное перемещение груза $\Delta r_{\max}$ будет равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(12, 1, this)">1) 12 см;</button>
+        <button class="btn-option" onclick="handleChoice(12, 2, this)">2) 15 см;</button>
+        <button class="btn-option" onclick="handleChoice(12, 3, this)">3) 18 см;</button>
+        <button class="btn-option" onclick="handleChoice(12, 4, this)">4) 21 см;</button>
+        <button class="btn-option" onclick="handleChoice(12, 5, this)">5) 24 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-12"></div>
+      <button class="btn-solution-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Показать Решение</button>
+      <div class="solution-box" id="sol-12">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $k = 50\text{ Н/м}$<br>
+          • $F = 6,0\text{ Н}$<br><br>
+          <strong>Найти:</strong><br>
+          • $\Delta r_{\max} - ?$<br><br>
+          <strong>Решение:</strong><br>
+          1. Изначально груз массой $m$ находится в положении равновесия, при этом пружина уже растянута на величину $x_0$. Запишем условие равновесия:
+          <div class="math-scroll">$$kx_0 = mg$$</div>
+          2. При действии постоянной силы $F$ груз опустится вниз на максимальное расстояние $\Delta r_{\max}$ и в нижней точке на мгновение остановится ($\upsilon = 0$). Применим теорему об изменении кинетической энергии для перемещения груза из начального положения в нижнее ($\Delta E_{\text{к}} = 0$):
+          <div class="math-scroll">$$A_F + A_{\text{тяж}} + A_{\text{упр}} = 0$$</div>
+          3. Выразим работу каждой силы:<br>
+          • Работа постоянной силы: $A_F = F \cdot \Delta r_{\max}$<br>
+          • Работа силы тяжести: $A_{\text{тяж}} = mg \cdot \Delta r_{\max}$<br>
+          • Работа силы упругости равна убыли потенциальной энергии пружины:
+          <div class="math-scroll">$$A_{\text{упр}} = -\Delta E_{\text{п}} = -\left(\frac{k(x_0 + \Delta r_{\max})^2}{2} - \frac{kx_0^2}{2}\right)$$</div>
+          4. Подставим выражения для работ в уравнение теоремы об изменении кинетической энергии:
+          <div class="math-scroll">$$F \cdot \Delta r_{\max} + mg \cdot \Delta r_{\max} - \frac{k(x_0^2 + 2x_0\Delta r_{\max} + \Delta r_{\max}^2 - x_0^2)}{2} = 0$$</div>
+          <div class="math-scroll">$$F \cdot \Delta r_{\max} + mg \cdot \Delta r_{\max} - kx_0\Delta r_{\max} - \frac{k\Delta r_{\max}^2}{2} = 0$$</div>
+          5. Учитывая из шага 1, что $kx_0 = mg$, слагаемые $mg \cdot \Delta r_{\max}$ и $-kx_0\Delta r_{\max}$ взаимно уничтожаются:
+          <div class="math-scroll">$$F \cdot \Delta r_{\max} - \frac{k\Delta r_{\max}^2}{2} = 0$$</div>
+          6. Разделим обе части уравнения на $\Delta r_{\max} \ne 0$ и выразим искую величину:
+          <div class="math-scroll">$$F = \frac{k\Delta r_{\max}}{2} \Longrightarrow \Delta r_{\max} = \frac{2F}{k}$$</div>
+          7. Подставим числовые значения:
+          <div class="math-scroll">$$\Delta r_{\max} = \frac{2 \cdot 6,0}{50} = \frac{12}{50} = 0,24\text{ м} = 24\text{ см}$$</div>
+          Ответ: 5) 24 см.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 13 -->
+    <div class="task-card" id="task-13">
+      <div class="task-header"><span class="task-badge">Задача 13</span></div>
+      <div class="task-text">На горизонтальной плоскости лежат два бруска массами $m_1 = 3,0\text{ кг}$ и $m_2 = 8,0\text{ кг}$, соединенные легкой недеформированной пружиной. Если коэффициент трения между брусками и плоскостью $\mu = 0,20$, то модуль минимальной горизонтальной силы $F_{\min}$, которую надо приложить к первому бруску, чтобы сдвинулся второй брусок, равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(13, 1, this)">1) 11 Н;</button>
+        <button class="btn-option" onclick="handleChoice(13, 2, this)">2) 14 Н;</button>
+        <button class="btn-option" onclick="handleChoice(13, 3, this)">3) 18 Н;</button>
+        <button class="btn-option" onclick="handleChoice(13, 4, this)">4) 22 Н;</button>
+        <button class="btn-option" onclick="handleChoice(13, 5, this)">5) 44 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-13"></div>
+      <button class="btn-solution-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Показать Решение</button>
+      <div class="solution-box" id="sol-13">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m_1 = 3,0\text{ кг}$<br>
+          • $m_2 = 8,0\text{ кг}$<br>
+          • $\mu = 0,20$<br><br>
+          <strong>Найти:</strong><br>
+          • $F_{\min} - ?$<br><br>
+          <strong>Решение:</strong><br>
+          1. Чтобы второй брусок сдвинулся с места, сила упругости пружины должна стать равной максимальной силе трения покоя второго бруска:
+          <div class="math-scroll">$$F_{\text{упр}} = F_{\text{тр2}} \Longrightarrow kx_{\max} = \mu m_2 g$$</div>
+          2. Сила $F$, приложенная к первому бруску, будет минимальной в том случае, если первый брусок не приобретёт лишней кинетической энергии, то есть остановится ($\upsilon_1 = 0$) ровно в тот момент, когда деформация пружины достигнет $x_{\max}$. Запишем теорему об изменении кинетической энергии для первого бруска ($\Delta E_{\text{к1}} = 0$):
+          <div class="math-scroll">$$A_F + A_{\text{тр1}} + A_{\text{упр}} = 0$$</div>
+          3. Подставим формулы работы каждой силы при перемещении первого бруска на расстояние $x_{\max}$:
+          <div class="math-scroll">$$F_{\min} \cdot x_{\max} - \mu m_1 g \cdot x_{\max} - \frac{kx_{\max}^2}{2} = 0$$</div>
+          4. Разделим обе части уравнения на $x_{\max} \ne 0$:
+          <div class="math-scroll">$$F_{\min} - \mu m_1 g - \frac{kx_{\max}}{2} = 0$$</div>
+          5. Подставим выражение $kx_{\max} = \mu m_2 g$ из шага 1 и выразим $F_{\min}$:
+          <div class="math-scroll">$$F_{\min} = \mu m_1 g + \frac{\mu m_2 g}{2} = \mu g\left(m_1 + \frac{m_2}{2}\right)$$</div>
+          6. Подставим числовые значения:
+          <div class="math-scroll">$$F_{\min} = 0,20 \cdot 10 \cdot \left(3,0 + \frac{8,0}{2}\right) = 2 \cdot (3,0 + 4,0) = 14\text{ Н}$$</div>
+          Ответ: 2) 14 Н.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 14 -->
+    <div class="task-card" id="task-14">
+      <div class="task-header"><span class="task-badge">Задача 14</span></div>
+      <div class="task-text">Человек массой $m_1 = 80\text{ кг}$ стоит на гладком льду рядом с санками массой $m_2 = 4,0\text{ кг}$. Он толкает санки, сообщая им горизонтальную скорость, модуль которой $\upsilon_2 = 2,0\text{ }\frac{\text{м}}{\text{с}}$, а сам откатывается в противоположную сторону. Работа $A$, совершенная человеком, равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(14, 1, this)">1) 8,4 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(14, 2, this)">2) 9,2 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(14, 3, this)">3) 10 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(14, 4, this)">4) 17 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(14, 5, this)">5) 25 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-14"></div>
+      <button class="btn-solution-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Показать Решение</button>
+      <div class="solution-box" id="sol-14">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m_1 = 80\text{ кг}$<br>
+          • $m_2 = 4,0\text{ кг}$<br>
+          • $\upsilon_2 = 2,0\text{ м/с}$<br><br>
+          <strong>Найти:</strong><br>
+          • $A - ?$<br><br>
+          <strong>Решение:</strong><br>
+          1. Система «человек — санки» замкнута в горизонтальном направлении (трение отсутствует). Направим ось $Ox$ в сторону движения санок и запишем закон сохранения импульса в проекции на эту ось:
+          <div class="math-scroll">$$0 = m_2\upsilon_2 - m_1\upsilon_1$$</div>
+          2. Выразим из этого уравнения модуль скорости человека $\upsilon_1$:
+          <div class="math-scroll">$$m_1\upsilon_1 = m_2\upsilon_2 \Longrightarrow \upsilon_1 = \frac{m_2\upsilon_2}{m_1}$$</div>
+          3. По теореме об изменении кинетической энергии системы работа $A$, совершённая человеком, равна суммарному изменению кинетической энергии человека и санок (изначально система покоилась, $E_{\text{к0}} = 0$):
+          <div class="math-scroll">$$A = \Delta E_{\text{к}} = E_{\text{к1}} + E_{\text{к2}} = \frac{m_1\upsilon_1^2}{2} + \frac{m_2\upsilon_2^2}{2}$$</div>
+          4. Подставим выражение для скорости $\upsilon_1$ из шага 2 в формулу работы:
+          <div class="math-scroll">$$A = \frac{m_1}{2} \cdot \left(\frac{m_2\upsilon_2}{m_1}\right)^2 + \frac{m_2\upsilon_2^2}{2} = \frac{m_1 m_2^2\upsilon_2^2}{2m_1^2} + \frac{m_2\upsilon_2^2}{2} = \frac{m_2^2\upsilon_2^2}{2m_1} + \frac{m_2\upsilon_2^2}{2}$$</div>
+          5. Вынесем общий множитель $\frac{m_2\upsilon_2^2}{2}$ за скобки для удобства расчётов:
+          <div class="math-scroll">$$A = \frac{m_2\upsilon_2^2}{2}\left(\frac{m_2}{m_1} + 1\right)$$</div>
+          6. Подставим числовые значения:
+          <div class="math-scroll">$$A = \frac{4,0 \cdot (2,0)^2}{2}\left(\frac{4,0}{80} + 1\right) = 8,0 \cdot (0,05 + 1) = 8,0 \cdot 1,05 = 8,4\text{ Дж}$$</div>
+          Ответ: 1) 8,4 Дж.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 15 -->
+    <div class="task-card" id="task-15">
+      <div class="task-header"><span class="task-badge">Задача 15</span></div>
+      <div class="task-text">На концах невесомой нерастяжимой нити, перекинутой через легкий неподвижный блок, подвешены два груза массами $m_1 = 200\text{ г}$ и $m_2 = 300\text{ г}$, которые удерживают в покое. Если грузы отпустить, то в момент времени $t = 0,40\text{ с}$ кинетическая энергия $E_{\text{к1}}$ первого груза будет равна ... мДж.</div>
+      <div class="calc-row">
+        <label>Введите кинетическую энергию в миллиджоулях ($\text{мДж}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-15">
+          <button class="btn-check" onclick="validateCalculation(15)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-15"></div>
+      <button class="btn-solution-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Показать Решение</button>
+      <div class="solution-box" id="sol-15">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 482 показаны силы, действующие на каждый груз. Из второго закона Ньютона следует: $F - m_1 g = m_1 a_1$ и $-F + m_2 g = m_2 a_2$. Учитывая, что $a_1 = a_2 = a$, определим модуль ускорения каждого груза: $a = \frac{(m_2 - m_1)g}{m_1 + m_2}$. При равноускоренном движении модуль скорости груза $\upsilon = at$. Из записанных уравнений найдем кинетическую энергию первого груза:
+          <div class="math-scroll">$$E_{\text{к1}} = \frac{m_1\upsilon^2}{2} = 64\text{ мДж}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image17.png" alt="Рис. 482" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+482';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 16 -->
+    <div class="task-card" id="task-16">
+      <div class="task-header"><span class="task-badge">Задача 16</span></div>
+      <div class="task-text">Груз массой $m = 120\text{ г}$, подвешенный на легком резиновом жгуте, равномерно вращается по окружности в горизонтальной плоскости. Жгут во время движения груза образует угол $\alpha = 60^\circ$ с вертикалью. Если потенциальная энергия упругой деформации жгута $E_{\text{п}} = 90,0\text{ мДж}$, то жесткость $k$ жгута равна ... $\frac{\text{Н}}{\text{м}}$.</div>
+      <div class="calc-row">
+        <label>Введите жесткость жгута в $\frac{\text{Н}}{\text{м}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-16">
+          <button class="btn-check" onclick="validateCalculation(16)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-16"></div>
+      <button class="btn-solution-toggle" id="btn-sol-16" onclick="toggleSolution(16)">Показать Решение</button>
+      <div class="solution-box" id="sol-16">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 483 показаны силы, действующие на груз. В соответствии со вторым законом Ньютона $\vec{F}_{\text{упр}} + m\vec{g} = m\vec{a}$. В проекции на ось $Oy$ получим: $F_{\text{упр}}\cos\alpha - mg = 0$. По закону Гука $F_{\text{упр}} = k\Delta l$, где $\Delta l$ — удлинение жгута. Потенциальная энергия упруго деформированного жгута $E_{\text{п}} = \frac{k\Delta l^2}{2}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$k = \frac{(mg)^2}{2E_{\text{п}}\cos^2\alpha} = 32\text{ }\frac{\text{Н}}{\text{м}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image18.png" alt="Рис. 483" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+483';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 17 -->
+    <div class="task-card" id="task-17">
+      <div class="task-header"><span class="task-badge">Задача 17</span></div>
+      <div class="task-text">Точки $A$ и $B$ криволинейной шероховатой поверхности находятся на высотах $H$ и $h$ относительно горизонтальной поверхности $CD$ (рис. 110). При движении бруска массой $m = 240\text{ г}$ из точки $A$ в точку $B$ по этой поверхности сила трения совершила работу $A_{\text{тр}} = -0,84\text{ Дж}$, а модуль скорости бруска изменился от $\upsilon_0 = 4,0\text{ }\frac{\text{м}}{\text{с}}$ до $\upsilon = 2,0\text{ }\frac{\text{м}}{\text{с}}$. Если высота $h = 20\text{ см}$, то высота $H$ равна ... см.</div>
+      <div class="task-image-wrap">
+        <img src="image4.png" alt="Рис. 110" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+110';">
+      </div>
+      <div class="calc-row">
+        <label>Введите высоту $H$ в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-17">
+          <button class="btn-check" onclick="validateCalculation(17)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-17"></div>
+      <button class="btn-solution-toggle" id="btn-sol-17" onclick="toggleSolution(17)">Показать Решение</button>
+      <div class="solution-box" id="sol-17">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m = 240\text{ г} = 0,24\text{ кг}$<br>
+          • $A_{\text{тр}} = -0,84\text{ Дж}$<br>
+          • $\upsilon_0 = 4,0\text{ м/с}$<br>
+          • $\upsilon = 2,0\text{ м/с}$<br>
+          • $h = 20\text{ см} = 0,20\text{ м}$<br><br>
+          <strong>Найти:</strong><br>
+          • $H - ?$<br><br>
+          <strong>Решение:</strong><br>
+          1. Применим закон изменения полной механической энергии: изменение полной механической энергии тела при переходе из точки $A$ в точку $B$ равно работе непотенциальных сил (силы трения; сила реакции опоры перпендикулярна перемещению и работы не совершает):
+          <div class="math-scroll">$$E_B - E_A = A_{\text{тр}}$$</div>
+          2. Выберем нулевой уровень потенциальной энергии на горизонтальной поверхности $CD$. Тогда полная механическая энергия бруска в начальной точке $A$ равна сумме его кинетической и потенциальной энергий в этой точке:
+          <div class="math-scroll">$$E_A = E_{\text{к}A} + E_{\text{п}A} = \frac{m\upsilon_0^2}{2} + mgh$$</div>
+          3. Аналогично запишем полную механическую энергию бруска в конечной точке $B$:
+          <div class="math-scroll">$$E_B = E_{\text{к}B} + E_{\text{п}B} = \frac{m\upsilon^2}{2} + mgH$$</div>
+          4. Подставим выражения для $E_A$ и $E_B$ в уравнение из шага 1:
+          <div class="math-scroll">$$\left(\frac{m\upsilon^2}{2} + mgH\right) - \left(\frac{m\upsilon_0^2}{2} + mgh\right) = A_{\text{тр}}$$</div>
+          5. Раскроем скобки и оставим слагаемое $mgH$ в левой части уравнения, перенеся остальные слагаемые в правую часть:
+          <div class="math-scroll">$$mgH = A_{\text{тр}} + mgh + \frac{m\upsilon_0^2}{2} - \frac{m\upsilon^2}{2}$$</div>
+          6. Разделим обе части уравнения на $mg$, чтобы выразить искомую высоту $H$:
+          <div class="math-scroll">$$H = \frac{A_{\text{тр}}}{mg} + h + \frac{\upsilon_0^2 - \upsilon^2}{2g}$$</div>
+          7. Подставим числовые значения в системе СИ:
+          <div class="math-scroll">$$H = \frac{-0,84}{0,24 \cdot 10} + 0,20 + \frac{(4,0)^2 - (2,0)^2}{2 \cdot 10} = \frac{-0,84}{2,4} + 0,20 + \frac{16,0 - 4,0}{20} = -0,35 + 0,20 + 0,60 = 0,45\text{ м} = 45\text{ см}$$</div>
+          Ответ: 45 см.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 18 -->
+    <div class="task-card" id="task-18">
+      <div class="task-header"><span class="task-badge">Задача 18</span></div>
+      <div class="task-text">На наклонной плоскости высотой $h = 45\text{ см}$ и длиной основания $l = 60\text{ см}$ лежит брусок массой $m = 10\text{ кг}$ (рис. 111). К бруску прикреплена упругая невесомая пружина жесткостью $k = 200\text{ }\frac{\text{Н}}{\text{м}}$. Если коэффициент трения между бруском и плоскостью $\mu = 0,25$, то минимальная работа $A_{\min}$, которую надо совершить, чтобы, растягивая пружину вдоль наклонной плоскости, брусок начал равномерно двигаться вверх, равна ... Дж.</div>
+      <div class="task-image-wrap">
+        <img src="image5.png" alt="Рис. 111" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+111';">
+      </div>
+      <div class="calc-row">
+        <label>Введите работу в джоулях ($\text{Дж}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-18">
+          <button class="btn-check" onclick="validateCalculation(18)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-18"></div>
+      <button class="btn-solution-toggle" id="btn-sol-18" onclick="toggleSolution(18)">Показать Решение</button>
+      <div class="solution-box" id="sol-18">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Работа внешней силы равна изменению механической энергии пружины: $A_{\min} = \frac{k\Delta l^2}{2}$, где $\Delta l$ — абсолютное удлинение пружины. На рисунке 485 показаны силы, действующие на брусок. Используя второй закон Ньютона и закон Гука, запишем два уравнения: $k\Delta l - mg\sin\alpha - F_{\text{тр}} = 0$ и $N - mg\cos\alpha = 0$, где $\sin\alpha = \frac{h}{\sqrt{l^2 + h^2}}$, $\cos\alpha = \frac{l}{\sqrt{l^2 + h^2}}$. Учитывая, что модуль силы трения $F_{\text{тр}} = \mu N$, из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$A_{\min} = \frac{k\Delta l^2}{2} = 16\text{ Дж}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image19.png" alt="Рис. 485" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+485';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 19 -->
+    <div class="task-card" id="task-19">
+      <div class="task-header"><span class="task-badge">Задача 19</span></div>
+      <div class="task-text">Легкий гладкий горизонтальный стержень может вращаться без трения вокруг вертикальной оси, проходящей через его конец $O$. На стержне находится небольшая муфточка массой $m = 200\text{ г}$, соединенная легкой пружиной с осью в точке $O$ (рис. 112). Длина недеформированной пружины $l_0 = 20\text{ см}$, жесткость пружины $k = 4,0\text{ }\frac{\text{Н}}{\text{м}}$. Если стержень раскрутили до угловой скорости $\omega = 2,0\text{ }\frac{\text{рад}}{\text{с}}$, то работа $A$, совершенная силой по раскручиванию системы, равна ... мДж.</div>
+      <div class="task-image-wrap">
+        <img src="image6.png" alt="Рис. 112" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+112';">
+      </div>
+      <div class="calc-row">
+        <label>Введите работу в миллиджоулях ($\text{мДж}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-19">
+          <button class="btn-check" onclick="validateCalculation(19)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-19"></div>
+      <button class="btn-solution-toggle" id="btn-sol-19" onclick="toggleSolution(19)">Показать Решение</button>
+      <div class="solution-box" id="sol-19">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <strong>Дано:</strong><br>
+          • $m = 200\text{ г} = 0,2\text{ кг}$<br>
+          • $l_0 = 20\text{ см} = 0,2\text{ м}$<br>
+          • $k = 4,0\text{ Н/м}$<br>
+          • $\omega = 2,0\text{ рад/с}$<br><br>
+          <strong>Найти:</strong><br>
+          • $A - ?$<br><br>
+          Работа $A$ внешней силы равна сумме кинетической энергии муфточки и потенциальной энергии деформированной пружины ($A = E_{\text{к}} + E_{\text{п}}$).<br><br>
+          <strong>Почему работу находят именно так:</strong><br>
+          1. По закону изменения механической энергии работа внешних непотенциальных сил (силы, раскручивающей стержень) равна изменению полной механической энергии всей системы:
+          <div class="math-scroll">$$A = \Delta E = E_{\text{кон}} - E_{\text{нач}}$$</div>
+          2. В начальный момент система покоилась, а пружина была не деформирована, поэтому начальная энергия равна нулю ($E_{\text{нач}} = 0$).<br>
+          3. В конечный момент стержень и пружина обладают пренебрежимо малой массой («лёгкие»), поэтому вся механическая энергия системы складывается только из кинетической энергии движущейся муфточки и потенциальной энергии растянутой пружины. Трением пренебрегаем, потерь энергии нет:
+          <div class="math-scroll">$$A = E_{\text{к}} + E_{\text{п}}$$</div>
+          1. Запишем формулу работы через энергии муфточки и пружины (учитывая, что линейная скорость муфточки $\upsilon = \omega R$):
+          <div class="math-scroll">$$A = \frac{m\upsilon^2}{2} + \frac{k\Delta l^2}{2} = \frac{m\omega^2 R^2}{2} + \frac{k\Delta l^2}{2}$$</div>
+          2. Чтобы найти удлинение пружины $\Delta l$ и радиус вращения $R = l_0 + \Delta l$, воспользуемся вторым законом Ньютона для муфточки. Центростремительное ускорение $a_{\text{ц}} = \omega^2 R$ ей сообщает сила упругости пружины $F_{\text{упр}} = k\Delta l$:
+          <div class="math-scroll">$$F_{\text{упр}} = ma_{\text{ц}} \Longrightarrow k\Delta l = m\omega^2 (l_0 + \Delta l)$$</div>
+          3. Раскроем скобки и выразим удлинение $\Delta l$:
+          <div class="math-scroll">$$k\Delta l = m\omega^2 l_0 + m\omega^2 \Delta l$$</div>
+          <div class="math-scroll">$$\Delta l(k - m\omega^2) = m\omega^2 l_0 \Longrightarrow \Delta l = \frac{m\omega^2 l_0}{k - m\omega^2}$$</div>
+          4. Найдём радиус окружности $R$:
+          <div class="math-scroll">$$R = l_0 + \Delta l = l_0 + \frac{m\omega^2 l_0}{k - m\omega^2} = \frac{l_0(k - m\omega^2) + m\omega^2 l_0}{k - m\omega^2} = \frac{kl_0}{k - m\omega^2}$$</div>
+          5. Подставим полученные выражения для $R$ и $\Delta l$ в формулу работы из шага 1:
+          <div class="math-scroll">$$A = \frac{m\omega^2}{2}\left(\frac{kl_0}{k - m\omega^2}\right)^2 + \frac{k}{2}\left(\frac{m\omega^2 l_0}{k - m\omega^2}\right)^2$$</div>
+          6. Вынесем общий множитель за скобки и упростим итоговое выражение:
+          <div class="math-scroll">$$A = \frac{m\omega^2 kl_0^2(k + m\omega^2)}{2(k - m\omega^2)^2}$$</div>
+          7. Вычислим произведение $m\omega^2$ и подставим все числовые значения:
+          <div class="math-scroll">$$m\omega^2 = 0,2 \cdot (2,0)^2 = 0,8\text{ Н/м}$$</div>
+          <div class="math-scroll">$$A = \frac{0,8 \cdot 4,0 \cdot (0,2)^2 \cdot (4,0 + 0,8)}{2 \cdot (4,0 - 0,8)^2} = \frac{3,2 \cdot 0,04 \cdot 4,8}{2 \cdot (3,2)^2} = \frac{0,04 \cdot 4,8}{2 \cdot 3,2} = 0,03\text{ Дж} = 30\text{ мДж}$$</div>
+          Ответ: 30 мДж.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 20 -->
+    <div class="task-card" id="task-20">
+      <div class="task-header"><span class="task-badge">Задача 20</span></div>
+      <div class="task-text">Шарик массой $m = 25\text{ г}$ брошен с поверхности земли вертикально вверх со скоростью, модуль которой $\upsilon_0 = 24\text{ }\frac{\text{м}}{\text{с}}$. В тот момент времени, когда скорость шарика уменьшится в два раза, его потенциальная энергия $E_{\text{п}}$ относительно поверхности земли станет равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(20, 1, this)">1) 1,8 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(20, 2, this)">2) 3,6 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(20, 3, this)">3) 5,4 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(20, 4, this)">4) 7,0 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(20, 5, this)">5) 7,2 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-20"></div>
+      <button class="btn-solution-toggle" id="btn-sol-20" onclick="toggleSolution(20)">Показать Решение</button>
+      <div class="solution-box" id="sol-20">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из закона сохранения энергии $\frac{m\upsilon_0^2}{2} = \frac{m\upsilon_0^2}{8} + E_{\text{п}}$ искомая потенциальная энергия шарика:
+          <div class="math-scroll">$$E_{\text{п}} = 5,4\text{ Дж}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 21 -->
+    <div class="task-card" id="task-21">
+      <div class="task-header"><span class="task-badge">Задача 21</span></div>
+      <div class="task-text">Камень массой $m = 500\text{ г}$, привязанный к невесомой нерастяжимой веревке, свободно вращается по окружности в вертикальной плоскости. Если модуль силы натяжения веревки в нижней точке окружности $F_{\text{н1}} = 45\text{ Н}$, то модуль силы натяжения $F_{\text{н2}}$ веревки в верхней точке окружности равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(21, 1, this)">1) 10 Н;</button>
+        <button class="btn-option" onclick="handleChoice(21, 2, this)">2) 15 Н;</button>
+        <button class="btn-option" onclick="handleChoice(21, 3, this)">3) 20 Н;</button>
+        <button class="btn-option" onclick="handleChoice(21, 4, this)">4) 25 Н;</button>
+        <button class="btn-option" onclick="handleChoice(21, 5, this)">5) 30 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-21"></div>
+      <button class="btn-solution-toggle" id="btn-sol-21" onclick="toggleSolution(21)">Показать Решение</button>
+      <div class="solution-box" id="sol-21">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 490 показаны силы, действующие на камень, проходящий нижнее и верхнее положения траектории. Запишем закон сохранения энергии для этих положений камня:
+          <div class="math-scroll">$$\frac{m\upsilon_1^2}{2} = \frac{m\upsilon_2^2}{2} + mg2l.$$</div>
+          В соответствии со вторым законом Ньютона запишем два уравнения: $F_{\text{н1}} - mg = ma_1$ и $F_{\text{н2}} + mg = ma_2$. Модули центростремительного ускорения $a_1 = \frac{\upsilon_1^2}{l}$ и $a_2 = \frac{\upsilon_2^2}{l}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$F_{\text{н2}} = F_{\text{н1}} - 6mg = 15\text{ Н}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image20.png" alt="Рис. 490" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+490';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 22 -->
+    <div class="task-card" id="task-22">
+      <div class="task-header"><span class="task-badge">Задача 22</span></div>
+      <div class="task-text">Груз массой $m = 0,70\text{ кг}$, подвешенный к легкой пружине жесткостью $k = 50\text{ }\frac{\text{Н}}{\text{м}}$, поднимают вверх настолько, чтобы пружина стала недеформированной. Если груз отпустить без начальной скорости, то при его движении вниз максимальная деформация $\Delta x_{\max}$ пружины будет равной:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(22, 1, this)">1) 10 см;</button>
+        <button class="btn-option" onclick="handleChoice(22, 2, this)">2) 12 см;</button>
+        <button class="btn-option" onclick="handleChoice(22, 3, this)">3) 14 см;</button>
+        <button class="btn-option" onclick="handleChoice(22, 4, this)">4) 24 см;</button>
+        <button class="btn-option" onclick="handleChoice(22, 5, this)">5) 28 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-22"></div>
+      <button class="btn-solution-toggle" id="btn-sol-22" onclick="toggleSolution(22)">Показать Решение</button>
+      <div class="solution-box" id="sol-22">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          1. Применяем закон сохранения полной механической энергии для замкнутой системы «груз — пружина — Земля», так как в системе действуют только консервативные (потенциальные) силы — сила тяжести и сила упругости, а трение отсутствует:
+          <div class="math-scroll">$$E_{\text{нач}} = E_{\text{кон}}$$</div>
+          2. В начальный момент груз удерживают в покое ($\upsilon_0 = 0$), а пружина не деформирована ($\Delta x_0 = 0$). Примем самый нижний уровень, до которого опустится груз, за нулевой уровень потенциальной энергии тяжести ($h_{\text{кон}} = 0$). Тогда начальная высота груза равна максимальному растяжению пружины: $h_{\text{нач}} = \Delta x_{\max}$.<br><br>
+          3. В конечный момент (в самой нижней точке траектории) скорость груза на мгновение становится равной нулю ($\upsilon = 0$), а вся начальная потенциальная энергия тяжести полностью переходит в потенциальную энергию упругой деформации пружины.<br><br>
+          <strong>Дано:</strong><br>
+          • $m = 0,70\text{ кг}$<br>
+          • $k = 50\text{ Н/м}$<br>
+          • $g = 10\text{ м/с}^2$<br><br>
+          <strong>Найти:</strong><br>
+          • $\Delta x_{\max} - ?$<br><br>
+          <strong>Решение:</strong><br>
+          1. Запишем уравнение закона сохранения энергии для верхнего (начального) и нижнего (конечного) положений груза:
+          <div class="math-scroll">$$E_{\text{к1}} + E_{\text{п.тяж1}} + E_{\text{п.упр1}} = E_{\text{к2}} + E_{\text{п.тяж2}} + E_{\text{п.упр2}}$$</div>
+          <div class="math-scroll">$$0 + mg\Delta x_{\max} + 0 = 0 + 0 + \frac{k\Delta x_{\max}^2}{2}$$</div>
+          2. Разделим обе части уравнения на $\Delta x_{\max} \ne 0$:
+          <div class="math-scroll">$$mg = \frac{k\Delta x_{\max}}{2}$$</div>
+          3. Выразим искомую максимальную деформацию $\Delta x_{\max}$:
+          <div class="math-scroll">$$\Delta x_{\max} = \frac{2mg}{k}$$</div>
+          4. Подставим числовые значения:
+          <div class="math-scroll">$$\Delta x_{\max} = \frac{2 \cdot 0,70 \cdot 10}{50} = \frac{14}{50} = 0,28\text{ м} = 28\text{ см}$$</div>
+          Ответ: 5) 28 см.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 23 -->
+    <div class="task-card" id="task-23">
+      <div class="task-header"><span class="task-badge">Задача 23</span></div>
+      <div class="task-text">Кубик массой $m = 100\text{ г}$ свободно падает без начальной скорости с высоты $h = 1,9\text{ м}$ на вертикально поставленную легкую пружину (рис. 113). Если максимальное сжатие пружины $|\Delta x_{\max}| = 10\text{ см}$, то жесткость $k$ пружины равна:</div>
+      <div class="task-image-wrap">
+        <img src="image7.png" alt="Рис. 113" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+113';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(23, 1, this)">1) $0,38\text{ }\frac{\text{кН}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(23, 2, this)">2) $0,40\text{ }\frac{\text{кН}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(23, 3, this)">3) $0,42\text{ }\frac{\text{кН}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(23, 4, this)">4) $0,44\text{ }\frac{\text{кН}}{\text{м}}$;</button>
+        <button class="btn-option" onclick="handleChoice(23, 5, this)">5) $0,48\text{ }\frac{\text{кН}}{\text{м}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-23"></div>
+      <button class="btn-solution-toggle" id="btn-sol-23" onclick="toggleSolution(23)">Показать Решение</button>
+      <div class="solution-box" id="sol-23">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Выбрав нулевой уровень в состоянии максимального сжатия пружины, запишем закон сохранения энергии:
+          <div class="math-scroll">$$mg(h + |\Delta x_{\max}|) = \frac{k|\Delta x_{\max}|^2}{2}.$$</div>
+          Отсюда найдем ответ:
+          <div class="math-scroll">$$k = \frac{2mg(h + |\Delta x_{\max}|)}{|\Delta x_{\max}|^2} = 0,40\text{ }\frac{\text{кН}}{\text{м}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 24 -->
+    <div class="task-card" id="task-24">
+      <div class="task-header"><span class="task-badge">Задача 24</span></div>
+      <div class="task-text">Невесомая пружина жесткостью $k = 4,0\text{ }\frac{\text{Н}}{\text{м}}$ расположена вертикально. Кусок пластилина массой $m = 20\text{ г}$, находящийся над пружиной на расстоянии $h = 40\text{ см}$ от ее верхнего конца, отпускают без начальной скорости. Максимальная кинетическая энергия $E_{\text{к}}^{\max}$ куска пластилина при его движении равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(24, 1, this)">1) 75 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(24, 2, this)">2) 80 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(24, 3, this)">3) 85 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(24, 4, this)">4) 90 мДж;</button>
+        <button class="btn-option" onclick="handleChoice(24, 5, this)">5) 95 мДж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-24"></div>
+      <button class="btn-solution-toggle" id="btn-sol-24" onclick="toggleSolution(24)">Показать Решение</button>
+      <div class="solution-box" id="sol-24">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Если кусок пластилина положить на пружину, то она сожмется на величину $|\Delta x|$ (рис. 491). При этом пластилин будет находиться в равновесии: $mg = k|\Delta x|$. Если этот кусок пластилина отпустить с высоты $h$, то он при падении будет обладать максимальной кинетической энергией в тот момент времени, когда пружина сожмется на $|\Delta x|$. Запишем закон сохранения энергии:
+          <div class="math-scroll">$$mg(h + |\Delta x|) = E_{\text{к}}^{\max} + \frac{k|\Delta x|^2}{2}.$$</div>
+          Из записанных уравнений найдем максимальную кинетическую энергию куска пластилина:
+          <div class="math-scroll">$$E_{\text{к}}^{\max} = mgh + \frac{(mg)^2}{2k} = 85\text{ мДж}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image21.png" alt="Рис. 491" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+491';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 25 -->
+    <div class="task-card" id="task-25">
+      <div class="task-header"><span class="task-badge">Задача 25</span></div>
+      <div class="task-text">Небольшая шайба начинает соскальзывать вниз с вершины гладкого наклонного желоба, переходящего в «мертвую петлю» радиусом $R = 14\text{ см}$ (рис. 114). Если в верхней точке «петли» сила давления шайбы на «петлю» равна нулю, то высота $h$, с которой пущена шайба, равна:</div>
+      <div class="task-image-wrap">
+        <img src="image8.png" alt="Рис. 114" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+114';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(25, 1, this)">1) 28 см;</button>
+        <button class="btn-option" onclick="handleChoice(25, 2, this)">2) 30 см;</button>
+        <button class="btn-option" onclick="handleChoice(25, 3, this)">3) 32 см;</button>
+        <button class="btn-option" onclick="handleChoice(25, 4, this)">4) 35 см;</button>
+        <button class="btn-option" onclick="handleChoice(25, 5, this)">5) 42 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-25"></div>
+      <button class="btn-solution-toggle" id="btn-sol-25" onclick="toggleSolution(25)">Показать Решение</button>
+      <div class="solution-box" id="sol-25">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем закон сохранения энергии: $mgh = \frac{m\upsilon^2}{2} + mg2R$. На рисунке 492 показана сила тяжести $m\vec{g}$, действующая на шайбу в момент ее прохождения верхней точки петли. По второму закону Ньютона $mg = ma$. Модуль центростремительного ускорения $a = \frac{\upsilon^2}{R}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$h = 35\text{ см}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image22.png" alt="Рис. 492" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+492';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 26 -->
+    <div class="task-card" id="task-26">
+      <div class="task-header"><span class="task-badge">Задача 26</span></div>
+      <div class="task-text">Брусок массой $m = 90\text{ г}$ лежит на гладком полу и соединен с вертикальной стеной легкой недеформированной пружиной, ось которой горизонтальна. Жесткость пружины $k = 4\text{ }\frac{\text{кН}}{\text{м}}$. В брусок попадает и застревает в нем пуля, летящая вдоль оси пружины со скоростью, модуль которой $\upsilon_0 = 100\text{ }\frac{\text{м}}{\text{с}}$. Если масса пули $m_0 = 10\text{ г}$, то максимальная величина сжатия пружины $|\Delta x|$ равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(26, 1, this)">1) 3 см;</button>
+        <button class="btn-option" onclick="handleChoice(26, 2, this)">2) 4 см;</button>
+        <button class="btn-option" onclick="handleChoice(26, 3, this)">3) 5 см;</button>
+        <button class="btn-option" onclick="handleChoice(26, 4, this)">4) 6 см;</button>
+        <button class="btn-option" onclick="handleChoice(26, 5, this)">5) 7 см.</button>
+      </div>
+      <div class="feedback-msg" id="fb-26"></div>
+      <button class="btn-solution-toggle" id="btn-sol-26" onclick="toggleSolution(26)">Показать Решение</button>
+      <div class="solution-box" id="sol-26">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из закона сохранения импульса $m_0\upsilon_0 = (m + m_0)\upsilon$ найдем модуль скорости бруска с пулей сразу после попадания пули в брусок: $\upsilon = \frac{m_0\upsilon_0}{m + m_0}$. Записав закон сохранения энергии
+          <div class="math-scroll">$$\frac{(m + m_0)\upsilon^2}{2} = \frac{k|\Delta x|^2}{2},$$</div>
+          найдем ответ:
+          <div class="math-scroll">$$|\Delta x| = \frac{m_0\upsilon_0}{\sqrt{k(m + m_0)}} = 5\text{ см}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 27 -->
+    <div class="task-card" id="task-27">
+      <div class="task-header"><span class="task-badge">Задача 27</span></div>
+      <div class="task-text">Шарик, летящий горизонтально, упруго ударяется о поверхность гладкой треугольной призмы и отскакивает вертикально вверх (рис. 116). Масса призмы в $n = 5,0$ раза больше массы шарика. Если модуль скорости призмы после удара стал $\upsilon = 2,0\text{ }\frac{\text{м}}{\text{с}}$, то шарик поднимется от точки удара на максимальную высоту $h_{\max}$, равную:</div>
+      <div class="task-image-wrap">
+        <img src="image9.png" alt="Рис. 116" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+116';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(27, 1, this)">1) 1,0 м;</button>
+        <button class="btn-option" onclick="handleChoice(27, 2, this)">2) 2,0 м;</button>
+        <button class="btn-option" onclick="handleChoice(27, 3, this)">3) 3,0 м;</button>
+        <button class="btn-option" onclick="handleChoice(27, 4, this)">4) 4,0 м;</button>
+        <button class="btn-option" onclick="handleChoice(27, 5, this)">5) 5,0 м.</button>
+      </div>
+      <div class="feedback-msg" id="fb-27"></div>
+      <button class="btn-solution-toggle" id="btn-sol-27" onclick="toggleSolution(27)">Показать Решение</button>
+      <div class="solution-box" id="sol-27">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          При ударе сохраняется проекция импульса системы на горизонтальную ось и выполняется закон сохранения энергии: $m\upsilon_0 = nm\upsilon$ и $\frac{m\upsilon_0^2}{2} = \frac{nm\upsilon^2}{2} + E_{\text{к}}$. Используя закон сохранения энергии $E_{\text{к}} = mgh_{\max}$, из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$h_{\max} = \frac{n(n - 1)\upsilon^2}{2g} = 4,0\text{ м}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 28 -->
+    <div class="task-card" id="task-28">
+      <div class="task-header"><span class="task-badge">Задача 28</span></div>
+      <div class="task-text">С верхней точки наклонной плоскости длиной $l = 1,8\text{ м}$, образующей с горизонтом угол $\alpha = 30^\circ$, скользит тело массой $m = 2,0\text{ кг}$. Если начальная скорость тела равна нулю, а модуль скорости у основания наклонной плоскости $\upsilon = 3,0\text{ }\frac{\text{м}}{\text{с}}$, то при скольжении тела выделится количество теплоты $Q$, равное:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(28, 1, this)">1) 9,0 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(28, 2, this)">2) 12 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(28, 3, this)">3) 15 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(28, 4, this)">4) 21 Дж;</button>
+        <button class="btn-option" onclick="handleChoice(28, 5, this)">5) 27 Дж.</button>
+      </div>
+      <div class="feedback-msg" id="fb-28"></div>
+      <button class="btn-solution-toggle" id="btn-sol-28" onclick="toggleSolution(28)">Показать Решение</button>
+      <div class="solution-box" id="sol-28">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из закона сохранения энергии $mgl\sin\alpha = \frac{m\upsilon^2}{2} + Q$ найдем ответ:
+          <div class="math-scroll">$$Q = 9,0\text{ Дж}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 29 -->
+    <div class="task-card" id="task-29">
+      <div class="task-header"><span class="task-badge">Задача 29</span></div>
+      <div class="task-text">По гладкой горке (рис. 119) без начальной скорости соскальзывает шарик массой $m_1 = 200\text{ г}$, который после отрыва от горки свободно падает и прилипает к пластилиновому шарику массой $m_2 = 300\text{ г}$, висящему на нерастяжимой невесомой нити длиной $4l = 800\text{ мм}$. Максимальная координата $x_{\max}$ шариков после отклонения нити равна:</div>
+      <div class="task-image-wrap">
+        <img src="image10.png" alt="Рис. 119" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+119';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(29, 1, this)">1) 250 мм;</button>
+        <button class="btn-option" onclick="handleChoice(29, 2, this)">2) 325 мм;</button>
+        <button class="btn-option" onclick="handleChoice(29, 3, this)">3) 400 мм;</button>
+        <button class="btn-option" onclick="handleChoice(29, 4, this)">4) 510 мм;</button>
+        <button class="btn-option" onclick="handleChoice(29, 5, this)">5) 624 мм.</button>
+      </div>
+      <div class="feedback-msg" id="fb-29"></div>
+      <button class="btn-solution-toggle" id="btn-sol-29" onclick="toggleSolution(29)">Показать Решение</button>
+      <div class="solution-box" id="sol-29">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Время свободного падения первого шарика найдем из формулы $l = \frac{gt^2}{2}$. Модуль горизонтальной скорости при свободном падении первого шарика найдем из формулы $L = \upsilon_0 t$, где $L = 40\text{ см}$. При столкновении шариков сохраняется проекция импульса на ось $Ox$: $m_1\upsilon_0 = (m_1 + m_2)\upsilon$, где $\upsilon$ — модуль скорости шариков после столкновения. Из записанных уравнений следует:
+          <div class="math-scroll">$$\upsilon = \frac{m_1 L\sqrt{g}}{(m_1 + m_2)\sqrt{2l}} = 0,80\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          Запишем закон сохранения энергии:
+          <div class="math-scroll">$$\frac{(m_1 + m_2)\upsilon^2}{2} = (m_1 + m_2)gh.$$</div>
+          Отсюда высота $h = \frac{\upsilon^2}{2g} = 3,2\text{ см}$. Используя теорему Пифагора, найдем максимальную координату шариков по формуле:
+          <div class="math-scroll">$$x_{\max} = L + \sqrt{16l^2 - (4l - h)^2} = 624\text{ мм}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 30 -->
+    <div class="task-card" id="task-30">
+      <div class="task-header"><span class="task-badge">Задача 30</span></div>
+      <div class="task-text">В деревянный шар массой $m_0 = 36\text{ г}$, висящий на невесомой нерастяжимой нити длиной $l = 1,28\text{ м}$, необходимо выстрелить пулей массой $m = 4,0\text{ г}$ так, чтобы пуля, летящая горизонтально, попала в шар, застряла в нем и он с пулей совершил полный оборот в вертикальной плоскости. Модуль минимальной скорости $\upsilon_{\min}$ пули, при которой будет достигнута цель, равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль минимальной скорости в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-30">
+          <button class="btn-check" onclick="validateCalculation(30)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-30"></div>
+      <button class="btn-solution-toggle" id="btn-sol-30" onclick="toggleSolution(30)">Показать Решение</button>
+      <div class="solution-box" id="sol-30">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем законы сохранения импульса и энергии: $m\upsilon_{\min} = (m + m_0)\upsilon$ и
+          <div class="math-scroll">$$\frac{(m + m_0)\upsilon^2}{2} = (m + m_0)g2l + \frac{(m + m_0)\upsilon_1^2}{2}.$$</div>
+          При прохождении верхней точки траектории шар с пулей будут иметь минимальную скорость, если сила натяжения нити в этой точке будет равна нулю. Из записанных уравнений с учетом второго закона Ньютона $ma = mg$ и формулы $a = \frac{\upsilon_1^2}{l}$ найдем ответ:
+          <div class="math-scroll">$$\upsilon_{\min} = 80\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 31 -->
+    <div class="task-card" id="task-31">
+      <div class="task-header"><span class="task-badge">Задача 31</span></div>
+      <div class="task-text">Два маленьких шарика массами $m_1 = 20\text{ г}$ и $m_2 = 30\text{ г}$ висят на легких нерастяжимых нитях длиной $l = 50\text{ см}$, касаясь друг друга. Нить, на которой подвешен первый шарик, отклонили от вертикального положения на угол $\alpha = 90^\circ$ (рис. 120) и отпустили без начальной скорости. После абсолютно упругого центрального удара максимальная потенциальная энергия второго шарика $E_{\text{п2}}^{\max}$ равна ... мДж.</div>
+      <div class="task-image-wrap">
+        <img src="image11.png" alt="Рис. 120" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+120';">
+      </div>
+      <div class="calc-row">
+        <label>Введите максимальную потенциальную энергию в миллиджоулях ($\text{мДж}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-31">
+          <button class="btn-check" onclick="validateCalculation(31)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-31"></div>
+      <button class="btn-solution-toggle" id="btn-sol-31" onclick="toggleSolution(31)">Показать Решение</button>
+      <div class="solution-box" id="sol-31">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На основании закона сохранения механической энергии $m_1 gl = \frac{m_1\upsilon^2}{2}$, где $\upsilon$ — модуль скорости первого шарика перед ударом. Запишем законы сохранения импульса и энергии при ударе шариков:
+          <div class="math-scroll">$$m_1\upsilon = -m_1\upsilon_1 + m_2\upsilon_2\quad\text{и}\quad \frac{m_1\upsilon^2}{2} = \frac{m_1\upsilon_1^2}{2} + \frac{m_2\upsilon_2^2}{2},$$</div>
+          где $\upsilon_1$ и $\upsilon_2$ — модули скорости соответственно первого и второго шариков сразу после удара. Из записанных уравнений найдем модуль скорости второго шарика сразу после удара: $\upsilon_2 = \frac{2m_1\upsilon}{m_1 + m_2}$. Используя закон сохранения энергии $\frac{m_2\upsilon_2^2}{2} = E_{\text{п2}}^{\max}$, найдем ответ:
+          <div class="math-scroll">$$E_{\text{п2}}^{\max} = \frac{4m_2 m_1^2 gl}{(m_1 + m_2)^2} = 96\text{ мДж}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 32 -->
+    <div class="task-card" id="task-32">
+      <div class="task-header"><span class="task-badge">Задача 32</span></div>
+      <div class="task-text">Два бруска массами $m_1 = 450\text{ г}$ и $m_2 = 800\text{ г}$, прикрепленные к концам невесомой пружины, удерживают на гладкой горизонтальной поверхности так, что пружина сжата на длину $|\Delta l_1| = 15\text{ см}$. Сначала отпускают только брусок массой $m_1$, а в тот момент, когда пружина не деформирована, отпускают второй брусок. Максимальное значение абсолютного удлинения $\Delta l_2$ пружины в процессе дальнейшего движения брусков равно ... см.</div>
+      <div class="calc-row">
+        <label>Введите удлинение пружины в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-32">
+          <button class="btn-check" onclick="validateCalculation(32)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-32"></div>
+      <button class="btn-solution-toggle" id="btn-sol-32" onclick="toggleSolution(32)">Показать Решение</button>
+      <div class="solution-box" id="sol-32">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из закона сохранения энергии $\frac{k|\Delta l_1|^2}{2} = \frac{m_1\upsilon_1^2}{2}$ найдем модуль скорости первого бруска в момент времени, когда отпустили второй брусок: $\upsilon_1 = \sqrt{\frac{k}{m_1}}\Delta l_1$. Максимальное удлинение пружины будет в тот момент, когда модули скоростей брусков станут равными. Запишем законы сохранения импульса и энергии:
+          <div class="math-scroll">$$m_1\upsilon_1 = (m_1 + m_2)\upsilon_2\quad\text{и}\quad \frac{m_1\upsilon_1^2}{2} = \frac{(m_1 + m_2)\upsilon_2^2}{2} + \frac{k\Delta l_2^2}{2}.$$</div>
+          Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\Delta l_2 = |\Delta l_1|\sqrt{\frac{m_2}{m_1 + m_2}} = 12\text{ см}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 33 -->
+    <div class="task-card" id="task-33">
+      <div class="task-header"><span class="task-badge">Задача 33</span></div>
+      <div class="task-text">Шар массой $m_1 = 200\text{ г}$, движущийся со скоростью, модуль которой $\upsilon_0 = 6\text{ }\frac{\text{м}}{\text{с}}$, абсолютно упруго сталкивается с неподвижным шаром массой $m_2 = 100\text{ г}$. Модуль скорости $\upsilon_2$ второго шара после центрального удара равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль скорости в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-33">
+          <button class="btn-check" onclick="validateCalculation(33)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-33"></div>
+      <button class="btn-solution-toggle" id="btn-sol-33" onclick="toggleSolution(33)">Показать Решение</button>
+      <div class="solution-box" id="sol-33">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем законы сохранения импульса и энергии:
+          <div class="math-scroll">$$m_1\upsilon_0 = m_1\upsilon_{1x} + m_2\upsilon_2\quad\text{и}\quad \frac{m_1\upsilon_0^2}{2} = \frac{m_1\upsilon_{1x}^2}{2} + \frac{m_2\upsilon_2^2}{2}.$$</div>
+          Преобразуем каждое уравнение: $m_1\upsilon_0 - m_1\upsilon_{1x} = m_2\upsilon_2$, $m_1\upsilon_0^2 - m_1\upsilon_{1x}^2 = m_2\upsilon_2^2$. Разделив одно уравнение на другое, получим: $\upsilon_0 + \upsilon_{1x} = \upsilon_2$. Подставив $\upsilon_{1x} = \upsilon_2 - \upsilon_0$ в закон сохранения импульса и преобразовав полученное уравнение, найдем ответ:
+          <div class="math-scroll">$$\upsilon_2 = \frac{2m_1\upsilon_0}{m_1 + m_2} = 8\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 34 -->
+    <div class="task-card" id="task-34">
+      <div class="task-header"><span class="task-badge">Задача 34</span></div>
+      <div class="task-text">Брусок массой $m_1 = 200\text{ г}$ скользил по гладкой горизонтальной поверхности со скоростью, модуль которой $\upsilon_1 = 10\text{ }\frac{\text{м}}{\text{с}}$. Шарик массой $m_2 = 50\text{ г}$, летевший в горизонтальном направлении со скоростью, модуль которой $\upsilon_2 = 20\text{ }\frac{\text{м}}{\text{с}}$ (вектор $\vec{\upsilon}_1$ перпендикулярен вектору $\vec{\upsilon}_2$), попал в брусок и прилип к нему. Количество теплоты $Q$, выделившееся в бруске, равно ... Дж.</div>
+      <div class="calc-row">
+        <label>Введите количество теплоты в джоулях ($\text{Дж}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-34">
+          <button class="btn-check" onclick="validateCalculation(34)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-34"></div>
+      <button class="btn-solution-toggle" id="btn-sol-34" onclick="toggleSolution(34)">Показать Решение</button>
+      <div class="solution-box" id="sol-34">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из закона сохранения импульса следует: $(m_1\upsilon_1)^2 + (m_2\upsilon_2)^2 = (m_1 + m_2)^2\upsilon^2$. Запишем закон сохранения энергии:
+          <div class="math-scroll">$$\frac{m_1\upsilon_1^2}{2} + \frac{m_2\upsilon_2^2}{2} = \frac{(m_1 + m_2)\upsilon^2}{2} + Q.$$</div>
+          Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$Q = \frac{m_1 m_2(\upsilon_1^2 + \upsilon_2^2)}{2(m_1 + m_2)} = 10\text{ Дж}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 35 -->
+    <div class="task-card" id="task-35">
+      <div class="task-header"><span class="task-badge">Задача 35</span></div>
+      <div class="task-text">На бруске, находящемся на горизонтальной поверхности, вертикально установлен легкий стержень, к которому привязана невесомая нерастяжимая нить с металлическим грузом массой $m_1 = 240\text{ г}$ на конце (рис. 124). Нить с грузом отклоняют до горизонтального положения и отпускают. Коэффициент трения бруска о плоскость $\mu = 0,80$. Если брусок начал двигаться, когда угол между нитью и стержнем был $\alpha = 45^\circ$, то масса $m_2$ бруска равна ... г.</div>
+      <div class="task-image-wrap">
+        <img src="image12.png" alt="Рис. 124" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+124';">
+      </div>
+      <div class="calc-row">
+        <label>Введите массу бруска в граммах ($\text{г}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-35">
+          <button class="btn-check" onclick="validateCalculation(35)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-35"></div>
+      <button class="btn-solution-toggle" id="btn-sol-35" onclick="toggleSolution(35)">Показать Решение</button>
+      <div class="solution-box" id="sol-35">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          При отклонении нити длиной $l$ на угол $90^\circ$ от вертикали и движении до угла $\alpha = 45^\circ$ закон сохранения энергии для груза $m_1$ дает:
+          <div class="math-scroll">$$\frac{m_1\upsilon^2}{2} = m_1 g l \cos\alpha \Longrightarrow \upsilon^2 = 2gl\cos\alpha.$$</div>
+          Сила натяжения нити при угле $\alpha$ определяется вторым законом Ньютона:
+          <div class="math-scroll">$$T - m_1 g \cos\alpha = \frac{m_1\upsilon^2}{l} = 2m_1 g \cos\alpha \Longrightarrow T = 3m_1 g \cos\alpha.$$</div>
+          Нить действует на стержень с силой $T$. Горизонтальная составляющая силы: $F_x = T\sin\alpha = 3m_1 g \sin\alpha \cos\alpha$. Вертикальная составляющая силы направлена вниз: $F_y = T\cos\alpha = 3m_1 g \cos^2\alpha$.<br>
+          Нормальная реакция опоры, действующая на брусок:
+          <div class="math-scroll">$$N = m_2 g + F_y = m_2 g + 3m_1 g \cos^2\alpha.$$</div>
+          Условие начала движения бруска: горизонтальная сила достигает максимальной силы трения покоя $F_x = \mu N$:
+          <div class="math-scroll">$$3m_1 g \sin\alpha \cos\alpha = \mu (m_2 g + 3m_1 g \cos^2\alpha).$$</div>
+          При $\alpha = 45^\circ$ имеем $\sin\alpha\cos\alpha = 0,5$ и $\cos^2\alpha = 0,5$:
+          <div class="math-scroll">$$1,5m_1 = \mu (m_2 + 1,5m_1) \Longrightarrow 1,5m_1 (1 - \mu) = \mu m_2.$$</div>
+          <div class="math-scroll">$$m_2 = \frac{1,5(1 - \mu)}{\mu} m_1 = \frac{1,5 \cdot 0,20}{0,80} \cdot 240\text{ г} = 90\text{ г}.$$</div>
+          Ответ: 90 г.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 36 -->
+    <div class="task-card" id="task-36">
+      <div class="task-header"><span class="task-badge">Задача 36</span></div>
+      <div class="task-text">На лёгкой нерастяжимой нити длиной $l = 84\text{ см}$ подвешен груз. Сначала нить с грузом отклоняют от вертикали. При этом груз поднимается на некоторую высоту $h$ (см. рис.). Затем груз отпускают без начальной скорости. Если в момент прохождения грузом положения равновесия модуль силы натяжения нити превысил в два раза модуль силы тяжести, действующей на груз, то высота $h$ равна ... см</div>
+      <div class="task-image-wrap">
+        <img src="image13.png" alt="Чертеж к задаче" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6';">
+      </div>
+      <div class="calc-row">
+        <label>Введите высоту $h$ в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-36">
+          <button class="btn-check" onclick="validateCalculation(36)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-36"></div>
+      <button class="btn-solution-toggle" id="btn-sol-36" onclick="toggleSolution(36)">Показать Решение</button>
+      <div class="solution-box" id="sol-36">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Для выполнения задания необходимо уметь решать задачи на применение второго закона Ньютона и закон сохранения энергии (ЗСЭ).<br><br>
+          <strong>Решение:</strong><br>
+          Дополним рисунок, представленный в условии задания (см. рис.). Для момента прохождения грузом положения равновесия запишем второй закон Ньютона в векторной форме:
+          <div class="math-scroll">$$m\vec{g} + \vec{F}_{\text{н}} = m\vec{a}.$$</div>
+          В проекции на ось $Oy$:
+          <div class="math-scroll">$$F_{\text{н}} - mg = ma.$$</div>
+          Принимая во внимание, что $F_{\text{н}} = 2mg$ (по условию), а модуль центростремительного ускорения груза $a = \frac{\upsilon^2}{l}$, получим: $\upsilon^2 = gl$ (1).<br><br>
+          Далее применим ЗСЭ. В положении 1 груз обладает лишь потенциальной энергией: $E_{\text{п}} = mgh$, где $h$ — высота, на которую был поднят груз относительно нулевого уровня потенциальной энергии $E_{\text{п}}$. В положении 2 груз обладает лишь кинетической энергией: $E_{\text{к}} = \frac{m\upsilon^2}{2}$. По ЗСЭ:
+          <div class="math-scroll">$$mgh = \frac{m\upsilon^2}{2},\quad\text{или}\quad \upsilon^2 = 2gh\text{ (2)}.$$</div>
+          Решая совместно (1)–(2), получим выражение для искомой величины:
+          <div class="math-scroll">$$h = \frac{1}{2}l.$$</div>
+          <div class="math-scroll">$$h = \frac{1}{2} \cdot 84\text{ см} = 42\text{ см}.$$</div>
+          Ответ: 42
+          <div class="task-image-wrap">
+            <img src="image23.png" alt="Схема решения" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 37 -->
+    <div class="task-card" id="task-37">
+      <div class="task-header"><span class="task-badge">Задача 37</span></div>
+      <div class="task-text">С вершины наклонной плоскости скользит без начальной скорости брусок массой $m = 2,0\text{ кг}$. Наклонная плоскость образует с горизонтом угол $\alpha = 30^\circ$, а её длина $l = 12\text{ м}$. Если у основания наклонной плоскости модуль скорости бруска $\upsilon = 8,0\text{ }\frac{\text{м}}{\text{с}}$, то за время движения бруска выделилось количество теплоты $Q$, равное ... Дж</div>
+      <div class="calc-row">
+        <label>Введите количество теплоты в джоулях ($\text{Дж}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-37">
+          <button class="btn-check" onclick="validateCalculation(37)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-37"></div>
+      <button class="btn-solution-toggle" id="btn-sol-37" onclick="toggleSolution(37)">Показать Решение</button>
+      <div class="solution-box" id="sol-37">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Для выполнения задания необходимо уметь решать задачи на применение закона сохранения энергии.<br><br>
+          <strong>Решение:</strong><br>
+          Количество теплоты равно разности полных механических энергий бруска:
+          <div class="math-scroll">$$Q = (E_{\text{к1}} + E_{\text{п1}}) - (E_{\text{к2}} + E_{\text{п2}});$$</div>
+          <div class="math-scroll">$$Q = (0 + mgh) - \left(\frac{m\upsilon^2}{2} + 0\right).$$</div>
+          С учётом того, что $h = l\sin\alpha$ (см. рис.), получаем:
+          <div class="math-scroll">$$Q = mgl\sin\alpha - \frac{m\upsilon^2}{2};$$</div>
+          <div class="math-scroll">$$Q = 2,0\text{ кг} \cdot 10\text{ }\frac{\text{м}}{\text{с}^2} \cdot 12\text{ м} \cdot \sin 30^\circ - \frac{2,0\text{ кг} \cdot \left(8,0\text{ }\frac{\text{м}}{\text{с}}\right)^2}{2} = 56\text{ Дж}.$$</div>
+          Ответ: 56
+          <div class="task-image-wrap">
+            <img src="image24.png" alt="Схема к задаче" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 38 -->
+    <div class="task-card" id="task-38">
+      <div class="task-header"><span class="task-badge">Задача 38</span></div>
+      <div class="task-text">Из точки, находящейся на высоте $H = 1,5\text{ м}$ от поверхности пола, свободно падает $\left(\upsilon_0 = 0\text{ }\frac{\text{м}}{\text{с}}\right)$ шарик. Если на высоте $h$ от поверхности пола модуль скорости шарика $\upsilon = 4,0\text{ }\frac{\text{м}}{\text{с}}$, то высота $h$ равна ... см</div>
+      <div class="calc-row">
+        <label>Введите высоту $h$ в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-38">
+          <button class="btn-check" onclick="validateCalculation(38)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-38"></div>
+      <button class="btn-solution-toggle" id="btn-sol-38" onclick="toggleSolution(38)">Показать Решение</button>
+      <div class="solution-box" id="sol-38">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Для выполнения задания необходимо уметь решать задачи на применение закона сохранения механической энергии.<br><br>
+          <strong>Решение:</strong><br>
+          Согласно закону сохранения механической энергии:
+          <div class="math-scroll">$$mgH = \frac{m\upsilon^2}{2} + mgh.\quad\text{Откуда}\quad h = H - \frac{\upsilon^2}{2g}.$$</div>
+          <div class="math-scroll">$$h = 1,5\text{ м} - \frac{\left(4,0\text{ }\frac{\text{м}}{\text{с}}\right)^2}{2 \cdot 10\text{ }\frac{\text{м}}{\text{с}^2}} = 0,70\text{ м} = 70\text{ см}.$$</div>
+          Ответ: 70
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 39 -->
+    <div class="task-card" id="task-39">
+      <div class="task-header"><span class="task-badge">Задача 39</span></div>
+      <div class="task-text">Небольшой шар массой $M = 180\text{ г}$ прикреплён к лёгкому жёсткому стержню длиной $l = 50\text{ см}$. Стержень может свободно вращаться в вертикальной плоскости вокруг оси, проходящей через точку $O$ (см. рис.). Пуля массой $m = 10\text{ г}$, летящая горизонтально, попадает в шар и застревает в нём. Если скорость пули была направлена вдоль диаметра шара, то шар с пулей совершит полный оборот, двигаясь по окружности в вертикальной плоскости, при минимальном значении модуля скорости $\upsilon_0$ пули, равном ... $\frac{\text{м}}{\text{с}}$</div>
+      <div class="task-image-wrap">
+        <img src="image14.png" alt="Схема задачи" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0';">
+      </div>
+      <div class="calc-row">
+        <label>Введите модуль скорости пули в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-39">
+          <button class="btn-check" onclick="validateCalculation(39)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-39"></div>
+      <button class="btn-solution-toggle" id="btn-sol-39" onclick="toggleSolution(39)">Показать Решение</button>
+      <div class="solution-box" id="sol-39">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Для выполнения задания необходимо уметь решать задачи на применение законов сохранения импульса и механической энергии.<br><br>
+          <strong>Решение:</strong><br>
+          Закон сохранения импульса:
+          <div class="math-scroll">$$m\upsilon_0 = (m + M)u\text{ (1),}$$</div>
+          где $u$ — скорость шара после попадания в него пули.<br>
+          Закон сохранения механической энергии:
+          <div class="math-scroll">$$\frac{(m + M)u^2}{2} = (m + M)g \cdot 2l\text{ (2).}$$</div>
+          Решая совместно (1) и (2), получаем:
+          <div class="math-scroll">$$\upsilon_0 = 2\sqrt{gl}\left(1 + \frac{M}{m}\right);$$</div>
+          <div class="math-scroll">$$\upsilon_0 = 2 \cdot \sqrt{10\text{ }\frac{\text{м}}{\text{с}^2} \cdot 0,50\text{ м}} \cdot \left(1 + \frac{0,180\text{ кг}}{0,010\text{ кг}}\right) = 85\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          Ответ: 85
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 40 -->
+    <div class="task-card" id="task-40">
+      <div class="task-header"><span class="task-badge">Задача 40</span></div>
+      <div class="task-text">На горизонтальной поверхности стола лежит брусок. На лёгкой нерастяжимой нити длиной $l = 60\text{ см}$ висит маленький шарик, соприкасаясь с бруском (см. рис.). Масса шарика в пять раз меньше массы бруска. Шарик отклоняют в сторону так, что нить переходит из вертикального положения в горизонтальное, и отпускают. После удара о брусок шарик останавливается, а брусок начинает скользить по столу. Если коэффициент трения между бруском и столом $\mu = 0,24$, то путь $s$, пройденный бруском до остановки, равен ... см</div>
+      <div class="task-image-wrap">
+        <img src="image15.png" alt="Схема с бруском и шариком" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0';">
+      </div>
+      <div class="calc-row">
+        <label>Введите путь в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-40">
+          <button class="btn-check" onclick="validateCalculation(40)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-40"></div>
+      <button class="btn-solution-toggle" id="btn-sol-40" onclick="toggleSolution(40)">Показать Решение</button>
+      <div class="solution-box" id="sol-40">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Для выполнения задания необходимо уметь решать задачи на применение закона сохранения механической энергии и закона сохранения импульса.<br><br>
+          <strong>Решение:</strong><br>
+          Закон сохранения механической энергии при движении шарика:
+          <div class="math-scroll">$$mgl = \frac{m\upsilon^2}{2}\text{ (1).}$$</div>
+          Закон сохранения импульса при ударе шарика о брусок:
+          <div class="math-scroll">$$m\upsilon = 5mu\text{ (2),}$$</div>
+          где $u$ — скорость бруска сразу после удара.<br>
+          Работа силы трения на всём пути движения бруска равна изменению его кинетической энергии:
+          <div class="math-scroll">$$A_{\text{тр}} = \Delta E_{\text{к}},$$</div>
+          <div class="math-scroll">$$-\mu \cdot 5mgs = -\frac{5mu^2}{2}\text{ (3).}$$</div>
+          Решая уравнения (1)–(3), получаем:
+          <div class="math-scroll">$$s = \frac{l}{25\mu};$$</div>
+          <div class="math-scroll">$$s = \frac{0,60\text{ м}}{25 \cdot 0,24} = 0,10\text{ м} = 10\text{ см}.$$</div>
+          Ответ: 10
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const testAnswers = {
+      1: 2,
+      2: 5,
+      3: 3,
+      4: 5,
+      5: 1,
+      6: 2,
+      7: 5,
+      8: 3,
+      9: 3,
+      10: 1,
+      11: 5,
+      12: 5,
+      13: 2,
+      14: 1,
+      20: 3,
+      21: 2,
+      22: 5,
+      23: 2,
+      24: 3,
+      25: 4,
+      26: 3,
+      27: 4,
+      28: 1,
+      29: 5
+    };
+
+    const calcAnswers = {
+      15: [64],
+      16: [32],
+      17: [45, 0.45],
+      18: [16],
+      19: [30, 0.03],
+      30: [80],
+      31: [96],
+      32: [12],
+      33: [8],
+      34: [10],
+      35: [90],
+      36: [42],
+      37: [56],
+      38: [70, 0.7],
+      39: [85],
+      40: [10, 0.1]
+    };
+
+    function handleChoice(taskId, selectedVal, btnEl) {
+      const parent = btnEl.closest('.options-grid');
+      const allBtns = parent.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'incorrect');
+        b.disabled = true;
+      });
+
+      const correctVal = testAnswers[taskId];
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        fb.textContent = 'Правильно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        btnEl.classList.add('incorrect');
+        allBtns[correctVal - 1].classList.add('correct');
+        fb.textContent = 'Неверно, попробуйте еще раз или изучите решение.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function parseVal(str) {
+      if (!str) return NaN;
+      let s = str.trim().toLowerCase();
+      s = s.replace(/,/g, '.');
+      s = s.replace(/·|\*|x|х/g, '*');
+      s = s.replace(/\s+/g, '');
+      s = s.replace(/10\^([+-]?\d+)/g, '1e$1');
+      if (s.includes('*')) {
+        let parts = s.split('*');
+        if (parts.length === 2) {
+          let a = parseFloat(parts[0]);
+          let b = parseFloat(parts[1]);
+          if (!isNaN(a) && !isNaN(b)) return a * b;
+        }
+      }
+      return parseFloat(s);
+    }
+
+    function validateCalculation(taskId) {
+      const inp = document.getElementById('inp-' + taskId);
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+      const targets = calcAnswers[taskId];
+      const val = parseVal(inp.value);
+
+      if (isNaN(val)) {
+        fb.textContent = 'Пожалуйста, введите числовое значение.';
+        fb.className = 'feedback-msg incorrect';
+        return;
+      }
+
+      let isCorrect = false;
+      for (let t of targets) {
+        let eps = Math.abs(t) * 0.03;
+        if (eps < 0.05) eps = 0.05;
+        if (Math.abs(val - t) <= eps) {
+          isCorrect = true;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        fb.textContent = 'Верно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        fb.textContent = 'Неверно. Проверьте расчеты.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function toggleSolution(taskId) {
+      const sol = document.getElementById('sol-' + taskId);
+      const btn = document.getElementById('btn-sol-' + taskId);
+      if (!sol) return;
+      const isHidden = sol.style.display === 'none' || !sol.style.display;
+      sol.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Скрыть Решение' : 'Показать Решение';
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(sol, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+  <script src="../auth.js"></script>
+</body>
+</html>
