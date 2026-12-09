@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Импульс. Закон сохранения импульса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initMath()"></script>
+  <style>
+    :root {
+      --bg-main: #090a10;
+      --card-bg: rgba(18, 22, 34, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .task-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .task-header {
+      margin-bottom: 18px;
+    }
+    .task-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .task-text {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .task-image-wrap {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .task-image-wrap img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .btn-option.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .btn-option.incorrect {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: #fda4af !important;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-row label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .calc-input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .calc-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-check {
+      background: var(--primary-gradient);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-check:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-check:active {
+      transform: translateY(0);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .feedback-msg.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .feedback-msg.incorrect {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #f87171;
+    }
+
+    .btn-solution-toggle {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-solution-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .solution-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .solution-title {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .solution-content {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">ДЗ</div>
+      <h1>Импульс. ЗСИ</h1>
+      <p>Выберите вариант ответа или введите полученное числовое значение.</p>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task-1">
+      <div class="task-header"><span class="task-badge">Задача 1</span></div>
+      <div class="task-text">Если пчела массой $m = 95\text{ мг}$ летит со скоростью, модуль которой $\upsilon = 21,6\text{ }\frac{\text{км}}{\text{ч}}$, то модуль ее импульса $p$ равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(1, 1, this)">1) $0,15\text{ }\frac{\text{г}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 2, this)">2) $0,21\text{ }\frac{\text{г}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 3, this)">3) $0,57\text{ }\frac{\text{г}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 4, this)">4) $0,65\text{ }\frac{\text{г}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 5, this)">5) $0,95\text{ }\frac{\text{г}\cdot\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-1"></div>
+      <button class="btn-solution-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Показать Решение</button>
+      <div class="solution-box" id="sol-1">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Модуль импульса пчелы:
+          <div class="math-scroll">$$p = m\upsilon = 0,57\text{ }\frac{\text{г}\cdot\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task-2">
+      <div class="task-header"><span class="task-badge">Задача 2</span></div>
+      <div class="task-text">В кёрлинге по ледяной площадке пускают специальные гранитные камни. Кинематический закон движения камня вдоль оси $Ox$ имеет вид $x = A + Bt + Ct^2$, где $A = 2,0\text{ м}$, $B = 3,0\text{ }\frac{\text{м}}{\text{с}}$ и $C = -0,50\text{ }\frac{\text{м}}{\text{с}^2}$. Если масса камня $m = 19,6\text{ кг}$, то проекция импульса камня $p_x$ в момент времени $t = 0,50\text{ с}$ равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(2, 1, this)">1) $7,4\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 2, this)">2) $10\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 3, this)">3) $20\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 4, this)">4) $49\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 5, this)">5) $54\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-2"></div>
+      <button class="btn-solution-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Показать Решение</button>
+      <div class="solution-box" id="sol-2">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Проекция скорости движения камня $\upsilon_x = \upsilon_{0x} + a_x t$, где $\upsilon_{0x} = 3,0\text{ }\frac{\text{м}}{\text{с}}$, $a_x = -1,0\text{ }\frac{\text{м}}{\text{с}^2}$. Проекция импульса камня:
+          <div class="math-scroll">$$p_x = m\upsilon_x = 49\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task-3">
+      <div class="task-header"><span class="task-badge">Задача 3</span></div>
+      <div class="task-text">На рисунке 87 представлен график зависимости проекции ускорения $a_x$ куска льда массой $m = 7,0\text{ кг}$, сорвавшегося без начальной скорости с вершины горы и скользящего по ее прямолинейному склону, от времени $t$. В момент времени $t = 5,0\text{ с}$ модуль импульса куска льда $p$ равен:</div>
+      <div class="task-image-wrap">
+        <img src="image1.png" alt="Рис. 87" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+87';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(3, 1, this)">1) $35\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 2, this)">2) $52\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 3, this)">3) $80\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 4, this)">4) $91\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(3, 5, this)">5) $98\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-3"></div>
+      <button class="btn-solution-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Показать Решение</button>
+      <div class="solution-box" id="sol-3">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В момент времени $t_1 = 4,0\text{ с}$ модуль скорости движения куска льда $\upsilon_1 = a_1 t_1$, где $a_1 = 3,0\text{ }\frac{\text{м}}{\text{с}^2}$. В момент времени $t_2 = t = 5,0\text{ с}$ модуль скорости движения куска льда $\upsilon_2 = \upsilon_1 + a_2(t - t_1)$, где $a_2 = 1,0\text{ }\frac{\text{м}}{\text{с}^2}$. Модуль импульса куска льда:
+          <div class="math-scroll">$$p = m\upsilon_2 = 91\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task-4">
+      <div class="task-header"><span class="task-badge">Задача 4</span></div>
+      <div class="task-text">На рисунке 88 представлен график зависимости проекции перемещения $\Delta r_x$ тела массой $m = 260\text{ г}$, движущегося вдоль оси $Ox$, от времени $t$. В начальный момент времени модуль импульса тела $p_0$ равен:</div>
+      <div class="task-image-wrap">
+        <img src="image2.png" alt="Рис. 88" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+88';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(4, 1, this)">1) $0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 2, this)">2) $0,026\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 3, this)">3) $0,052\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 4, this)">4) $0,10\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 5, this)">5) $0,13\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-4"></div>
+      <button class="btn-solution-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Показать Решение</button>
+      <div class="solution-box" id="sol-4">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          В момент времени $t = 1,0\text{ с}$, как следует из графика (рис. 88), тело остановилось. Используя формулу средней скорости $\langle\upsilon\rangle = \frac{\Delta r}{\Delta t}$, найдем модуль начальной скорости движения тела: $\upsilon_0 = \frac{2\Delta r}{\Delta t}$, где $\Delta r = 25\text{ см}$, $\Delta t = 1\text{ с}$. В начальный момент времени модуль импульса тела:
+          <div class="math-scroll">$$p_0 = m\upsilon_0 = 0,13\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task-5">
+      <div class="task-header"><span class="task-badge">Задача 5</span></div>
+      <div class="task-text">Свободно падающий шарик массой $m = 0,20\text{ кг}$ ударился о пол со скоростью, модуль которой $\upsilon = 5,0\text{ }\frac{\text{м}}{\text{с}}$, и подпрыгнул на высоту $h = 80\text{ см}$. Модуль изменения импульса $\Delta p$ шарика при ударе равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(5, 1, this)">1) $0,80\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 2, this)">2) $0,20\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 3, this)">3) $1,8\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 4, this)">4) $2,0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 5, this)">5) $1,3\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-5"></div>
+      <button class="btn-solution-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Показать Решение</button>
+      <div class="solution-box" id="sol-5">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Изменение импульса шарика при ударе $\Delta\vec{p} = \vec{p}_2 - \vec{p}_1$. Из рисунка 1.89 следует, что модуль изменения импульса
+          <div class="math-scroll">$$\Delta p = p_2 + p_1 = m\upsilon_1 + m\upsilon_2,$$</div>
+          где $\upsilon_2$ — модуль скорости шарика после удара, которую найдем, используя формулы равнопеременного движения при подъеме шарика от пола на высоту $h$.
+          <div class="math-scroll">$$h = \frac{\upsilon_2^2 - 0}{2g} = \frac{\upsilon_2^2}{2g},\text{ откуда } \upsilon_2 = \sqrt{2gh}.$$</div>
+          Тогда
+          <div class="math-scroll">$$\Delta p = m(\upsilon_1 + \upsilon_2) = m(\upsilon_1 + \sqrt{2gh}) = 0,20\text{ кг} \cdot \left(5,0\text{ }\frac{\text{м}}{\text{с}} + \sqrt{2 \cdot 9,8\text{ }\frac{\text{м}}{\text{с}^2} \cdot 0,80\text{ м}}\right) = 1,8\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image8.png" alt="Рис. 1.89" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.89';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task-6">
+      <div class="task-header"><span class="task-badge">Задача 6</span></div>
+      <div class="task-text">Шарик массой $m$, летящий со скоростью $\vec{\upsilon}$, ударяется о стенку под углом $\alpha$ к ней и отскакивает под таким же углом без потери скорости. Модуль изменения импульса $\Delta p$ шарика за время удара равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(6, 1, this)">1) $2m\upsilon$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 2, this)">2) $2m\upsilon\sin\alpha$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 3, this)">3) $2m\upsilon\cos\alpha$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 4, this)">4) $m\upsilon\sin\alpha$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 5, this)">5) $m\upsilon\cos\alpha$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-6"></div>
+      <button class="btn-solution-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Показать Решение</button>
+      <div class="solution-box" id="sol-6">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <div class="task-image-wrap">
+            <img src="image9.png" alt="Рис. 1.90" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.90';">
+          </div>
+          Так как импульс есть величина векторная, то изменение импульса $\Delta\vec{p}$ шарика (рис. 1.90) найдем как векторную разность конечного $\vec{p}$ и начального $\vec{p}_0$ импульсов шарика $\Delta\vec{p} = \vec{p} - \vec{p}_0 = m\vec{\upsilon} - m\vec{\upsilon}_0$. Учитывая, что модуль скорости шарика после удара такой же, как до удара, т. е. $\upsilon = \upsilon_0$, из $\Delta OCB$ имеем
+          <div class="math-scroll">$$\frac{\Delta p}{2} = p_0\sin\alpha,\text{ откуда } \Delta p = 2p_0\sin\alpha = 2m\upsilon\sin\alpha.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task-7">
+      <div class="task-header"><span class="task-badge">Задача 7</span></div>
+      <div class="task-text">Мячик массой $m = 200\text{ г}$ летел со скоростью, модуль которой $\upsilon_0 = 20\text{ }\frac{\text{м}}{\text{с}}$, и после удара о стенку отскочил от нее со скоростью, модуль которой $\upsilon = 15\text{ }\frac{\text{м}}{\text{с}}$. Если скорость $\vec{\upsilon}$ направлена под углом $\alpha = 90^\circ$ к скорости $\vec{\upsilon}_0$, то модуль изменения импульса мячика $\Delta p$ при ударе равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(7, 1, this)">1) $1,0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 2, this)">2) $3,5\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 3, this)">3) $5,0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 4, this)">4) $6,0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 5, this)">5) $7,0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-7"></div>
+      <button class="btn-solution-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Показать Решение</button>
+      <div class="solution-box" id="sol-7">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Изменение импульса мячика $\Delta\vec{p} = \vec{p} - \vec{p}_0$. Из рисунка 466 следует: $\Delta p = \sqrt{p^2 + p_0^2}$. Учитывая, что $p_0 = m\upsilon_0$ и $p = m\upsilon$, найдем ответ:
+          <div class="math-scroll">$$\Delta p = 5,0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image10.png" alt="Рис. 466" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+466';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task-8">
+      <div class="task-header"><span class="task-badge">Задача 8</span></div>
+      <div class="task-text">Если материальная точка массой $m = 1,0\text{ кг}$, двигаясь равномерно, описывает четверть окружности радиусом $R = 1,2\text{ м}$ за промежуток времени $\Delta t = 2,0\text{ с}$, то модуль изменения импульса $\Delta p$ точки за этот промежуток времени равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(8, 1, this)">1) $0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 2, this)">2) $1,3\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 3, this)">3) $2,5\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 4, this)">4) $3,0\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(8, 5, this)">5) $10\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-8"></div>
+      <button class="btn-solution-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Показать Решение</button>
+      <div class="solution-box" id="sol-8">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Пусть за время $t$ материальная точка, находящаяся в точке $A$, описала четверть окружности и оказалась в точке $B$ (рис. 1.91). В положении $A$ импульс точки $\vec{p}_1 = m\vec{\upsilon}_1$, в положении $B$: $\vec{p}_2 = m\vec{\upsilon}_2$. Изменение импульса точки за этот промежуток времени составляет $\Delta\vec{p} = \vec{p}_2 - \vec{p}_1$.<br><br>
+          Перенесем вектор $\vec{p}_1$ параллельно самому себе из точки $A$ в точку $B$. Вектор, соединяющий концы векторов $\vec{p}_1$ и $\vec{p}_2$, и есть вектор $\Delta\vec{p}$.<br><br>
+          Модуль изменения импульса $\Delta\vec{p}$ определим, используя теорему Пифагора: $\Delta p = \sqrt{(m\upsilon_2)^2 + (m\upsilon_1)^2} = m\sqrt{\upsilon_2^2 + \upsilon_1^2}$.<br><br>
+          По условию $\upsilon_1 = \upsilon_2 = \upsilon$. Тогда
+          <div class="math-scroll">$$\Delta p = m\upsilon\sqrt{2},$$</div>
+          где $\upsilon$ — модуль линейной скорости.
+          <div class="math-scroll">$$\upsilon = \frac{s}{\Delta t} = \frac{\frac{2\pi R}{4}}{\Delta t} = \frac{\pi R}{2\Delta t};$$</div>
+          <div class="math-scroll">$$\Delta p = \frac{m\pi R\sqrt{2}}{2\Delta t} = \frac{1,0\text{ кг} \cdot 3,14 \cdot 1,2\text{ м} \cdot \sqrt{2}}{2 \cdot 2,0\text{ с}} = 1,3\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image11.png" alt="Рис. 1.91" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.91';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task-9">
+      <div class="task-header"><span class="task-badge">Задача 9</span></div>
+      <div class="task-text">На рисунке 90 представлен график зависимости модуля результирующей $F$ всех сил, действующих на тело, от времени $t$. Импульс тела оставался постоянным в течение промежутка времени:</div>
+      <div class="task-image-wrap">
+        <img src="image3.png" alt="Рис. 90" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+90';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(9, 1, this)">1) $t_1 - 0$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 2, this)">2) $t_2 - t_1$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 3, this)">3) $t_3 - t_2$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 4, this)">4) $t_4 - t_3$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 5, this)">5) $t_5 - t_4$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-9"></div>
+      <button class="btn-solution-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Показать Решение</button>
+      <div class="solution-box" id="sol-9">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Импульс тела остается постоянным, если внешняя сила равна нулю. Ответ: $t_3 - t_2$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task-10">
+      <div class="task-header"><span class="task-badge">Задача 10</span></div>
+      <div class="task-text">Резиновый шарик массой $m = 18\text{ г}$ падает без начальной скорости на горизонтальную поверхность стола с высоты $h_1 = 45\text{ см}$ и, отскочив, поднимается на максимальную высоту $h_2 = 20\text{ см}$. Соприкосновение шарика со столом длилось в течение времени $\Delta t = 0,01\text{ с}$. Если действием силы тяжести за время удара пренебречь, то модуль средней силы $\langle F\rangle$ удара шарика о стол равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(10, 1, this)">1) 2 Н;</button>
+        <button class="btn-option" onclick="handleChoice(10, 2, this)">2) 4 Н;</button>
+        <button class="btn-option" onclick="handleChoice(10, 3, this)">3) 6 Н;</button>
+        <button class="btn-option" onclick="handleChoice(10, 4, this)">4) 8 Н;</button>
+        <button class="btn-option" onclick="handleChoice(10, 5, this)">5) 9 Н.</button>
+      </div>
+      <div class="feedback-msg" id="fb-10"></div>
+      <button class="btn-solution-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Показать Решение</button>
+      <div class="solution-box" id="sol-10">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Модуль скорости движения шарика перед ударом $\upsilon_1 = \sqrt{2gh_1}$ и после удара $\upsilon_2 = \sqrt{2gh_2}$. Модуль изменения импульса шарика $\Delta p = m\upsilon_2 + m\upsilon_1$. Из второго закона Ньютона $\Delta p = \langle F\rangle\Delta t$ найдем ответ:
+          <div class="math-scroll">$$\langle F\rangle = 9\text{ Н}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="task-card" id="task-11">
+      <div class="task-header"><span class="task-badge">Задача 11</span></div>
+      <div class="task-text">Если проекция импульса тела массой $m = 0,5\text{ кг}$, движущегося вдоль оси $Ox$, изменяется по закону $p_x(t) = A + Bt$, где $A = 3\text{ }\frac{\text{кг}\cdot\text{м}}{\text{с}}$, $B = 2\text{ Н}$, то проекция ускорения $a_x$ тела равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(11, 1, this)">1) $1\text{ }\frac{\text{м}}{\text{с}^2}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 2, this)">2) $2\text{ }\frac{\text{м}}{\text{с}^2}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 3, this)">3) $3\text{ }\frac{\text{м}}{\text{с}^2}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 4, this)">4) $4\text{ }\frac{\text{м}}{\text{с}^2}$;</button>
+        <button class="btn-option" onclick="handleChoice(11, 5, this)">5) $5\text{ }\frac{\text{м}}{\text{с}^2}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-11"></div>
+      <button class="btn-solution-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Показать Решение</button>
+      <div class="solution-box" id="sol-11">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формулы $p_x(t) = p_{0x} + F_x t$ следует, что проекция равнодействующей силы $F_x = 2\text{ Н}$. По второму закону Ньютона проекция ускорения:
+          <div class="math-scroll">$$a_x = \frac{F_x}{m} = 4\text{ }\frac{\text{м}}{\text{с}^2}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="task-card" id="task-12">
+      <div class="task-header"><span class="task-badge">Задача 12</span></div>
+      <div class="task-text">Две частицы массами $m_1 = m$ и $m_2 = 2m$ летят со скоростями, модули которых $\upsilon_1 = 18\text{ }\frac{\text{м}}{\text{с}}$ и $\upsilon_2 = 36\text{ }\frac{\text{м}}{\text{с}}$ соответственно, причем скорости частиц взаимно перпендикулярны (рис. 91). На частицы в течение некоторого времени действуют одинаковые силы. Если к моменту прекращения действия сил первая частица начинает двигаться в обратном направлении со скоростью, модуль которой $u_1 = 36\text{ }\frac{\text{м}}{\text{с}}$, то вторая частица к этому моменту времени будет двигаться со скоростью, модуль которой $u_2$ равен:</div>
+      <div class="task-image-wrap">
+        <img src="image4.png" alt="Рис. 91" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+91';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(12, 1, this)">1) $18\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(12, 2, this)">2) $36\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(12, 3, this)">3) $45\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(12, 4, this)">4) $72\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(12, 5, this)">5) $90\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-12"></div>
+      <button class="btn-solution-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Показать Решение</button>
+      <div class="solution-box" id="sol-12">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из второго закона Ньютона $\Delta p_1 = F\Delta t$ и формулы $\Delta p_1 = mu_1 + m\upsilon_1$ найдем модуль импульса силы: $F\Delta t = mu_1 + m\upsilon_1$. На рисунке 467 показаны импульсы второй частицы $m_2\vec{\upsilon}_2$ и $m_2\vec{u}_2$ до и после действия силы $\vec{F}$. По теореме Пифагора $(m_2 u_2)^2 = (F\Delta t)^2 + (m_2 \upsilon_2)^2$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$u_2 = 45\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image12.png" alt="Рис. 467" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+467';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 13 -->
+    <div class="task-card" id="task-13">
+      <div class="task-header"><span class="task-badge">Задача 13</span></div>
+      <div class="task-text">Навстречу мальчику, бегущему со скоростью, модуль которой $\upsilon_1 = 4,0\text{ }\frac{\text{м}}{\text{с}}$, движется тележка, модуль скорости которой $\upsilon_2 = 3,0\text{ }\frac{\text{м}}{\text{с}}$. Масса мальчика $m_1 = 50\text{ кг}$, масса тележки $m_2 = 80\text{ кг}$. Мальчик вскакивает на тележку. Модуль скорости $\upsilon_3$ тележки с мальчиком будет равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(13, 1, this)">1) $0,31\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 2, this)">2) $1,6\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 3, this)">3) $2,2\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 4, this)">4) $2,7\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 5, this)">5) $3,1\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-13"></div>
+      <button class="btn-solution-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Показать Решение</button>
+      <div class="solution-box" id="sol-13">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На механическую систему (мальчик и тележка) действуют силы тяжести и силы реакции, направленные вертикально. Если трением пренебречь, то в горизонтальном направлении силы не действуют. Тогда проекция импульса системы в горизонтальном направлении не изменяется и можно записать закон сохранения импульса в проекциях на направление движения тележки:
+          <div class="math-scroll">$$m_2\upsilon_2 - m_1\upsilon_1 = (m_1 + m_2)\upsilon_{3x},$$</div>
+          где $\upsilon_3$ — модуль скорости тележки с мальчиком.
+          <div class="math-scroll">$$\upsilon_{3x} = \frac{m_2\upsilon_2 - m_1\upsilon_1}{m_1 + m_2} = \frac{80\text{ кг} \cdot 3,0\text{ }\frac{\text{м}}{\text{с}} - 50\text{ кг} \cdot 4,0\text{ }\frac{\text{м}}{\text{с}}}{80\text{ кг} + 50\text{ кг}} \approx 0,31\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          Так как $\upsilon_{3x} > 0$, то тележка с мальчиком продолжит движение в прежнем направлении.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 14 -->
+    <div class="task-card" id="task-14">
+      <div class="task-header"><span class="task-badge">Задача 14</span></div>
+      <div class="task-text">Граната в верхней точке траектории разрывается на два осколка массами $m_1 = 1,5\text{ кг}$ и $m_2 = 1,0\text{ кг}$. Скорость большего осколка осталась после разрыва горизонтальной и ее модуль возрос до $\upsilon_1 = 25\text{ }\frac{\text{м}}{\text{с}}$. Модуль скорости гранаты перед разрывом $\upsilon_0 = 12\text{ }\frac{\text{м}}{\text{с}}$. Модуль скорости $\upsilon_2$ меньшего осколка составляет:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(14, 1, this)">1) $3,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 2, this)">2) $7,5\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 3, this)">3) $15\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 4, this)">4) $60\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 5, this)">5) $68\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-14"></div>
+      <button class="btn-solution-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Показать Решение</button>
+      <div class="solution-box" id="sol-14">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Так как время разрыва гранаты мало, то для нахождения скорости меньшего осколка можно применить закон сохранения импульса $(m_1 + m_2)\vec{\upsilon}_0 = m_1\vec{\upsilon}_1 + m_2\vec{\upsilon}_2$.<br><br>
+          Предположим, что скорость $\vec{\upsilon}_2$ осколка $m_2$ направлена противоположно направлению оси $Ox$ (рис. 1.92). Запишем закон сохранения импульса в проекциях на ось $Ox$
+          <div class="math-scroll">$$(m_1 + m_2)\upsilon_0 = m_1\upsilon_1 - m_2\upsilon_2,$$</div>
+          откуда
+          <div class="math-scroll">$$\upsilon_2 = \frac{m_1\upsilon_1 - (m_1 + m_2)\upsilon_0}{m_2} = \frac{1,5\text{ кг} \cdot 25\text{ }\frac{\text{м}}{\text{с}} - (1,5\text{ кг} + 1,0\text{ кг}) \cdot 12\text{ }\frac{\text{м}}{\text{с}}}{1,0\text{ кг}} = 7,5\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image13.png" alt="Рис. 1.92" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.92';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 15 -->
+    <div class="task-card" id="task-15">
+      <div class="task-header"><span class="task-badge">Задача 15</span></div>
+      <div class="task-text">Ядро, летевшее горизонтально со скоростью, модуль которой $\upsilon_0 = 20\text{ }\frac{\text{м}}{\text{с}}$, разорвалось на два осколка массами $m_1 = 5,0\text{ кг}$ и $m_2 = 10\text{ кг}$. При этом модуль скорости меньшего осколка сразу после разрыва оказался $\upsilon_1 = 80\text{ }\frac{\text{м}}{\text{с}}$. Если скорость $\vec{\upsilon}_1$ направлена вертикально вниз, то модуль скорости $\upsilon_2$ большего осколка сразу после разрыва равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль скорости большего осколка в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-15">
+          <button class="btn-check" onclick="validateCalculation(15)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-15"></div>
+      <button class="btn-solution-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Показать Решение</button>
+      <div class="solution-box" id="sol-15">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          На рисунке 470 показаны импульсы ядра $m\vec{\upsilon}_0$ и осколков $m_1\vec{\upsilon}_1$ и $m_2\vec{\upsilon}_2$. По закону сохранения импульса $m\vec{\upsilon}_0 = m_1\vec{\upsilon}_1 + m_2\vec{\upsilon}_2$, где $m = m_1 + m_2$. Используя теорему Пифагора, найдем ответ:
+          <div class="math-scroll">$$\upsilon_2 = \frac{\sqrt{(m_1 + m_2)^2\upsilon_0^2 + (m_1\upsilon_1)^2}}{m_2} = 50\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image14.png" alt="Рис. 470" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+470';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 16 -->
+    <div class="task-card" id="task-16">
+      <div class="task-header"><span class="task-badge">Задача 16</span></div>
+      <div class="task-text">Граната, летевшая горизонтально разорвалась на две части массами $m_1$ и $m_2 = 0,5m_1$. Скорость большего осколка, модуль которой $\upsilon_1 = 30\text{ }\frac{\text{м}}{\text{с}}$, направлена вверх под углом $\alpha = 60^\circ$ к горизонту. Если модуль скорости меньшего осколка $\upsilon_2 = 60\text{ }\frac{\text{м}}{\text{с}}$, то модуль скорости $\upsilon_0$ гранаты перед разрывом равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="calc-row">
+        <label>Введите модуль скорости гранаты в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-16">
+          <button class="btn-check" onclick="validateCalculation(16)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-16"></div>
+      <button class="btn-solution-toggle" id="btn-sol-16" onclick="toggleSolution(16)">Показать Решение</button>
+      <div class="solution-box" id="sol-16">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем закон сохранения импульса: $(m_1 + m_2)\vec{\upsilon}_0 = m_1\vec{\upsilon}_1 + m_2\vec{\upsilon}_2$. По теореме косинусов (рис. 471) запишем уравнение: $(m_2\upsilon_2)^2 = (m_1 + m_2)^2\upsilon_0^2 + (m_1\upsilon_1)^2 - 2(m_1 + m_2)\upsilon_0 m_1\upsilon_1\cos\alpha$. Учитывая соотношение между массами осколков и $\cos\alpha = 0,5$, получим уравнение:
+          <div class="math-scroll">$$9\upsilon_0^2 - 6\upsilon_1\upsilon_0 + 4\upsilon_1^2 - \upsilon_2^2 = 0.\text{ Отсюда } \upsilon_0 = 20\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image15.png" alt="Рис. 471" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+471';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 17 -->
+    <div class="task-card" id="task-17">
+      <div class="task-header"><span class="task-badge">Задача 17</span></div>
+      <div class="task-text">Если два тела массами $m_1$ и $m_2$ двигались навстречу друг другу со скоростями, модули которых соответственно $\upsilon_1 = 4\text{ }\frac{\text{м}}{\text{с}}$ и $\upsilon_2 = 20\text{ }\frac{\text{м}}{\text{с}}$, и в результате абсолютно упругого удара обменялись скоростями (первое тело начало двигаться в противоположном направлении и модуль скорости $\upsilon_1' = 20\text{ }\frac{\text{м}}{\text{с}}$, а второе — $\upsilon_2' = 4\text{ }\frac{\text{м}}{\text{с}}$), то отношение $\frac{m_1}{m_2}$ масс этих тел равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(17, 1, this)">1) $\frac{1}{5}$;</button>
+        <button class="btn-option" onclick="handleChoice(17, 2, this)">2) $\frac{1}{4}$;</button>
+        <button class="btn-option" onclick="handleChoice(17, 3, this)">3) 1;</button>
+        <button class="btn-option" onclick="handleChoice(17, 4, this)">4) 4;</button>
+        <button class="btn-option" onclick="handleChoice(17, 5, this)">5) 5.</button>
+      </div>
+      <div class="feedback-msg" id="fb-17"></div>
+      <button class="btn-solution-toggle" id="btn-sol-17" onclick="toggleSolution(17)">Показать Решение</button>
+      <div class="solution-box" id="sol-17">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем закон сохранения импульса для системы тел:
+          <div class="math-scroll">$$m_1\vec{\upsilon}_1 + m_2\vec{\upsilon}_2 = m_1\vec{\upsilon}_1' + m_2\vec{\upsilon}_2'.$$</div>
+          В проекциях на ось $Ox$ с учетом направления скоростей (рис. 1.95) имеем: $m_1\upsilon_1 - m_2\upsilon_2 = -m_1\upsilon_1' + m_2\upsilon_2'$. Согласно условию $\upsilon_1' = \upsilon_2$; $\upsilon_2' = \upsilon_1$, откуда $m_1(\upsilon_1 + \upsilon_2) = m_2(\upsilon_1 + \upsilon_2)$. Отношение масс:
+          <div class="math-scroll">$$\frac{m_1}{m_2} = 1.$$</div>
+          <div class="task-image-wrap">
+            <img src="image16.png" alt="Рис. 1.95" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+1.95';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 18 -->
+    <div class="task-card" id="task-18">
+      <div class="task-header"><span class="task-badge">Задача 18</span></div>
+      <div class="task-text">Шар массой $m_1 = 200\text{ г}$, катящийся по горизонтальной поверхности со скоростью, модуль которой $\upsilon_1 = 5,0\text{ }\frac{\text{м}}{\text{с}}$, неупруго ударяется в шар массой $m_2 = 600\text{ г}$, катящийся в том же направлении со скоростью, модуль которой $\upsilon_2 = 1,0\text{ }\frac{\text{м}}{\text{с}}$. Если после центрального удара шары движутся как единое целое, то модуль скорости $\upsilon$ движения шаров равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(18, 1, this)">1) $0,50\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 2, this)">2) $1,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 3, this)">3) $1,5\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 4, this)">4) $2,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(18, 5, this)">5) $3,0\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-18"></div>
+      <button class="btn-solution-toggle" id="btn-sol-18" onclick="toggleSolution(18)">Показать Решение</button>
+      <div class="solution-box" id="sol-18">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из закона сохранения импульса следует:
+          <div class="math-scroll">$$\upsilon = \frac{m_1\upsilon_1 + m_2\upsilon_2}{m_1 + m_2} = 2,0\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 19 -->
+    <div class="task-card" id="task-19">
+      <div class="task-header"><span class="task-badge">Задача 19</span></div>
+      <div class="task-text">Два пластилиновых шарика массами $m_1 = m_0$ и $m_2 = 2m_0$, модули скоростей которых одинаковы ($\upsilon_1 = \upsilon_2$), двигались по взаимно перпендикулярным направлениям по горизонтальной плоскости (рис. 92). Если в результате столкновения шарики стали двигаться как единое целое, то направление их движения после столкновения на рисунке показано стрелкой:</div>
+      <div class="task-image-wrap">
+        <img src="image5.png" alt="Рис. 92" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+92';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(19, 1, this)">1) $A$;</button>
+        <button class="btn-option" onclick="handleChoice(19, 2, this)">2) $B$;</button>
+        <button class="btn-option" onclick="handleChoice(19, 3, this)">3) $C$;</button>
+        <button class="btn-option" onclick="handleChoice(19, 4, this)">4) $D$;</button>
+        <button class="btn-option" onclick="handleChoice(19, 5, this)">5) $E$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-19"></div>
+      <button class="btn-solution-toggle" id="btn-sol-19" onclick="toggleSolution(19)">Показать Решение</button>
+      <div class="solution-box" id="sol-19">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Так как $m_2 = 2m_1$, то модуль импульса второго шарика в два раза больше модуля импульса первого шарика. На рисунке 468 показаны импульсы шариков $\vec{p}_1$ и $\vec{p}_2$ до столкновения. В соответствии с законом сохранения импульса $\vec{p}_1 + \vec{p}_2 = \vec{p}$ на рисунке показан импульс шариков $\vec{p}$ после их столкновения. Стрелка, обозначенная буквой $C$, показывает направление движения шариков после столкновения.
+          <div class="task-image-wrap">
+            <img src="image17.png" alt="Рис. 468" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+468';">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 20 -->
+    <div class="task-card" id="task-20">
+      <div class="task-header"><span class="task-badge">Задача 20</span></div>
+      <div class="task-text">На поверхности озера покоятся две одинаковые лодки массами $m_1 = 40\text{ кг}$ каждая. Рыбак массой $m_2 = 80\text{ кг}$ из первой лодки перепрыгнул во вторую. Если первая лодка во время прыжка приобрела скорость, модуль которой $\upsilon_1 = 3,0\text{ }\frac{\text{м}}{\text{с}}$, то без учета сопротивления воды вторая лодка сразу после прыжка рыбака приобрела скорость, модуль которой $\upsilon_2$ равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(20, 1, this)">1) $1,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 2, this)">2) $1,5\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 3, this)">3) $2,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 4, this)">4) $2,5\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(20, 5, this)">5) $3,0\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-20"></div>
+      <button class="btn-solution-toggle" id="btn-sol-20" onclick="toggleSolution(20)">Показать Решение</button>
+      <div class="solution-box" id="sol-20">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <div class="task-image-wrap">
+            <img src="image18.png" alt="Схема прыжка рыбака между лодками" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0';">
+          </div>
+          Закон сохранения импульса для всей системы:
+          <div class="math-scroll">$$0 = -m_1 \cdot \upsilon_1 + (m_1 + m_2) \cdot \upsilon_2$$</div>
+          <div class="math-scroll">$$\upsilon_2 = \frac{m_1\upsilon_1}{m_1 + m_2} = 1,0\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 21 -->
+    <div class="task-card" id="task-21">
+      <div class="task-header"><span class="task-badge">Задача 21</span></div>
+      <div class="task-text">На горизонтальной гладкой поверхности лежит металлический брусок массой $m_1 = 1,2\text{ кг}$. Пуля массой $m_2 = 4,0\text{ г}$, летящая горизонтально со скоростью, модуль которой $\upsilon_2 = 500\text{ }\frac{\text{м}}{\text{с}}$, попадает в центр боковой грани бруска. Если после столкновения пуля отскакивает в противоположную сторону со скоростью, модуль которой $u_2 = 400\text{ }\frac{\text{м}}{\text{с}}$, то модуль скорости $u_1$ бруска после удара пули равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(21, 1, this)">1) $1,5\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(21, 2, this)">2) $3,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(21, 3, this)">3) $3,6\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(21, 4, this)">4) $4,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(21, 5, this)">5) $6,5\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-21"></div>
+      <button class="btn-solution-toggle" id="btn-sol-21" onclick="toggleSolution(21)">Показать Решение</button>
+      <div class="solution-box" id="sol-21">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <div class="task-image-wrap">
+            <img src="image19.png" alt="Схема попадания пули в брусок" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A1%D1%85%D0%B5%D0%BC%D0%B0';">
+          </div>
+          Закон сохранения импульса:
+          <div class="math-scroll">$$m_2 \cdot \upsilon_2 = m_1 \cdot u_1 - m_2 \cdot u_2$$</div>
+          Выразим скорость бруска $u_1$:
+          <div class="math-scroll">$$m_1 \cdot u_1 = m_2 \cdot \upsilon_2 + m_2 \cdot u_2$$</div>
+          <div class="math-scroll">$$u_1 = \frac{m_2 \cdot (\upsilon_2 + u_2)}{m_1}$$</div>
+          Подставим численные значения:
+          <div class="math-scroll">$$u_1 = \frac{0,004 \cdot (500 + 400)}{1,2} = \frac{0,004 \cdot 900}{1,2} = \frac{3,6}{1,2} = 3,0\text{ м/с}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 22 -->
+    <div class="task-card" id="task-22">
+      <div class="task-header"><span class="task-badge">Задача 22</span></div>
+      <div class="task-text">С ледяной гладкой горки, составляющей с горизонтом угол $\alpha = 30^\circ$, соскальзывает плоская льдина массой $m_1 = 6,0\text{ кг}$. Мальчик с некоторой высоты бросает ком снега массой $m_2 = 4,0\text{ кг}$, который, падая вертикально, попадает на льдину и прилипает к ней. Если в момент столкновения с льдиной модуль скорости кома снега был $\upsilon_2 = 60\text{ }\frac{\text{дм}}{\text{с}}$, а модуль скорости льдины в этот момент времени был $\upsilon_1 = 40\text{ }\frac{\text{дм}}{\text{с}}$, то непосредственно после столкновения льдина с прилипшим к ней снегом будет иметь скорость, модуль которой $\upsilon$ равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(22, 1, this)">1) $2,4\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(22, 2, this)">2) $2,8\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(22, 3, this)">3) $3,0\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(22, 4, this)">4) $3,4\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(22, 5, this)">5) $3,6\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-22"></div>
+      <button class="btn-solution-toggle" id="btn-sol-22" onclick="toggleSolution(22)">Показать Решение</button>
+      <div class="solution-box" id="sol-22">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          <div class="task-image-wrap">
+            <img src="image20.png" alt="Чертеж к задаче с льдиной" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6';">
+          </div>
+          Во время удара<br>
+          После удара<br>
+          Т.к тело движется только вдоль $Ox$, то ЗСИ выполняется в проекциях на $Ox$.<br>
+          ЗСИ: (на $Ox$)
+          <div class="math-scroll">$$m_1\upsilon_1 + m_2\upsilon_2\sin\alpha = (m_1 + m_2)u$$</div>
+          <div class="math-scroll">$$u = \frac{m_1\upsilon_1 + m_2\upsilon_2\sin\alpha}{m_1 + m_2} = 3,6\text{ м/с}$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 23 -->
+    <div class="task-card" id="task-23">
+      <div class="task-header"><span class="task-badge">Задача 23</span></div>
+      <div class="task-text">Человек, стоя на коньках, бросает в горизонтальном направлении шар массой $m_2 = 3,0\text{ кг}$ со скоростью, модуль которой $\upsilon_2 = 8,0\text{ }\frac{\text{м}}{\text{с}}$, и откатывается назад. Коэффициент трения коньков о лед $\mu = 0,016$. Если человек после броска шара останавливался в течение промежутка времени $\Delta t = 2,0\text{ с}$, то масса $m_1$ человека равна ... кг.</div>
+      <div class="calc-row">
+        <label>Введите массу человека в килограммах ($\text{кг}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-23">
+          <button class="btn-check" onclick="validateCalculation(23)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-23"></div>
+      <button class="btn-solution-toggle" id="btn-sol-23" onclick="toggleSolution(23)">Показать Решение</button>
+      <div class="solution-box" id="sol-23">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          По закону сохранения импульса $0 = m_1\upsilon_1 - m_2\upsilon_2$. По второму закону Ньютона в импульсной форме $F_{\text{тр}}\Delta t = m_1\upsilon_1$, где $F_{\text{тр}} = \mu m_1 g$ — модуль силы трения, действующей на человека. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$m_1 = 75\text{ кг}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 24 -->
+    <div class="task-card" id="task-24">
+      <div class="task-header"><span class="task-badge">Задача 24</span></div>
+      <div class="task-text">Брусок массой $m_2 = 0,49\text{ кг}$ лежит на горизонтальной поверхности. В него попадает горизонтально летящая пуля массой $m_1 = 10\text{ г}$ и застревает в нем. Если модуль скорости пули перед попаданием в брусок $\upsilon_1 = 70\text{ }\frac{\text{м}}{\text{с}}$, а коэффициент трения между бруском и поверхностью $\mu = 0,10$, то путь $s$, который пройдет брусок до остановки, равен ... см.</div>
+      <div class="calc-row">
+        <label>Введите путь в сантиметрах ($\text{см}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-24">
+          <button class="btn-check" onclick="validateCalculation(24)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-24"></div>
+      <button class="btn-solution-toggle" id="btn-sol-24" onclick="toggleSolution(24)">Показать Решение</button>
+      <div class="solution-box" id="sol-24">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          По закону сохранения импульса $m_1\upsilon_1 = (m_1 + m_2)\upsilon_2$. По второму закону Ньютона $F_{\text{тр}}\Delta t = (m_1 + m_2)\upsilon_2$, где $F_{\text{тр}} = \mu(m_1 + m_2)g$ — модуль силы трения, действующей на брусок. Путь $s = \langle\upsilon\rangle\Delta t = \frac{\upsilon_2}{2}\Delta t$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$s = \frac{m_1^2\upsilon_1^2}{2g\mu(m_1 + m_2)^2} = 98\text{ см}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 25 -->
+    <div class="task-card" id="task-25">
+      <div class="task-header"><span class="task-badge">Задача 25</span></div>
+      <div class="task-text">Кусок пластилина массой $m_1 = 32\text{ г}$ попадает в брусок массой $m_2 = 192\text{ г}$, двигающийся по гладкой горизонтальной поверхности стола (рис. 94), и прилипает к нему. Перед ударом модуль скорости куска пластилина $\upsilon_1 = 7\text{ }\frac{\text{м}}{\text{с}}$, а модуль скорости бруска $\upsilon_2 = 1,75\text{ }\frac{\text{м}}{\text{с}}$. Если угол между скоростью $\vec{\upsilon}_1$ и горизонтом $\alpha = 60^\circ$, а скорости $\vec{\upsilon}_1$ и $\vec{\upsilon}_2$ лежат в одной вертикальной плоскости, то модуль скорости $\upsilon$ бруска с пластилином после удара равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="task-image-wrap">
+        <img src="image6.png" alt="Рис. 94" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+94';">
+      </div>
+      <div class="calc-row">
+        <label>Введите модуль скорости бруска с пластилином в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-25">
+          <button class="btn-check" onclick="validateCalculation(25)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-25"></div>
+      <button class="btn-solution-toggle" id="btn-sol-25" onclick="toggleSolution(25)">Показать Решение</button>
+      <div class="solution-box" id="sol-25">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          При взаимодействии сохраняется проекция импульса системы на горизонтальную ось: $m_1\upsilon_1\cos\alpha + m_2\upsilon_2 = (m_1 + m_2)\upsilon$. Отсюда:
+          <div class="math-scroll">$$\upsilon = 2\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 26 -->
+    <div class="task-card" id="task-26">
+      <div class="task-header"><span class="task-badge">Задача 26</span></div>
+      <div class="task-text">Пуля массой $m_1 = 10\text{ г}$, летящая горизонтально (рис. 95), попадает в центр шара массой $m_2 = 30\text{ г}$, лежащего на краю стола, и застревает в нем. Модуль скорости пули перед попаданием в шар $\upsilon_1 = 32\text{ }\frac{\text{м}}{\text{с}}$. Если высота стола $h = 85\text{ см}$, то модуль скорости $\upsilon$, с которой шар с пулей упадет на пол, равен ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="task-image-wrap">
+        <img src="image7.png" alt="Рис. 95" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+95';">
+      </div>
+      <div class="calc-row">
+        <label>Введите модуль скорости в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-26">
+          <button class="btn-check" onclick="validateCalculation(26)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-26"></div>
+      <button class="btn-solution-toggle" id="btn-sol-26" onclick="toggleSolution(26)">Показать Решение</button>
+      <div class="solution-box" id="sol-26">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          При ударе пули и шара (рис. 474) выполняется закон сохранения импульса:
+          <div class="math-scroll">$$m_1\upsilon_1 = (m_1 + m_2)\upsilon_2.\text{ Отсюда } \upsilon_2 = \frac{m_1\upsilon_1}{m_1 + m_2}.$$</div>
+          Эта горизонтальная скорость $\vec{\upsilon}_2$ будет сохраняться в течение свободного падения шара с пулей. В момент падения на пол шар приобретет вертикальную составляющую скорости $\upsilon_y = \sqrt{2gh}$. Тогда модуль конечной скорости $\upsilon = \sqrt{\upsilon_x^2 + \upsilon_y^2}$, где $\upsilon_x = \upsilon_2$. Из записанных уравнений получим:
+          <div class="math-scroll">$$\upsilon = \sqrt{\left(\frac{m_1}{m_1 + m_2}\right)^2\upsilon_1^2 + 2gh} = 9\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+          <div class="task-image-wrap">
+            <img src="image21.png" alt="Рис. 474" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+474';">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const testAnswers = {
+      1: 3,
+      2: 4,
+      3: 4,
+      4: 5,
+      5: 3,
+      6: 2,
+      7: 3,
+      8: 2,
+      9: 3,
+      10: 5,
+      11: 4,
+      12: 3,
+      13: 1,
+      14: 2,
+      17: 3,
+      18: 4,
+      19: 3,
+      20: 1,
+      21: 2,
+      22: 5
+    };
+
+    const calcAnswers = {
+      15: [50],
+      16: [20],
+      23: [75],
+      24: [98, 0.98],
+      25: [2],
+      26: [9]
+    };
+
+    function handleChoice(taskId, selectedVal, btnEl) {
+      const parent = btnEl.closest('.options-grid');
+      const allBtns = parent.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'incorrect');
+        b.disabled = true;
+      });
+
+      const correctVal = testAnswers[taskId];
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        fb.textContent = 'Правильно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        btnEl.classList.add('incorrect');
+        allBtns[correctVal - 1].classList.add('correct');
+        fb.textContent = 'Неверно, попробуйте еще раз или изучите решение.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function parseVal(str) {
+      if (!str) return NaN;
+      let s = str.trim().toLowerCase();
+      s = s.replace(/,/g, '.');
+      s = s.replace(/·|\*|x|х/g, '*');
+      s = s.replace(/\s+/g, '');
+      s = s.replace(/10\^([+-]?\d+)/g, '1e$1');
+      if (s.includes('*')) {
+        let parts = s.split('*');
+        if (parts.length === 2) {
+          let a = parseFloat(parts[0]);
+          let b = parseFloat(parts[1]);
+          if (!isNaN(a) && !isNaN(b)) return a * b;
+        }
+      }
+      return parseFloat(s);
+    }
+
+    function validateCalculation(taskId) {
+      const inp = document.getElementById('inp-' + taskId);
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+      const targets = calcAnswers[taskId];
+      const val = parseVal(inp.value);
+
+      if (isNaN(val)) {
+        fb.textContent = 'Пожалуйста, введите числовое значение.';
+        fb.className = 'feedback-msg incorrect';
+        return;
+      }
+
+      let isCorrect = false;
+      for (let t of targets) {
+        let eps = Math.abs(t) * 0.03;
+        if (eps < 0.05) eps = 0.05;
+        if (Math.abs(val - t) <= eps) {
+          isCorrect = true;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        fb.textContent = 'Верно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        fb.textContent = 'Неверно. Проверьте расчеты.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function toggleSolution(taskId) {
+      const sol = document.getElementById('sol-' + taskId);
+      const btn = document.getElementById('btn-sol-' + taskId);
+      if (!sol) return;
+      const isHidden = sol.style.display === 'none' || !sol.style.display;
+      sol.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Скрыть Решение' : 'Показать Решение';
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(sol, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+  <script src="../auth.js"></script>
+</body>
+</html>
