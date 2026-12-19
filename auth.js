@@ -28,9 +28,9 @@
   let currentUser = null;
   let studentDoc = null;
   let isRestoring = false;
-  let hooksInstalled = false;
   let origHandleChoice = null;
   let origValidateCalculation = null;
+  let origValidateTask4 = null;
 
   const GROUP_PALETTE = [
     // 01: Голубой
@@ -426,14 +426,14 @@
     overlay.className = "phys-overlay";
     overlay.innerHTML = `
       <div class="phys-modal">
-        <div class="phys-modal-badge">@PHYSAREA.CT</div>
+        <div class="phys-modal-badge">@physarea.ct • Физика</div>
         <div id="phys-loading-state">
           <h2>Загрузка...</h2>
           <p style="margin-bottom:0">Проверяем авторизацию</p>
         </div>
         <form id="phys-login-form" style="display:none" novalidate>
           <h2>Вход в аккаунт</h2>
-          <p>Введите логин и пароль</p>
+          <p>Введите логин и пароль, выданные преподавателем</p>
           <div class="phys-field">
             <label for="phys-login-inp">Логин</label>
             <input class="phys-input" id="phys-login-inp" type="text" placeholder="0003PHYS20261101A98H"
@@ -650,13 +650,11 @@
   }
 
   function installTaskHooks() {
-    if (!dzKey || hooksInstalled) return;
-    if (typeof window.handleChoice === "function" && typeof window.validateCalculation === "function") {
-      hooksInstalled = true;
-      origHandleChoice = window.handleChoice;
-      origValidateCalculation = window.validateCalculation;
+    if (!dzKey) return;
 
-      window.handleChoice = function (taskId, value, buttonEl) {
+    if (typeof window.handleChoice === "function" && !window.handleChoice.__physWrapped) {
+      origHandleChoice = window.handleChoice;
+      const wrapped = function (taskId, value, buttonEl) {
         const res = origHandleChoice.apply(this, arguments);
         if (!isRestoring) {
           const statusEl =
@@ -667,8 +665,13 @@
         }
         return res;
       };
+      wrapped.__physWrapped = true;
+      window.handleChoice = wrapped;
+    }
 
-      window.validateCalculation = function (taskId) {
+    if (typeof window.validateCalculation === "function" && !window.validateCalculation.__physWrapped) {
+      origValidateCalculation = window.validateCalculation;
+      const wrapped = function (taskId) {
         const inp =
           document.getElementById("inp-" + taskId) ||
           document.getElementById("calc-" + taskId + "-input");
@@ -679,7 +682,7 @@
           const statusEl =
             document.getElementById("status-" + taskId) ||
             document.getElementById("fb-" + taskId);
-          const fbText = statusEl ? statusEl.textContent : "";
+          const fbText = (statusEl ? statusEl.textContent : "").toLowerCase();
           if (!fbText.includes("введите числовое")) {
             const isCorrect = statusEl ? statusEl.classList.contains("correct") : false;
             saveTaskAttempt(taskId, "calc", rawVal, isCorrect);
@@ -687,10 +690,40 @@
         }
         return res;
       };
+      wrapped.__physWrapped = true;
+      window.validateCalculation = wrapped;
+    }
+
+    // Задача 4 в dz6/dz7.html с тремя полями ввода (validateTask4)
+    if (typeof window.validateTask4 === "function" && !window.validateTask4.__physWrapped) {
+      origValidateTask4 = window.validateTask4;
+      const wrapped = function () {
+        const taskId = 4;
+        const card = document.getElementById("task-" + taskId);
+        const inputs = card ? Array.from(card.querySelectorAll("input")) : [];
+        const values = inputs.map((i) => i.value.trim());
+        const hasAny = values.some((v) => v.length > 0);
+        const res = origValidateTask4.apply(this, arguments);
+
+        if (!isRestoring && hasAny) {
+          const statusEl =
+            document.getElementById("status-" + taskId) ||
+            document.getElementById("fb-" + taskId) ||
+            (card ? card.querySelector(".status-msg, .feedback-msg") : null);
+          const fbText = (statusEl ? statusEl.textContent : "").toLowerCase();
+          if (!fbText.includes("введите числовое") && !fbText.includes("заполните")) {
+            const isCorrect = statusEl ? statusEl.classList.contains("correct") : false;
+            saveTaskAttempt(taskId, "multi", values.join(" | "), isCorrect, { answers: values });
+          }
+        }
+        return res;
+      };
+      wrapped.__physWrapped = true;
+      window.validateTask4 = wrapped;
     }
   }
 
-  async function saveTaskAttempt(taskId, type, answer, isCorrect) {
+  async function saveTaskAttempt(taskId, type, answer, isCorrect, extra) {
     if (!currentUser || !fbDb || !dzKey) return;
 
     const tKey = "t" + taskId;
@@ -706,15 +739,25 @@
     const loginName = getLoginFromEmail(currentUser.email);
     const parsed = parseStudentLogin(loginName);
 
+    // Верный ответ не "теряется" при последующих ошибочных попытках
+    const wasAlreadyCorrect = Boolean(prev?.isCorrect);
+    const effectiveCorrect = Boolean(isCorrect) || wasAlreadyCorrect;
+    const keepPrevAnswer = wasAlreadyCorrect && !isCorrect;
+
     const taskPayload = {
-      answer: String(answer),
+      answer: keepPrevAnswer ? String(prev.answer) : String(answer),
+      lastAnswer: String(answer),
       type: type,
-      isCorrect: Boolean(isCorrect),
+      isCorrect: effectiveCorrect,
       attempts: (prev?.attempts || 0) + 1,
       firstCorrect: prev !== undefined ? Boolean(prev.firstCorrect) : Boolean(isCorrect),
       firstAnswer: prev !== undefined ? String(prev.firstAnswer) : String(answer),
       updatedAt: nowIso
     };
+
+    if (extra?.answers || (keepPrevAnswer && Array.isArray(prev?.answers))) {
+      taskPayload.answers = keepPrevAnswer ? prev.answers : extra.answers;
+    }
 
     studentDoc.dz[dzKey][tKey] = taskPayload;
     studentDoc.dzMeta[dzKey] = { total: totalTasks };
@@ -751,7 +794,6 @@
   function restoreSavedDzState() {
     if (!dzKey || !studentDoc?.dz?.[dzKey]) return;
     installTaskHooks();
-    if (!origHandleChoice || !origValidateCalculation) return;
 
     const savedDz = studentDoc.dz[dzKey];
     isRestoring = true;
@@ -762,7 +804,7 @@
         const card = document.getElementById("task-" + taskId);
         if (!card) return;
 
-        if (entry.type === "choice") {
+        if (entry.type === "choice" && origHandleChoice) {
           const btns = card.querySelectorAll(".btn-option");
           const targetBtn = btns[Number(entry.answer) - 1];
           if (targetBtn) {
@@ -774,7 +816,7 @@
               targetBtn
             );
           }
-        } else if (entry.type === "calc") {
+        } else if (entry.type === "calc" && origValidateCalculation) {
           const inp =
             document.getElementById("inp-" + taskId) ||
             document.getElementById("calc-" + taskId + "-input");
@@ -782,6 +824,14 @@
             inp.value = entry.answer;
             origValidateCalculation(taskId);
           }
+        } else if (entry.type === "multi" && origValidateTask4) {
+          const inputs = Array.from(card.querySelectorAll("input"));
+          if (Array.isArray(entry.answers)) {
+            inputs.forEach((inp, i) => {
+              if (entry.answers[i] !== undefined) inp.value = entry.answers[i];
+            });
+          }
+          origValidateTask4(taskId);
         }
       });
     } finally {
