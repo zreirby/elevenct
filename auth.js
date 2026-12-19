@@ -426,14 +426,14 @@
     overlay.className = "phys-overlay";
     overlay.innerHTML = `
       <div class="phys-modal">
-        <div class="phys-modal-badge">@physarea.ct • Физика</div>
+        <div class="phys-modal-badge">@PHYSAREA.CT</div>
         <div id="phys-loading-state">
           <h2>Загрузка...</h2>
           <p style="margin-bottom:0">Проверяем авторизацию</p>
         </div>
         <form id="phys-login-form" style="display:none" novalidate>
           <h2>Вход в аккаунт</h2>
-          <p>Введите логин и пароль, выданные преподавателем</p>
+          <p>Введите логин и пароль</p>
           <div class="phys-field">
             <label for="phys-login-inp">Логин</label>
             <input class="phys-input" id="phys-login-inp" type="text" placeholder="0003PHYS20261101A98H"
