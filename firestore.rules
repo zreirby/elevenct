@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Личные данные и все ответы ученика — видит только сам ученик и учитель
+    match /students/{userId} {
+      allow read, write: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.auth.token.email == 'teacher@physarea.ct'
+      );
+    }
+
+    // Публичная таблица для рейтинга (без логинов, кодов и ответов на задачи)
+    match /ratings/{userId} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.token.email == 'teacher@physarea.ct';
+
+      allow create, update: if request.auth != null && (
+        request.auth.token.email == 'teacher@physarea.ct' ||
+        (
+          request.auth.uid == userId &&
+          request.resource.data.keys().hasOnly([
+            'groupKey', 'groupLabel', 'grade', 'displayName',
+            'avatar',
+            'totalCorrect', 'firstTryCorrect', 'totalSolved', 'totalAttempts',
+            'updatedAt'
+          ]) &&
+          (
+            !('displayName' in request.resource.data) ||
+            (resource != null && request.resource.data.displayName == resource.data.displayName)
+          ) &&
+          (
+            !('avatar' in request.resource.data) ||
+            request.resource.data.avatar == null ||
+            (request.resource.data.avatar is string && request.resource.data.avatar.size() <= 60000)
+          ) &&
+          request.resource.data.totalCorrect is int &&
+          request.resource.data.firstTryCorrect is int &&
+          request.resource.data.totalSolved is int &&
+          request.resource.data.totalAttempts is int &&
+          request.resource.data.totalCorrect >= 0 &&
+          request.resource.data.firstTryCorrect >= 0 &&
+          request.resource.data.firstTryCorrect <= request.resource.data.totalCorrect &&
+          request.resource.data.totalCorrect <= request.resource.data.totalSolved
+        )
+      );
+    }
+  }
+}
