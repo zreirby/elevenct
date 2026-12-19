@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Основное уравнение МКТ. Температура</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="initMath()"></script>
+  <style>
+    :root {
+      --bg-main: #090a10;
+      --card-bg: rgba(18, 22, 34, 0.72);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(24px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .task-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .task-header {
+      margin-bottom: 18px;
+    }
+    .task-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .task-text {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .task-image-wrap {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .task-image-wrap img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+    .btn-option.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .btn-option.incorrect {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+      color: #fda4af !important;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .calc-row label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .calc-input-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .calc-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    .btn-check {
+      background: var(--primary-gradient);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-check:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-check:active {
+      transform: translateY(0);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .feedback-msg.correct {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+    .feedback-msg.incorrect {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #f87171;
+    }
+
+    .btn-solution-toggle {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-solution-toggle:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .solution-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .solution-title {
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .solution-content {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .math-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">ДЗ</div>
+      <h1>Основное уравнение МКТ. Температура</h1>
+      <p>Выберите вариант ответа или введите полученное числовое значение.</p>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task-1">
+      <div class="task-header"><span class="task-badge">Задача 1</span></div>
+      <div class="task-text">Если температура тела изменилась на $\Delta t = 90\text{ }^\circ\text{C}$, то изменение его абсолютной температуры $\Delta T$ по шкале Кельвина равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(1, 1, this)">1) $\frac{90}{273}\text{ К}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 2, this)">2) $\frac{273}{90}\text{ К}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 3, this)">3) $90\text{ К}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 4, this)">4) $183\text{ К}$;</button>
+        <button class="btn-option" onclick="handleChoice(1, 5, this)">5) $363\text{ К}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-1"></div>
+      <button class="btn-solution-toggle" id="btn-sol-1" onclick="toggleSolution(1)">Показать Решение</button>
+      <div class="solution-box" id="sol-1">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Изменения температуры по шкале Цельсия и Кельвина совпадают. Поэтому $\Delta T = 90\text{ К}$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task-2">
+      <div class="task-header"><span class="task-badge">Задача 2</span></div>
+      <div class="task-text">Масса $m_0$ атома магния $\left(M = 24\text{ }\frac{\text{г}}{\text{моль}}\right)$ равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(2, 1, this)">1) $1,4\cdot 10^{-26}\text{ кг}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 2, this)">2) $2,4\cdot 10^{-26}\text{ кг}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 3, this)">3) $4,0\cdot 10^{-26}\text{ кг}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 4, this)">4) $2,4\cdot 10^{-23}\text{ кг}$;</button>
+        <button class="btn-option" onclick="handleChoice(2, 5, this)">5) $4,0\cdot 10^{-23}\text{ кг}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-2"></div>
+      <button class="btn-solution-toggle" id="btn-sol-2" onclick="toggleSolution(2)">Показать Решение</button>
+      <div class="solution-box" id="sol-2">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Масса атома магния $m_0 = \frac{M}{N_{\text{A}}} = 4,0\cdot 10^{-26}\text{ кг}$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task-3">
+      <div class="task-header"><span class="task-badge">Задача 3</span></div>
+      <div class="task-text">Количество вещества $\nu$, содержащегося в алюминиевой проволоке $\left(\rho = 2,7\text{ }\frac{\text{г}}{\text{см}^3},\; M = 27\text{ }\frac{\text{г}}{\text{моль}}\right)$ объемом $V = 50\text{ см}^3$, равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(3, 1, this)">1) 1,0 моль;</button>
+        <button class="btn-option" onclick="handleChoice(3, 2, this)">2) 2,0 моль;</button>
+        <button class="btn-option" onclick="handleChoice(3, 3, this)">3) 3,0 моль;</button>
+        <button class="btn-option" onclick="handleChoice(3, 4, this)">4) 5,0 моль;</button>
+        <button class="btn-option" onclick="handleChoice(3, 5, this)">5) 8,0 моль.</button>
+      </div>
+      <div class="feedback-msg" id="fb-3"></div>
+      <button class="btn-solution-toggle" id="btn-sol-3" onclick="toggleSolution(3)">Показать Решение</button>
+      <div class="solution-box" id="sol-3">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Количество вещества $\nu = \frac{m}{M}$, масса проволоки $m = \rho V$. Из записанных уравнений найдем ответ: $\nu = 5,0\text{ моль}$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task-4">
+      <div class="task-header"><span class="task-badge">Задача 4</span></div>
+      <div class="task-text">В сосуде объемом $V = 0,10\text{ м}^3$ содержится $N = 2,7\cdot 10^{24}$ молекул идеального газа. Если плотность газа $\rho = 90\text{ }\frac{\text{г}}{\text{м}^3}$, то его молярная масса $M$ равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(4, 1, this)">1) $2\text{ }\frac{\text{г}}{\text{моль}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 2, this)">2) $4\text{ }\frac{\text{г}}{\text{моль}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 3, this)">3) $10\text{ }\frac{\text{г}}{\text{моль}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 4, this)">4) $28\text{ }\frac{\text{г}}{\text{моль}}$;</button>
+        <button class="btn-option" onclick="handleChoice(4, 5, this)">5) $32\text{ }\frac{\text{г}}{\text{моль}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-4"></div>
+      <button class="btn-solution-toggle" id="btn-sol-4" onclick="toggleSolution(4)">Показать Решение</button>
+      <div class="solution-box" id="sol-4">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Молярная масса газа $M = \frac{m}{\nu}$, масса газа $m = \rho V$, количество вещества газа $\nu = \frac{m}{M}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$M = \frac{\rho V}{N}N_{\text{A}} = 2\text{ }\frac{\text{г}}{\text{моль}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task-5">
+      <div class="task-header"><span class="task-badge">Задача 5</span></div>
+      <div class="task-text">Из ведра за время $\tau = 5,0\text{ ч}$ испарилась вода $\left(M = 18\text{ }\frac{\text{г}}{\text{моль}}\right)$ массой $m = 5,4\text{ г}$. Среднее число $\langle N\rangle$ молекул, ежесекундно вылетающих с поверхности воды, было равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(5, 1, this)">1) $0,2\cdot 10^{19}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 2, this)">2) $0,8\cdot 10^{19}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 3, this)">3) $1,0\cdot 10^{19}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 4, this)">4) $3,0\cdot 10^{19}$;</button>
+        <button class="btn-option" onclick="handleChoice(5, 5, this)">5) $5,4\cdot 10^{19}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-5"></div>
+      <button class="btn-solution-toggle" id="btn-sol-5" onclick="toggleSolution(5)">Показать Решение</button>
+      <div class="solution-box" id="sol-5">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Найдем число молекул воды, испарившихся за время $\tau$ из ведра: $N_0 = \frac{m}{M}N_{\text{A}}$. Из пропорции $\frac{N_0}{\langle N\rangle} = \frac{\tau}{\Delta t}$ выразим искомое число молекул: $\langle N\rangle = N_0 \frac{\Delta t}{\tau}$, где $\Delta t = 1,0\text{ с}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\langle N\rangle = \frac{mN_{\text{A}}\Delta t}{M\tau} = 1,0\cdot 10^{19}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task-6">
+      <div class="task-header"><span class="task-badge">Задача 6</span></div>
+      <div class="task-text">Идеальный газ массой $m = 1\text{ кг}$ находится в баллоне под давлением $p = 200\text{ кПа}$. Если средняя квадратичная скорость молекул газа $\langle\upsilon_{\text{кв}}\rangle = 600\text{ }\frac{\text{м}}{\text{с}}$, то вместимость $V$ баллона равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(6, 1, this)">1) $0,2\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 2, this)">2) $0,4\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 3, this)">3) $0,6\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 4, this)">4) $0,8\text{ м}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(6, 5, this)">5) $0,9\text{ м}^3$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-6"></div>
+      <button class="btn-solution-toggle" id="btn-sol-6" onclick="toggleSolution(6)">Показать Решение</button>
+      <div class="solution-box" id="sol-6">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Воспользуемся основным уравнением МКТ: $p = \frac{1}{3}m_0 n\langle\upsilon^2\rangle$, где $m_0 = \frac{m}{N}$ — масса одной молекулы, $n = \frac{N}{V}$ — концентрация молекул, $\langle\upsilon^2\rangle = \langle\upsilon_{\text{кв}}\rangle^2$ — средний квадрат скорости. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$V = \frac{m\langle\upsilon^2\rangle}{3p} = 0,6\text{ м}^3.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task-7">
+      <div class="task-header"><span class="task-badge">Задача 7</span></div>
+      <div class="task-text">Гелий $\left(M = 4,0\text{ }\frac{\text{г}}{\text{моль}}\right)$ для наполнения воздушных шариков находится в баллоне под давлением $p = 1,4\text{ МПа}$. Если плотность гелия $\rho = 2,0\text{ }\frac{\text{кг}}{\text{м}^3}$, то средняя кинетическая энергия $\langle E_{\text{к}}\rangle$ движения атомов гелия равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(7, 1, this)">1) $2,0\cdot 10^{-21}\text{ Дж}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 2, this)">2) $4,0\cdot 10^{-21}\text{ Дж}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 3, this)">3) $5,0\cdot 10^{-21}\text{ Дж}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 4, this)">4) $6,0\cdot 10^{-21}\text{ Дж}$;</button>
+        <button class="btn-option" onclick="handleChoice(7, 5, this)">5) $7,0\cdot 10^{-21}\text{ Дж}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-7"></div>
+      <button class="btn-solution-toggle" id="btn-sol-7" onclick="toggleSolution(7)">Показать Решение</button>
+      <div class="solution-box" id="sol-7">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Воспользуемся основным уравнением МКТ: $p = \frac{2}{3}n\langle E_{\text{к}}\rangle$. Концентрация молекул $n = \frac{N}{V}$, число атомов гелия $N = \frac{m}{m_0}$, масса гелия $m = \rho V$. Масса одного атома гелия $m_0 = \frac{M}{N_{\text{A}}}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\langle E_{\text{к}}\rangle = \frac{3pM}{2\rho N_{\text{A}}} = 7,0\cdot 10^{-21}\text{ Дж}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task-8">
+      <div class="task-header"><span class="task-badge">Задача 8</span></div>
+      <div class="task-text">В сосуде объемом $V = 5,0\text{ л}$ находится идеальный одноатомный газ. Если суммарная кинетическая энергия всех молекул газа $E_{\text{к}} = 600\text{ Дж}$, то давление $p$ газа на стенки сосуда равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(8, 1, this)">1) 30 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(8, 2, this)">2) 80 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(8, 3, this)">3) 85 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(8, 4, this)">4) 90 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(8, 5, this)">5) 98 кПа.</button>
+      </div>
+      <div class="feedback-msg" id="fb-8"></div>
+      <button class="btn-solution-toggle" id="btn-sol-8" onclick="toggleSolution(8)">Показать Решение</button>
+      <div class="solution-box" id="sol-8">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Воспользуемся основным уравнением МКТ: $p = \frac{2}{3}n\langle E_{\text{к}}\rangle$, где $n = \frac{N}{V}$ — концентрация молекул. Кинетическая энергия всех молекул газа $E_{\text{к}} = N\langle E_{\text{к}}\rangle$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$p = \frac{2E_{\text{к}}}{3V} = 80\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task-9">
+      <div class="task-header"><span class="task-badge">Задача 9</span></div>
+      <div class="task-text">На рисунке 133 изображена зависимость плотности $\rho$ идеального газа от его давления $p$ для пяти процессов. Если масса газа оставалась постоянной, то уменьшение средней квадратичной скорости движения молекул газа при неизменном объеме происходило в процессе:</div>
+      <div class="task-image-wrap">
+        <img src="image1.png" alt="Рис. 133" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=%D0%A0%D0%B8%D1%81.+133';">
+      </div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(9, 1, this)">1) $OA$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 2, this)">2) $OB$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 3, this)">3) $OC$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 4, this)">4) $OD$;</button>
+        <button class="btn-option" onclick="handleChoice(9, 5, this)">5) $OE$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-9"></div>
+      <button class="btn-solution-toggle" id="btn-sol-9" onclick="toggleSolution(9)">Показать Решение</button>
+      <div class="solution-box" id="sol-9">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из уравнения $p = nkT$ следует, что давление газа прямо пропорционально абсолютной температуре, так как при неизменных массе и объеме газа его концентрация, а следовательно, и плотность остаются постоянными. С уменьшением средней скорости движения молекул уменьшается температура газа. Так как на процессе $OA$ уменьшалось давление, то уменьшалась и температура газа, а следовательно, и средняя квадратичная скорость движения молекул газа.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task-10">
+      <div class="task-header"><span class="task-badge">Задача 10</span></div>
+      <div class="task-text">При температуре $T = 300\text{ К}$ средняя квадратичная скорость движения молекул одноатомного газа $\langle\upsilon_{\text{кв}}\rangle = 345\text{ }\frac{\text{м}}{\text{с}}$. Если концентрация молекул газа $n = 6,9\cdot 10^{25}\text{ м}^{-3}$, то его плотность $\rho$ равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(10, 1, this)">1) $3,4\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(10, 2, this)">2) $4,5\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(10, 3, this)">3) $5,6\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(10, 4, this)">4) $7,2\text{ }\frac{\text{кг}}{\text{м}^3}$;</button>
+        <button class="btn-option" onclick="handleChoice(10, 5, this)">5) $8,5\text{ }\frac{\text{кг}}{\text{м}^3}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-10"></div>
+      <button class="btn-solution-toggle" id="btn-sol-10" onclick="toggleSolution(10)">Показать Решение</button>
+      <div class="solution-box" id="sol-10">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из основного уравнения молекулярно-кинетической теории $p = \frac{1}{3}m_0 n\langle\upsilon^2\rangle$ и уравнения $p = nkT$ следует, что $m_0 n = \frac{3nkT}{\langle\upsilon^2\rangle}$. Учитывая, что $\rho = m_0 n$ и $\langle\upsilon^2\rangle = \langle\upsilon_{\text{кв}}\rangle^2$, найдем ответ:
+          <div class="math-scroll">$$\rho = \frac{3nkT}{\langle\upsilon_{\text{кв}}\rangle^2} = 7,2\text{ }\frac{\text{кг}}{\text{м}^3}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 11 -->
+    <div class="task-card" id="task-11">
+      <div class="task-header"><span class="task-badge">Задача 11</span></div>
+      <div class="task-text">Давления и концентрации молекул двух идеальных газов равны (т. е. $p_1 = p_2$, $n_1 = n_2$). Если средние квадратичные скорости молекул первого и второго газов соответственно $\langle\upsilon_{\text{кв}1}\rangle = 800\text{ }\frac{\text{м}}{\text{с}}$ и $\langle\upsilon_{\text{кв}2}\rangle = 200\text{ }\frac{\text{м}}{\text{с}}$, то отношение масс $\frac{m_{02}}{m_{01}}$ молекул этих газов равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(11, 1, this)">1) 2;</button>
+        <button class="btn-option" onclick="handleChoice(11, 2, this)">2) 4;</button>
+        <button class="btn-option" onclick="handleChoice(11, 3, this)">3) 8;</button>
+        <button class="btn-option" onclick="handleChoice(11, 4, this)">4) 16;</button>
+        <button class="btn-option" onclick="handleChoice(11, 5, this)">5) 32.</button>
+      </div>
+      <div class="feedback-msg" id="fb-11"></div>
+      <button class="btn-solution-toggle" id="btn-sol-11" onclick="toggleSolution(11)">Показать Решение</button>
+      <div class="solution-box" id="sol-11">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Запишем основное уравнение молекулярно-кинетической теории для двух газов: $p = \frac{1}{3}m_{01}n\langle\upsilon_{\text{кв}1}\rangle^2$ и $p = \frac{1}{3}m_{02}n\langle\upsilon_{\text{кв}2}\rangle^2$. Отсюда найдем ответ:
+          <div class="math-scroll">$$\frac{m_{02}}{m_{01}} = \frac{\langle\upsilon_{\text{кв}1}\rangle^2}{\langle\upsilon_{\text{кв}2}\rangle^2} = 16.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 12 -->
+    <div class="task-card" id="task-12">
+      <div class="task-header"><span class="task-badge">Задача 12</span></div>
+      <div class="task-text">Идеальный газ $\left(M = 4,0\text{ }\frac{\text{г}}{\text{моль}}\right)$, число молекул которого $N = 6,4\cdot 10^{20}$, находится в ампуле вместимостью $V = 8,0\text{ см}^3$. Если средняя квадратичная скорость движения молекул газа $\langle\upsilon_{\text{кв}}\rangle = 600\text{ }\frac{\text{м}}{\text{с}}$, то давление $p$ газа на стенки ампулы равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(12, 1, this)">1) 64 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(12, 2, this)">2) 70 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(12, 3, this)">3) 72 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(12, 4, this)">4) 80 кПа;</button>
+        <button class="btn-option" onclick="handleChoice(12, 5, this)">5) 95 кПа.</button>
+      </div>
+      <div class="feedback-msg" id="fb-12"></div>
+      <button class="btn-solution-toggle" id="btn-sol-12" onclick="toggleSolution(12)">Показать Решение</button>
+      <div class="solution-box" id="sol-12">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из основного уравнения МКТ $p = \frac{1}{3}m_0 n\langle\upsilon^2\rangle$ и формул $m_0 = \frac{M}{N_{\text{A}}}$ и $n = \frac{N}{V}$ следует ответ:
+          <div class="math-scroll">$$p = \frac{1}{3}\frac{M}{N_{\text{A}}}\frac{N}{V}\langle\upsilon^2\rangle = 64\text{ кПа}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 13 -->
+    <div class="task-card" id="task-13">
+      <div class="task-header"><span class="task-badge">Задача 13</span></div>
+      <div class="task-text">Идеальный газ в количестве $\nu = 1,5\text{ моль}$ находится в баллоне под давлением $p = 69\text{ кПа}$. Если температура газа $t = 27\text{ }^\circ\text{C}$, то вместимость $V$ баллона равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(13, 1, this)">1) $20\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 2, this)">2) $54\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 3, this)">3) $60\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 4, this)">4) $80\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(13, 5, this)">5) $92\text{ дм}^3$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-13"></div>
+      <button class="btn-solution-toggle" id="btn-sol-13" onclick="toggleSolution(13)">Показать Решение</button>
+      <div class="solution-box" id="sol-13">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $p = nkT$, $n = \frac{N}{V}$ и $\nu = \frac{N}{N_{\text{A}}}$ следует ответ:
+          <div class="math-scroll">$$V = \frac{\nu N_{\text{A}}kT}{p} = 54\text{ дм}^3.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 14 -->
+    <div class="task-card" id="task-14">
+      <div class="task-header"><span class="task-badge">Задача 14</span></div>
+      <div class="task-text">Криптон $\left(M = 84\text{ }\frac{\text{г}}{\text{моль}}\right)$ находится в баллоне при абсолютной температуре $T = 350\text{ К}$. Средняя квадратичная скорость $\langle\upsilon_{\text{кв}}\rangle$ движения молекул газа равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(14, 1, this)">1) $242\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 2, this)">2) $262\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 3, this)">3) $282\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 4, this)">4) $302\text{ }\frac{\text{м}}{\text{с}}$;</button>
+        <button class="btn-option" onclick="handleChoice(14, 5, this)">5) $322\text{ }\frac{\text{м}}{\text{с}}$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-14"></div>
+      <button class="btn-solution-toggle" id="btn-sol-14" onclick="toggleSolution(14)">Показать Решение</button>
+      <div class="solution-box" id="sol-14">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $p = nkT$, $p = \frac{1}{3}m_0 n\langle\upsilon^2\rangle$ и $m_0 = \frac{M}{N_{\text{A}}}$ получим:
+          <div class="math-scroll">$$\langle\upsilon_{\text{кв}}\rangle = \sqrt{\frac{3kTN_{\text{A}}}{M}} = 322\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 15 -->
+    <div class="task-card" id="task-15">
+      <div class="task-header"><span class="task-badge">Задача 15</span></div>
+      <div class="task-text">Идеальный газ, плотность которого $\rho = 5,95\text{ }\frac{\text{кг}}{\text{м}^3}$, находится в баллоне под давлением $p = 476\text{ кПа}$. Если масса одной молекулы газа $m_0 = 5,52\cdot 10^{-26}\text{ кг}$, то абсолютная температура $T$ газа равна:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(15, 1, this)">1) 240 К;</button>
+        <button class="btn-option" onclick="handleChoice(15, 2, this)">2) 280 К;</button>
+        <button class="btn-option" onclick="handleChoice(15, 3, this)">3) 320 К;</button>
+        <button class="btn-option" onclick="handleChoice(15, 4, this)">4) 360 К;</button>
+        <button class="btn-option" onclick="handleChoice(15, 5, this)">5) 400 К.</button>
+      </div>
+      <div class="feedback-msg" id="fb-15"></div>
+      <button class="btn-solution-toggle" id="btn-sol-15" onclick="toggleSolution(15)">Показать Решение</button>
+      <div class="solution-box" id="sol-15">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $p = nkT$, $n = \frac{N}{V}$, $N = \frac{m}{m_0}$ и $m = \rho V$ следует ответ:
+          <div class="math-scroll">$$T = \frac{pm_0}{\rho k} = 320\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 16 -->
+    <div class="task-card" id="task-16">
+      <div class="task-header"><span class="task-badge">Задача 16</span></div>
+      <div class="task-text">Полная кинетическая энергия поступательного движения молекул идеального одноатомного газа, находящегося в баллоне, $E_{\text{к}} = 12,42\text{ кДж}$. Если температура газа $t = -23\text{ }^\circ\text{C}$, то количество вещества $\nu$ этого газа равно:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(16, 1, this)">1) 1 моль;</button>
+        <button class="btn-option" onclick="handleChoice(16, 2, this)">2) 2 моль;</button>
+        <button class="btn-option" onclick="handleChoice(16, 3, this)">3) 3 моль;</button>
+        <button class="btn-option" onclick="handleChoice(16, 4, this)">4) 4 моль;</button>
+        <button class="btn-option" onclick="handleChoice(16, 5, this)">5) 5 моль.</button>
+      </div>
+      <div class="feedback-msg" id="fb-16"></div>
+      <button class="btn-solution-toggle" id="btn-sol-16" onclick="toggleSolution(16)">Показать Решение</button>
+      <div class="solution-box" id="sol-16">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $E_{\text{к}} = N\langle E_{\text{к}}\rangle$, $\langle E_{\text{к}}\rangle = \frac{3}{2}kT$ и $N = \nu N_{\text{A}}$ следует ответ:
+          <div class="math-scroll">$$\nu = \frac{2\langle E_{\text{к}}\rangle}{3kTN_{\text{A}}} = 4\text{ моль}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 17 -->
+    <div class="task-card" id="task-17">
+      <div class="task-header"><span class="task-badge">Задача 17</span></div>
+      <div class="task-text">Молекулы идеального газа при температуре $t = 88\text{ }^\circ\text{C}$ имеют среднюю квадратичную скорость $\langle\upsilon_{\text{кв}}\rangle = 380\text{ }\frac{\text{м}}{\text{с}}$. Если газ состоит из числа молекул $N = 4,0\cdot 10^{23}$ и имеет плотность $\rho = 0,20\text{ }\frac{\text{кг}}{\text{м}^3}$, то объем $V$, занимаемый газом, равен:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(17, 1, this)">1) $202\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(17, 2, this)">2) $207\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(17, 3, this)">3) $209\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(17, 4, this)">4) $212\text{ дм}^3$;</button>
+        <button class="btn-option" onclick="handleChoice(17, 5, this)">5) $214\text{ дм}^3$.</button>
+      </div>
+      <div class="feedback-msg" id="fb-17"></div>
+      <button class="btn-solution-toggle" id="btn-sol-17" onclick="toggleSolution(17)">Показать Решение</button>
+      <div class="solution-box" id="sol-17">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $\langle E_{\text{к}}\rangle = \frac{3}{2}kT$, $\langle E_{\text{к}}\rangle = \frac{m_0\langle\upsilon_{\text{кв}}\rangle^2}{2}$, $m_0 = \frac{m}{N}$ и $m = \rho V$ следует ответ:
+          <div class="math-scroll">$$V = \frac{3kTN}{\rho\langle\upsilon_{\text{кв}}\rangle^2} = 207\text{ дм}^3.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 18 -->
+    <div class="task-card" id="task-18">
+      <div class="task-header"><span class="task-badge">Задача 18</span></div>
+      <div class="task-text">Если давление идеального одноатомного газа возросло в шесть раз, а средняя кинетическая энергия его молекул увеличилась на 50 %, то объем газа уменьшился в:</div>
+      <div class="options-grid">
+        <button class="btn-option" onclick="handleChoice(18, 1, this)">1) 2 раза;</button>
+        <button class="btn-option" onclick="handleChoice(18, 2, this)">2) 3 раза;</button>
+        <button class="btn-option" onclick="handleChoice(18, 3, this)">3) 4 раза;</button>
+        <button class="btn-option" onclick="handleChoice(18, 4, this)">4) 6 раз;</button>
+        <button class="btn-option" onclick="handleChoice(18, 5, this)">5) 9 раз.</button>
+      </div>
+      <div class="feedback-msg" id="fb-18"></div>
+      <button class="btn-solution-toggle" id="btn-sol-18" onclick="toggleSolution(18)">Показать Решение</button>
+      <div class="solution-box" id="sol-18">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $p = \frac{2}{3}n\langle E_{\text{к}}\rangle$ и $n = \frac{N}{V}$ получим: $p = \frac{2}{3}\frac{N}{V}\langle E_{\text{к}}\rangle$. Запишем полученное уравнение для двух состояний газа: $p_1 = \frac{2}{3}\frac{N}{V_1}\langle E_{\text{к}1}\rangle$ и $p_2 = \frac{2}{3}\frac{N}{V_2}\langle E_{\text{к}2}\rangle$. Решая совместно полученные уравнения, найдем отношение объемов:
+          <div class="math-scroll">$$\frac{V_2}{V_1} = \frac{p_1\langle E_{\text{к}2}\rangle}{p_2\langle E_{\text{к}1}\rangle} = \frac{1}{4}.$$</div>
+          Следовательно, объем газа уменьшился в 4 раза.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 19 -->
+    <div class="task-card" id="task-19">
+      <div class="task-header"><span class="task-badge">Задача 19</span></div>
+      <div class="task-text">В сосуде объемом $V_1 = 0,50\text{ л}$ находится вода $\left(\rho_{\text{в}} = 1,0\text{ }\frac{\text{г}}{\text{см}^3},\; M_{\text{в}} = 18\text{ }\frac{\text{г}}{\text{моль}}\right)$, в другом сосуде объемом $V_2 = 100\text{ л}$ — одноатомный газ криптон $\left(\rho_{\text{к}} = 0,14\text{ }\frac{\text{кг}}{\text{м}^3},\; M_{\text{к}} = 84\text{ }\frac{\text{г}}{\text{моль}}\right)$. Число $N_1$ атомов, составляющих воду, больше числа $N_2$ атомов криптона в ... раз (раза).</div>
+      <div class="calc-row">
+        <label>Введите отношение числа атомов:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-19">
+          <button class="btn-check" onclick="validateCalculation(19)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-19"></div>
+      <button class="btn-solution-toggle" id="btn-sol-19" onclick="toggleSolution(19)">Показать Решение</button>
+      <div class="solution-box" id="sol-19">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Число атомов воды $N_1 = \frac{3m_{\text{в}}N_{\text{A}}}{M_{\text{в}}}$ (здесь коэффициент 3, так как молекула воды состоит из трех атомов). Число атомов криптона $N_2 = \frac{m_{\text{к}}N_{\text{A}}}{M_{\text{к}}}$. Массу каждого вещества найдем, используя формулу $m = \rho V$. Из записанных уравнений следует ответ:
+          <div class="math-scroll">$$\frac{N_1}{N_2} = \frac{3\rho_{\text{в}}V_1 M_{\text{к}}}{M_{\text{в}}\rho_{\text{к}}V_2} = 500.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 20 -->
+    <div class="task-card" id="task-20">
+      <div class="task-header"><span class="task-badge">Задача 20</span></div>
+      <div class="task-text">Если после распада на атомы $\eta = 25\text{ }\%$ молекул кислорода $\left(M = 32\text{ }\frac{\text{г}}{\text{моль}}\right)$ в сосуде стало $N = 1,5\cdot 10^{24}$ частиц, то масса $m$ кислорода, находящегося в сосуде, равна ... г.</div>
+      <div class="calc-row">
+        <label>Введите массу кислорода в граммах ($\text{г}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-20">
+          <button class="btn-check" onclick="validateCalculation(20)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-20"></div>
+      <button class="btn-solution-toggle" id="btn-sol-20" onclick="toggleSolution(20)">Показать Решение</button>
+      <div class="solution-box" id="sol-20">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          До распада в сосуде находилось число молекул кислорода $N_1 = \frac{m}{M}N_{\text{A}}$. После распада $N_{\text{молекул}} = 0,75N_1$ и $N_{\text{атомов}} = 0,25N_1 \cdot 2$ (здесь коэффициент 2, так как молекула кислорода состоит из двух атомов). После распада в сосуде находится число частиц $N = 0,75N_1 + 0,5N_1 = 1,25N_1$. Решая совместно полученные уравнения, найдем ответ:
+          <div class="math-scroll">$$m = \frac{NM}{1,25N_{\text{A}}} = 64\text{ г}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 21 -->
+    <div class="task-card" id="task-21">
+      <div class="task-header"><span class="task-badge">Задача 21</span></div>
+      <div class="task-text">В сосуд, в котором находился криптон $\left(M_1 = 84\text{ }\frac{\text{г}}{\text{моль}}\right)$ массой $m_1 = 370\text{ г}$, добавили водород $\left(M_2 = 2\text{ }\frac{\text{г}}{\text{моль}}\right)$ массой $m_2 = 15\text{ г}$. Средняя молярная масса $\langle M\rangle$ получившейся смеси равна ... $\frac{\text{г}}{\text{моль}}$.</div>
+      <div class="calc-row">
+        <label>Введите среднюю молярную массу в $\frac{\text{г}}{\text{моль}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-21">
+          <button class="btn-check" onclick="validateCalculation(21)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-21"></div>
+      <button class="btn-solution-toggle" id="btn-sol-21" onclick="toggleSolution(21)">Показать Решение</button>
+      <div class="solution-box" id="sol-21">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $\nu_{\text{смеси}} = \nu_1 + \nu_2$, $\nu_{\text{смеси}} = \frac{m_1 + m_2}{\langle M\rangle}$, $\nu_1 = \frac{m_1}{M_1}$, $\nu_2 = \frac{m_2}{M_2}$ получим: $\frac{m_1 + m_2}{\langle M\rangle} = \frac{m_1}{M_1} + \frac{m_2}{M_2}$. Из последнего уравнения найдем ответ:
+          <div class="math-scroll">$$\langle M\rangle = \frac{(m_1 + m_2)M_1 M_2}{m_1 M_2 + m_2 M_1} = 32\text{ }\frac{\text{г}}{\text{моль}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 22 -->
+    <div class="task-card" id="task-22">
+      <div class="task-header"><span class="task-badge">Задача 22</span></div>
+      <div class="task-text">Однородный железный шарик, в котором содержится число атомов $N = 1,17\cdot 10^{24}$, погружен в воду. Плотность железа $\rho = 7,8\text{ }\frac{\text{г}}{\text{см}^3}$, плотность воды $\rho_0 = 1,0\text{ }\frac{\text{г}}{\text{см}^3}$. Молярная масса железа $M = 56\text{ }\frac{\text{г}}{\text{моль}}$. Модуль силы Архимеда $F_{\text{A}}$, действующей на шарик, равен ... мН.</div>
+      <div class="calc-row">
+        <label>Введите силу Архимеда в миллиньютонах ($\text{мН}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-22">
+          <button class="btn-check" onclick="validateCalculation(22)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-22"></div>
+      <button class="btn-solution-toggle" id="btn-sol-22" onclick="toggleSolution(22)">Показать Решение</button>
+      <div class="solution-box" id="sol-22">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $N = \frac{m}{M}N_{\text{A}}$ и $m = \rho V$ выразим объем шарика: $V = \frac{NM}{\rho N_{\text{A}}}$. Модуль силы Архимеда $F_{\text{A}} = \rho_0 gV_{\text{погр}}$. Поскольку шарик полностью погружен в воду ($V_{\text{погр}} = V$), то искомая величина:
+          <div class="math-scroll">$$F_{\text{A}} = \frac{\rho_0 gNM}{\rho N_{\text{A}}} = 140\text{ мН}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 23 -->
+    <div class="task-card" id="task-23">
+      <div class="task-header"><span class="task-badge">Задача 23</span></div>
+      <div class="task-text">Кусок кобальта массой $m_{\text{к}} = 118\text{ г}$ и титановый стержень содержат одинаковое количество вещества. Молярная масса кобальта $M_{\text{к}} = 59\text{ }\frac{\text{г}}{\text{моль}}$, молярная масса титана $M_{\text{т}} = 48\text{ }\frac{\text{г}}{\text{моль}}$. Если жесткость пружины $k = 24\text{ }\frac{\text{Н}}{\text{м}}$, то абсолютное удлинение пружины $\Delta l$, к которой подвешен титановый стержень, равно ... мм.</div>
+      <div class="calc-row">
+        <label>Введите удлинение пружины в миллиметрах ($\text{мм}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-23">
+          <button class="btn-check" onclick="validateCalculation(23)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-23"></div>
+      <button class="btn-solution-toggle" id="btn-sol-23" onclick="toggleSolution(23)">Показать Решение</button>
+      <div class="solution-box" id="sol-23">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $\nu_{\text{к}} = \frac{m_{\text{к}}}{M_{\text{к}}}$, $\nu_{\text{т}} = \frac{m_{\text{т}}}{M_{\text{т}}}$ и $\nu_{\text{к}} = \nu_{\text{т}}$ выразим массу титанового стержня: $m_{\text{т}} = \frac{m_{\text{к}}M_{\text{т}}}{M_{\text{к}}}$. По второму закону Ньютона $F_{\text{упр}} - m_{\text{т}}g = 0$. По закону Гука модуль силы упругости $F_{\text{упр}} = k\Delta l$. Решая совместно полученные уравнения, найдем ответ:
+          <div class="math-scroll">$$\Delta l = \frac{m_{\text{к}}M_{\text{т}}g}{kM_{\text{к}}} = 40\text{ мм}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 24 -->
+    <div class="task-card" id="task-24">
+      <div class="task-header"><span class="task-badge">Задача 24</span></div>
+      <div class="task-text">Идеальный газ объемом $V_1 = 50\text{ см}^3$ находился в эластичном шаре при температуре $t_1 = 27\text{ }^\circ\text{C}$. Газ нагрели до температуры $t_2 = 39\text{ }^\circ\text{C}$. Если после нагревания давление газа в шаре не изменилось, то объем $V_2$ газа стал равным ... $\text{см}^3$.</div>
+      <div class="calc-row">
+        <label>Введите объем газа в кубических сантиметрах ($\text{см}^3$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-24">
+          <button class="btn-check" onclick="validateCalculation(24)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-24"></div>
+      <button class="btn-solution-toggle" id="btn-sol-24" onclick="toggleSolution(24)">Показать Решение</button>
+      <div class="solution-box" id="sol-24">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $p = nkT$ и $n = \frac{N}{V}$ получим два уравнения: $p = \frac{N}{V_1}kT_1$ и $p = \frac{N}{V_2}kT_2$. Отсюда $\frac{V_2}{V_1} = \frac{T_2}{T_1} = 1,04$. Искомый объем газа в шаре $V_2 = 52\text{ см}^3$.
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 25 -->
+    <div class="task-card" id="task-25">
+      <div class="task-header"><span class="task-badge">Задача 25</span></div>
+      <div class="task-text">Плотность газа, которым наполнен баллон электрической лампы, $\rho = 0,75\text{ }\frac{\text{кг}}{\text{м}^3}$. После включения лампы давление в ее баллоне возросло от $p_1 = 90,0\text{ кПа}$ до $p_2 = 96,1\text{ кПа}$. Если плотность газа не изменилась, то средняя квадратичная скорость движения молекул увеличилась на $\Delta\upsilon$, равное ... $\frac{\text{м}}{\text{с}}$.</div>
+      <div class="calc-row">
+        <label>Введите увеличение скорости в $\frac{\text{м}}{\text{с}}$:</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-25">
+          <button class="btn-check" onclick="validateCalculation(25)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-25"></div>
+      <button class="btn-solution-toggle" id="btn-sol-25" onclick="toggleSolution(25)">Показать Решение</button>
+      <div class="solution-box" id="sol-25">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из основного уравнения молекулярно-кинетической теории $p = \frac{1}{3}m_0 n\langle\upsilon^2\rangle$ и формул $n = \frac{N}{V}$, $m_0 = \frac{m}{N}$ и $m = \rho V$ следует: $p = \frac{1}{3}\rho\langle\upsilon^2\rangle$. Применим это уравнение для двух состояний газа: $p_1 = \frac{1}{3}\rho\langle\upsilon_1^2\rangle$ и $p_2 = \frac{1}{3}\rho\langle\upsilon_2^2\rangle$. Из последних двух уравнений найдем ответ:
+          <div class="math-scroll">$$\Delta\upsilon = \sqrt{\frac{3}{\rho}}(\sqrt{p_2} - \sqrt{p_1}) = 20\text{ }\frac{\text{м}}{\text{с}}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 26 -->
+    <div class="task-card" id="task-26">
+      <div class="task-header"><span class="task-badge">Задача 26</span></div>
+      <div class="task-text">Давление $p$ идеального газа, количество вещества которого $\nu = 1,0\text{ моль}$, изменяется по закону $p = \alpha T$, где $T$ — абсолютная температура газа, $\alpha = 345\text{ }\frac{\text{Па}}{\text{К}}$. Объем $V$, занимаемый газом, равен ... л.</div>
+      <div class="calc-row">
+        <label>Введите объем в литрах ($\text{л}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-26">
+          <button class="btn-check" onclick="validateCalculation(26)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-26"></div>
+      <button class="btn-solution-toggle" id="btn-sol-26" onclick="toggleSolution(26)">Показать Решение</button>
+      <div class="solution-box" id="sol-26">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $p = nkT$, $n = \frac{N}{V}$ и $N = \nu N_{\text{A}}$ с учетом заданного закона $p = \alpha T$ найдем ответ:
+          <div class="math-scroll">$$V = \frac{\nu kN_{\text{A}}}{\alpha} = 24\text{ л}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 27 -->
+    <div class="task-card" id="task-27">
+      <div class="task-header"><span class="task-badge">Задача 27</span></div>
+      <div class="task-text">В пробирке объемом $V = 30\text{ см}^3$ находится идеальный газ $\left(M = 2,0\text{ }\frac{\text{г}}{\text{моль}}\right)$, число молекул которого $N = 4,0\cdot 10^{21}$. Пробирка герметично закрыта пробкой, площадь поперечного сечения которой $S = 3,0\text{ см}^2$. Если после нагревания средняя квадратичная скорость теплового движения молекул в пробирке стала $\langle\upsilon_{\text{кв}}\rangle = 900\text{ }\frac{\text{м}}{\text{с}}$, то модуль силы давления $F_{\text{д}}$ газа на пробку стал равен ... Н.</div>
+      <div class="calc-row">
+        <label>Введите силу давления в ньютонах ($\text{Н}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-27">
+          <button class="btn-check" onclick="validateCalculation(27)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-27"></div>
+      <button class="btn-solution-toggle" id="btn-sol-27" onclick="toggleSolution(27)">Показать Решение</button>
+      <div class="solution-box" id="sol-27">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из основного уравнения МКТ $p = \frac{1}{3}m_0 n\langle\upsilon^2\rangle$ и формул $n = \frac{N}{V}$, $m_0 = \frac{M}{N_{\text{A}}}$, $p = \frac{F_{\text{д}}}{S}$ следует:
+          <div class="math-scroll">$$F_{\text{д}} = \frac{MNS\langle\upsilon_{\text{кв}}\rangle^2}{3N_{\text{A}}V} = 36\text{ Н}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 28 -->
+    <div class="task-card" id="task-28">
+      <div class="task-header"><span class="task-badge">Задача 28</span></div>
+      <div class="task-text">Если при нагревании идеального газа от абсолютной температуры $T_1$ до абсолютной температуры $T_2$ средняя квадратичная скорость поступательного движения молекул увеличилась в $\eta = 1,2$ раза, то модуль относительного изменения температуры газа $\left|\frac{\Delta T}{T_1}\right|$ равен ... %.</div>
+      <div class="calc-row">
+        <label>Введите относительное изменение температуры в процентах ($\%$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-28">
+          <button class="btn-check" onclick="validateCalculation(28)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-28"></div>
+      <button class="btn-solution-toggle" id="btn-sol-28" onclick="toggleSolution(28)">Показать Решение</button>
+      <div class="solution-box" id="sol-28">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $\langle E_{\text{к}}\rangle = \frac{3}{2}kT$ и $\langle E_{\text{к}}\rangle = \frac{m_0\langle\upsilon_{\text{кв}}\rangle^2}{2}$ получим: $\langle\upsilon_{\text{кв}}\rangle = \sqrt{\frac{3kT}{m_0}}$. Запишем это уравнение для двух состояний газа: $\langle\upsilon_{\text{кв}1}\rangle = \sqrt{\frac{3kT_1}{m_0}}$, $\langle\upsilon_{\text{кв}2}\rangle = \sqrt{\frac{3kT_2}{m_0}}$. По условию задачи $\langle\upsilon_{\text{кв}2}\rangle = 1,2\langle\upsilon_{\text{кв}1}\rangle$. Из записанных уравнений следует: $T_2 = 1,44T_1$. Ответ:
+          <div class="math-scroll">$$\left|\frac{\Delta T}{T_1}\right| = 44\text{ }\%.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 29 -->
+    <div class="task-card" id="task-29">
+      <div class="task-header"><span class="task-badge">Задача 29</span></div>
+      <div class="task-text">Под поршнем в вертикальном цилиндре, площадь основания которого $S = 80\text{ см}^2$, находится газ при температуре $T = 280\text{ К}$ под давлением $p = 100\text{ кПа}$. На поршень положили гирю массой $m = 20\text{ кг}$, и он опустился. Если массой поршня и трением пренебречь, то для возвращения поршня в первоначальное положение газ необходимо нагреть на величину $\Delta T$, равную ... К.</div>
+      <div class="calc-row">
+        <label>Введите изменение температуры в кельвинах ($\text{К}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-29">
+          <button class="btn-check" onclick="validateCalculation(29)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-29"></div>
+      <button class="btn-solution-toggle" id="btn-sol-29" onclick="toggleSolution(29)">Показать Решение</button>
+      <div class="solution-box" id="sol-29">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Первоначальное давление газа в цилиндре $p = \frac{N}{V}kT$. Конечное давление газа в цилиндре $(p + p_1) = \frac{N}{V}k(T + \Delta T)$, где $p_1 = \frac{mg}{S}$. Из записанных уравнений найдем ответ:
+          <div class="math-scroll">$$\Delta T = \frac{Tmg}{Sp} = 70\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 30 -->
+    <div class="task-card" id="task-30">
+      <div class="task-header"><span class="task-badge">Задача 30</span></div>
+      <div class="task-text">В вертикально расположенном цилиндре, закрытом сверху легкоподвижным поршнем массой $m = 2,0\text{ кг}$ и площадью поперечного сечения $S = 2,0\text{ см}^2$, находится идеальный газ объемом $V_0 = 45\text{ см}^3$. Атмосферное давление $p_0 = 100\text{ кПа}$. Цилиндр перемещают вертикально с ускорением, направленным вверх, модуль которого $a = 5,0\text{ }\frac{\text{м}}{\text{с}^2}$. Если средняя квадратичная скорость теплового движения молекул газа остается постоянной, то объем $V$ газа при движении цилиндра равен ... $\text{см}^3$.</div>
+      <div class="calc-row">
+        <label>Введите объем газа в кубических сантиметрах ($\text{см}^3$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-30">
+          <button class="btn-check" onclick="validateCalculation(30)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-30"></div>
+      <button class="btn-solution-toggle" id="btn-sol-30" onclick="toggleSolution(30)">Показать Решение</button>
+      <div class="solution-box" id="sol-30">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          До движения цилиндра $\left(p_0 + \frac{mg}{S}\right) = \frac{N}{V_0}kT$. При равноускоренном движении цилиндра $\left(p_0 + \frac{m(g + a)}{S}\right) = \frac{N}{V}kT$. Из записанных уравнений следует ответ:
+          <div class="math-scroll">$$V = \frac{V_0(mg + Sp_0)}{m(g + a) + Sp_0} = 36\text{ см}^3.$$</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача 31 -->
+    <div class="task-card" id="task-31">
+      <div class="task-header"><span class="task-badge">Задача 31</span></div>
+      <div class="task-text">В теплоизолированном сосуде находится смесь газов, состоящая из азота и кислорода. Молярная масса азота $M_1 = 28\text{ }\frac{\text{г}}{\text{моль}}$, кислорода — $M_2 = 32\text{ }\frac{\text{г}}{\text{моль}}$. Если средние квадратичные скорости их молекул отличаются на $\Delta\upsilon = 35\text{ }\frac{\text{м}}{\text{с}}$, то температура $T$ смеси газов равна ... К.</div>
+      <div class="calc-row">
+        <label>Введите температуру смеси в кельвинах ($\text{К}$):</label>
+        <div class="calc-input-group">
+          <input type="text" class="calc-input" id="inp-31">
+          <button class="btn-check" onclick="validateCalculation(31)">Проверить</button>
+        </div>
+      </div>
+      <div class="feedback-msg" id="fb-31"></div>
+      <button class="btn-solution-toggle" id="btn-sol-31" onclick="toggleSolution(31)">Показать Решение</button>
+      <div class="solution-box" id="sol-31">
+        <div class="solution-title">Решение:</div>
+        <div class="solution-content">
+          Из формул $\langle E_{\text{к}}\rangle = \frac{3}{2}kT$ и $\langle E_{\text{к}}\rangle = \frac{m_0\langle\upsilon_{\text{кв}}\rangle^2}{2}$ получим: $\langle\upsilon_{\text{кв}}\rangle = \sqrt{\frac{3kT}{m_0}}$ или $\langle\upsilon_{\text{кв}}\rangle = \sqrt{\frac{3kTN_{\text{A}}}{M}}$. Запишем это уравнение для двух газов: $\langle\upsilon_{\text{кв}1}\rangle = \sqrt{\frac{3kTN_{\text{A}}}{M_1}}$, $\langle\upsilon_{\text{кв}2}\rangle = \sqrt{\frac{3kTN_{\text{A}}}{M_2}}$. С учетом $\Delta\upsilon = \langle\upsilon_{\text{кв}1}\rangle - \langle\upsilon_{\text{кв}2}\rangle$ найдем ответ:
+          <div class="math-scroll">$$T = \frac{\Delta\upsilon^2 \cdot M_1 M_2}{3kN_{\text{A}}(\sqrt{M_1} - \sqrt{M_2})^2} = 330\text{ К}.$$</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function initMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    const testAnswers = {
+      1: 3,
+      2: 3,
+      3: 4,
+      4: 1,
+      5: 3,
+      6: 3,
+      7: 5,
+      8: 2,
+      9: 1,
+      10: 4,
+      11: 4,
+      12: 1,
+      13: 2,
+      14: 5,
+      15: 3,
+      16: 4,
+      17: 2,
+      18: 3
+    };
+
+    const calcAnswers = {
+      19: [500],
+      20: [64],
+      21: [32],
+      22: [140],
+      23: [40],
+      24: [52],
+      25: [20],
+      26: [24],
+      27: [36],
+      28: [44],
+      29: [70],
+      30: [36],
+      31: [330]
+    };
+
+    function handleChoice(taskId, selectedVal, btnEl) {
+      const parent = btnEl.closest('.options-grid');
+      const allBtns = parent.querySelectorAll('.btn-option');
+      allBtns.forEach(b => {
+        b.classList.remove('correct', 'incorrect');
+        b.disabled = true;
+      });
+
+      const correctVal = testAnswers[taskId];
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+
+      if (selectedVal === correctVal) {
+        btnEl.classList.add('correct');
+        fb.textContent = 'Правильно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        btnEl.classList.add('incorrect');
+        allBtns[correctVal - 1].classList.add('correct');
+        fb.textContent = 'Неверно, попробуйте еще раз или изучите решение.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function parseVal(str) {
+      if (!str) return NaN;
+      let s = str.trim().toLowerCase();
+      s = s.replace(/,/g, '.');
+      s = s.replace(/·|\*|x|х/g, '*');
+      s = s.replace(/\s+/g, '');
+      s = s.replace(/10\^([+-]?\d+)/g, '1e$1');
+      if (s.includes('*')) {
+        let parts = s.split('*');
+        if (parts.length === 2) {
+          let a = parseFloat(parts[0]);
+          let b = parseFloat(parts[1]);
+          if (!isNaN(a) && !isNaN(b)) return a * b;
+        }
+      }
+      return parseFloat(s);
+    }
+
+    function validateCalculation(taskId) {
+      const inp = document.getElementById('inp-' + taskId);
+      const fb = document.getElementById('fb-' + taskId);
+      const solBtn = document.getElementById('btn-sol-' + taskId);
+      const targets = calcAnswers[taskId];
+      const val = parseVal(inp.value);
+
+      if (isNaN(val)) {
+        fb.textContent = 'Пожалуйста, введите числовое значение.';
+        fb.className = 'feedback-msg incorrect';
+        return;
+      }
+
+      let isCorrect = false;
+      for (let t of targets) {
+        let eps = Math.abs(t) * 0.03;
+        if (eps < 0.05 && Math.abs(t) > 1) eps = 0.05;
+        if (Math.abs(val - t) <= eps) {
+          isCorrect = true;
+          break;
+        }
+      }
+
+      if (isCorrect) {
+        fb.textContent = 'Верно!';
+        fb.className = 'feedback-msg correct';
+      } else {
+        fb.textContent = 'Неверно. Проверьте расчеты.';
+        fb.className = 'feedback-msg incorrect';
+      }
+      solBtn.style.display = 'inline-block';
+    }
+
+    function toggleSolution(taskId) {
+      const sol = document.getElementById('sol-' + taskId);
+      const btn = document.getElementById('btn-sol-' + taskId);
+      if (!sol) return;
+      const isHidden = sol.style.display === 'none' || !sol.style.display;
+      sol.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Скрыть Решение' : 'Показать Решение';
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(sol, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+  </script>
+  <script src="../auth.js"></script>
+</body>
+</html>
