@@ -241,7 +241,23 @@
       --delay-base: 0.40s;
     }
 
-    .section-static {
+    /* Раздел 4 (Янтарно-оранжевый) */
+    .section-thermo {
+      --block-accent: #f59e0b;
+      --block-gradient: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      --block-badge-bg: rgba(245, 158, 11, 0.14);
+      --block-badge-border: rgba(245, 158, 11, 0.30);
+      --block-badge-text: #fde68a;
+      --block-glow: rgba(245, 158, 11, 0.24);
+      --block-hover-border: rgba(245, 158, 11, 0.36);
+      --block-active-border: rgba(245, 158, 11, 0.55);
+      --block-ripple-1: rgba(252, 211, 77, 0.34);
+      --block-ripple-2: rgba(249, 115, 22, 0.16);
+      --delay-base: 0.52s;
+    }
+
+    /* Раздел 5 (Изумрудно-бирюзовый) */
+    .section-electro {
       --block-accent: #10b981;
       --block-gradient: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
       --block-badge-bg: rgba(16, 185, 129, 0.14);
@@ -252,7 +268,7 @@
       --block-active-border: rgba(16, 185, 129, 0.55);
       --block-ripple-1: rgba(110, 231, 183, 0.34);
       --block-ripple-2: rgba(20, 184, 166, 0.16);
-      --delay-base: 0.52s;
+      --delay-base: 0.64s;
     }
 
     /* Заголовок-разделитель подраздела */
@@ -321,6 +337,10 @@
     .nav-btn:nth-child(2) { animation-delay: calc(var(--delay-base) + 0.08s); }
     .nav-btn:nth-child(3) { animation-delay: calc(var(--delay-base) + 0.12s); }
     .nav-btn:nth-child(4) { animation-delay: calc(var(--delay-base) + 0.16s); }
+    .nav-btn:nth-child(5) { animation-delay: calc(var(--delay-base) + 0.20s); }
+    .nav-btn:nth-child(6) { animation-delay: calc(var(--delay-base) + 0.24s); }
+    .nav-btn:nth-child(7) { animation-delay: calc(var(--delay-base) + 0.28s); }
+    .nav-btn:nth-child(8) { animation-delay: calc(var(--delay-base) + 0.32s); }
 
     .nav-btn::before {
       content: "";
@@ -483,6 +503,12 @@
 
       .section-divider {
         margin-bottom: 10px;
+      }
+
+      .section-title {
+        white-space: normal;
+        text-align: left;
+        letter-spacing: 0.05em;
       }
 
       .buttons-grid {
@@ -673,11 +699,21 @@
                 <path d="M9 18l6-6-6-6"/>
               </svg>
             </a>
+
+            <a href="dz11/dz12.html" class="nav-btn">
+              <div class="btn-left">
+                <span class="btn-num">11</span>
+                <span class="btn-title">Энергия. ЗСЭ</span>
+              </div>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </a>
           </div>
         </section>
 
-                <!-- Блок 4: Статика. Давление. Гидростатика -->
-        <section class="topic-section section-static">
+        <!-- Блок 4: Статика. Давление. Гидростатика -->
+        <section class="topic-section section-thermo">
           <div class="section-divider">
             <span class="section-dot" aria-hidden="true"></span>
             <span class="section-title">Статика. Давление. Гидростатика</span>
@@ -704,7 +740,18 @@
                 <path d="M9 18l6-6-6-6"/>
               </svg>
             </a>
+          </div>
+        </section>
 
+        <!-- Блок 5: Молекулярная физика -->
+        <section class="topic-section section-electro">
+          <div class="section-divider">
+            <span class="section-dot" aria-hidden="true"></span>
+            <span class="section-title">Молекулярная физика</span>
+            <span class="section-line" aria-hidden="true"></span>
+          </div>
+
+          <div class="buttons-grid">
             <a href="dz14/dz15.html" class="nav-btn">
               <div class="btn-left">
                 <span class="btn-num">14</span>
@@ -714,7 +761,6 @@
                 <path d="M9 18l6-6-6-6"/>
               </svg>
             </a>
-            
           </div>
         </section>
 
@@ -773,6 +819,8 @@
       document.querySelectorAll('.tap-ripple').forEach((el) => el.remove());
     });
   </script>
-<script src="auth.js"></script>
+
+  <script src="auth.js?v=4"></script>
+
 </body>
 </html>
